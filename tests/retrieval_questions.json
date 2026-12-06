@@ -2,16 +2,22 @@
   {
     "question": "What is the stipend of the internship?",
     "expected_source": "Data_Science.pdf",
-    "expected_pages": [7]
+    "relevant_evidence": [
+      "Rs. 3,000 consolidated for the entire internship"
+    ]
   },
   {
     "question": "What is the project cost?",
     "expected_source": "Data_Science.pdf",
-    "expected_pages": [7]
+    "relevant_evidence": [
+      "Project cost: Rs. 586.46"
+    ]
   },
   {
     "question": "What is the training fee?",
     "expected_source": "Data_Science.pdf",
-    "expected_pages": [7]
-  }
+    "relevant_evidence": [
+      "Project cost: Rs. 586.46"
+    ]
+  } 
 ]
