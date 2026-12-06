@@ -9,3 +9,4 @@ streamlit
 requests
 pgvector
 psycopg[binary]
+pytest
