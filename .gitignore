@@ -4,3 +4,6 @@ venv/
 
 __pycache__/
 *.pyc
+
+# Uploaded source PDFs are stored locally and should not be committed.
+storage/documents/
