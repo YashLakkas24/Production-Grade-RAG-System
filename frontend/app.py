@@ -1,38 +1,28 @@
-import streamlit as st
 import requests
+import streamlit as st
 
-st.title("PDF QA System")
+API_URL = "http://127.0.0.1:8000"
 
-uploaded_file = st.file_uploader("Upload")
-
-if uploaded_file:
-    if st.button("Process PDF"):
-        files = {
-            "file": (uploaded_file.name, uploaded_file.getvalue(), uploaded_file.type)
-        }
-
-        with st.spinner("Processing PDF..."):
-            try:
-                response = requests.post("http://127.0.0.1:8000/files", files=files)
-
-                if response.status_code == 200:
-                    st.success("Uploaded Successfully")
-                    st.json(response.json())
-                else:
-                    st.error(response.json().get("detail", "Upload failed"))
-            except requests.RequestException as e:
-                st.error(f"Could not connect to backend: {e}")
+st.title("Ask the Knowledge Base")
 
 question = st.text_input("Ask a question")
 
 if st.button("Ask"):
-    if question.strip():
+    if not question.strip():
+        st.warning("Please enter a question.")
+    else:
         with st.spinner("Searching..."):
             try:
                 response = requests.post(
-                    "http://127.0.0.1:8000/ask", json={"question": question}
+                    f"{API_URL}/ask", json={"question": question}, timeout=60
                 )
-                st.write("Status Code:", response.status_code)
-                st.json(response.json())
-            except Exception as e:
-                st.error(f"Error querying backend: {e}")
+            except requests.RequestException as e:
+                st.error(f"Could not reach the backend: {e}")
+            else:
+                if response.status_code == 200:
+                    data = response.json()
+                    st.write(data["answer"])
+                    with st.expander("Sources"):
+                        st.json(data["sources"])
+                else:
+                    st.error(response.json().get("detail", "Request failed"))
