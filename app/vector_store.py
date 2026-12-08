@@ -177,3 +177,43 @@ def search_similar(query_embedding: list[float], k: int = 3) -> list[dict]:
         )
 
     return relevant_chunks
+
+
+def list_documents() -> list[dict]:
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute("""
+                SELECT d.id, d.filename, d.status, d.created_at, COUNT(c.id)
+                FROM documents AS d
+                LEFT JOIN chunks AS c ON c.document_id = d.id
+                GROUP BY d.id
+                ORDER BY d.created_at DESC
+                """)
+            rows = cursor.fetchall()
+
+    return [
+        {
+            "id": row[0],
+            "filename": row[1],
+            "status": row[2],
+            "created_at": row[3].isoformat(),
+            "chunks": row[4],
+        }
+        for row in rows
+    ]
+
+
+def delete_document(document_id: int) -> str | None:
+    """Delete a document row (its chunks cascade). Returns the stored PDF path."""
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                "DELETE FROM documents WHERE id = %s RETURNING storage_path",
+                (document_id,),
+            )
+            row = cursor.fetchone()
+
+    if row is None:
+        raise LookupError(f"Document {document_id} not found.")
+
+    return row[0]
