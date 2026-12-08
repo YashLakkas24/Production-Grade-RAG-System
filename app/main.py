@@ -7,17 +7,17 @@ from app.ingestion import extract_text
 app = FastAPI()
 
 
-@app.post("/files")
-async def upload_file(file: UploadFile = File()):
+# @app.post("/files")
+# async def upload_file(file: UploadFile = File()):
 
-    chunks, page_boundaries, store_result = await extract_text(file)
+#     chunks, page_boundaries, store_result = await extract_text(file)
 
-    return {
-        "filename": file.filename,
-        "chunks": len(chunks),
-        "page_boundaries": page_boundaries,
-        "store_result": store_result,
-    }
+#     return {
+#         "filename": file.filename,
+#         "chunks": len(chunks),
+#         "page_boundaries": page_boundaries,
+#         "store_result": store_result,
+#     }
 
 
 class AskRequest(BaseModel):
