@@ -17,4 +17,4 @@ class AskRequest(BaseModel):
 async def ask_question(request: AskRequest):
     relevant_chunks = retrieve_chunks(request.question)
     answer = generate_answer(request.question, relevant_chunks)
-    return {"answer": answer, "resources": relevant_chunks}
+    return {"answer": answer, "sources": relevant_chunks}

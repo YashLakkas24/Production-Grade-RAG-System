@@ -27,9 +27,51 @@ router = APIRouter(prefix="/admin", dependencies=[Depends(require_admin)])
 
 
 @router.post("/documents")
-async def upload_document(file: UploadFile = File()):
-    chunks, _, store_result = await extract_text(file)
-    return {"filename": file.filename, "chunks": len(chunks), **store_result}
+async def upload_document(files: list[UploadFile] = File(...)):
+    results = []
+
+    for file in files:
+        try:
+            chunks, _, store_result = await extract_text(file)
+            results.append(
+                {
+                    "filename": file.filename,
+                    "status": "success",
+                    "chunks": len(chunks),
+                    **store_result,
+                }
+            )
+        except HTTPException as exc:
+            results.append(
+                {
+                    "filename": file.filename,
+                    "status": "failed",
+                    "error": exc.detail,
+                }
+            )
+
+        except Exception:
+            logging.exception("Failed to process %s", file.filename)
+
+            results.append(
+                {
+                    "filename": file.filename,
+                    "status": "failed",
+                    "error": "An unexpected error occurred.",
+                }
+            )
+
+        finally:
+            await file.close()
+
+    successful = sum(r["status"] == "success" for r in results)
+
+    return {
+        "total": len(results),
+        "successful": successful,
+        "failed": len(results) - successful,
+        "results": results,
+    }
 
 
 @router.get("/documents")

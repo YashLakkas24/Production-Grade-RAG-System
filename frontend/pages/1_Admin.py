@@ -13,23 +13,48 @@ if not api_key:
 
 headers = {"X-API-Key": api_key}
 
-uploaded_file = st.file_uploader("Upload PDF", type=["pdf"])
+uploaded_files = (
+    st.file_uploader("Upload PDF", type=["pdf"], accept_multiple_files=True),
+)
 
-if uploaded_file and st.button("Process PDF"):
-    files = {"file": (uploaded_file.name, uploaded_file.getvalue(), "application/pdf")}
-    with st.spinner("Processing PDF..."):
+if uploaded_files and st.button("Process PDFs"):
+    files = {
+        "file": (file.name, file.getvalue(), "application/pdf")
+        for file in uploaded_files
+    }
+    with st.spinner(f"Processing {len(uploaded_files)} documents..."):
         try:
+
             response = requests.post(
-                f"{API_URL}/admin/documents", files=files, headers=headers, timeout=300
+                f"{API_URL}/admin/documents",
+                files=files,
+                headers=headers,
+                timeout=600,
             )
-        except requests.RequestException as e:
-            st.error(f"Could not reach the backend: {e}")
-        else:
+
             if response.status_code == 200:
-                st.success("Uploaded successfully")
-                st.json(response.json())
+                data = response.json()
+
+                st.success(
+                    f"Processed {data['successful']} of {data['total']} documents."
+                )
+
+                for result in data["results"]:
+                    if result["status"] == "success":
+                        st.success(
+                            f"{result['filename']}: "
+                            f"{result['chunks']} chunks stored"
+                        )
+                    else:
+                        st.error(f"{result['filename']}: {result['error']}")
+
+                st.rerun()
+
             else:
                 st.error(response.json().get("detail", "Upload failed"))
+
+        except requests.RequestException as e:
+            st.error(f"Could not reach the backend: {e}")
 
 st.subheader("Documents")
 
