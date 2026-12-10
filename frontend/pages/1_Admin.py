@@ -13,14 +13,17 @@ if not api_key:
 
 headers = {"X-API-Key": api_key}
 
-uploaded_files = (
-    st.file_uploader("Upload PDF", type=["pdf"], accept_multiple_files=True),
+uploaded_files = st.file_uploader(
+    "Upload PDF", type=["pdf"], accept_multiple_files=True
 )
 
 if uploaded_files and st.button("Process PDFs"):
     files = {
-        "file": (file.name, file.getvalue(), "application/pdf")
-        for file in uploaded_files
+        (
+            "files",
+            (uploaded_file.name, uploaded_file.getvalue(), "application/pdf"),
+        )
+        for uploaded_file in uploaded_files
     }
     with st.spinner(f"Processing {len(uploaded_files)} documents..."):
         try:
@@ -48,7 +51,7 @@ if uploaded_files and st.button("Process PDFs"):
                     else:
                         st.error(f"{result['filename']}: {result['error']}")
 
-                st.rerun()
+                # st.rerun()
 
             else:
                 st.error(response.json().get("detail", "Upload failed"))

@@ -47,6 +47,10 @@ async def extract_text(file: UploadFile):
     for pg_no, page in enumerate(reader.pages, start=1):
         text = page.extract_text()
 
+        if text is not None:
+            # PostgreSQL TEXT fields cannot contain NUL characters.
+            text = text.replace("\x00", "")
+
         if text is None or not text.strip():
             logging.warning(
                 "Page %s in %s contains no extractable text. Skipping.",
