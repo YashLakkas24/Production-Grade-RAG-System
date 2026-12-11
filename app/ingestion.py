@@ -1,10 +1,9 @@
 import logging
 from bisect import bisect_right
-from io import BytesIO
 from pathlib import Path
 
 from fastapi import HTTPException, UploadFile
-from pypdf import PdfReader
+from app.pdf_processing import extract_pdf_text
 
 from app.embeddings import generate_embeddings
 from app.vector_store import (
@@ -34,39 +33,17 @@ async def extract_text(file: UploadFile):
         raise HTTPException(status_code=400, detail="The uploaded PDF is empty.")
 
     try:
-        reader = PdfReader(BytesIO(contents))
+        full_text, page_boundaries, page_count = extract_pdf_text(contents, filename)
+
     except Exception as exc:
         raise HTTPException(
             status_code=400,
             detail="The uploaded file could not be read as a valid PDF.",
         ) from exc
 
-    full_text = ""
-    page_boundaries = []
-
-    for pg_no, page in enumerate(reader.pages, start=1):
-        text = page.extract_text()
-
-        if text is not None:
-            # PostgreSQL TEXT fields cannot contain NUL characters.
-            text = text.replace("\x00", "")
-
-        if text is None or not text.strip():
-            logging.warning(
-                "Page %s in %s contains no extractable text. Skipping.",
-                pg_no,
-                filename,
-            )
-            continue
-
-        text = text.strip()
-        page_boundaries.append((pg_no, len(full_text)))
-        full_text += text + "\n"
-
     if not full_text.strip():
         raise HTTPException(
-            status_code=400,
-            detail="No extractable text was found in the PDF.",
+            status_code=400, detail="No extractable text was found in the PDF."
         )
 
     chunks = split_text(full_text, page_boundaries, filename)
