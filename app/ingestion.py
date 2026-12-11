@@ -109,13 +109,10 @@ def split_text(
     page_starts = [offset for page, offset in page_boundaries]
 
     start = 0
+    stride = chunk_size - overlap
 
     while start < len(full_text):
         end = min(start + chunk_size, len(full_text))
-
-        if end == len(full_text):
-            break
-
         chunk_text = full_text[start:end]
 
         start_page_index = bisect_right(page_starts, start) - 1
@@ -132,6 +129,10 @@ def split_text(
                 "end": end,
             }
         )
-        start += chunk_size - overlap
+
+        if end == len(full_text):
+            break
+
+        start += stride
 
     return chunks
