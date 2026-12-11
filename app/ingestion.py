@@ -112,6 +112,10 @@ def split_text(
 
     while start < len(full_text):
         end = min(start + chunk_size, len(full_text))
+
+        if end == len(full_text):
+            break
+
         chunk_text = full_text[start:end]
 
         start_page_index = bisect_right(page_starts, start) - 1

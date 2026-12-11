@@ -7,8 +7,8 @@
   "embedding_model": "text-embedding-3-small",
   "embedding_dimension": 1536,
   "pypdf_version": "6.19.0",
-  "git_commit_sha": "31821228dc185fcb9535f75ccfaa4a66ef5c0884",
-  "git_working_tree_dirty": true,
+  "git_commit_sha": "4f13660632b67624d6c83475f2afd529d422f86e",
+  "git_working_tree_dirty": false,
   "documents": [
     {
       "filename": "Syllabus Sem 5 A.Y. 26-27.pdf",
