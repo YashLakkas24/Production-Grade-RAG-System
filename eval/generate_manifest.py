@@ -156,7 +156,8 @@ def generate_manifest() -> dict:
             {
                 "filename": filename,
                 "document_id": document["document_id"],
-                "pdf_sha": pdf_hash,
+                "status":document["status"],
+                "pdf_sha256": pdf_hash,
                 "page_count": page_count,
                 "chunk_count": document["chunk_count"],
                 "extracted_text_sha256": text_hash,

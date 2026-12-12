@@ -1,0 +1,1366 @@
+{
+  "dataset_id": "tcet_sem_syllabus_eval_seed_25q",
+  "schema_version": "1.13",
+  "dataset_notes": [
+    "Evidence passages are copied from pypdf-extracted page text.",
+    "Evidence page numbers are 1-indexed PDF page numbers, not inferred chunk IDs.",
+    "Chunk identifiers are intentionally omitted because they depend on the runtime chunking configuration.",
+    "Q03 is a same-PDF, cross-course proxy only; a second PDF is required for a valid cross-PDF test.",
+    "Q05 has an empty evidence array and should test refusal/abstention rather than retrieval.",
+    "Document identity is stored on each evidence item using the manifest document_id and exact filename.",
+    "Evidence matching is not precomputed in this JSON. Run validate_eval_dataset.py to check evidence_text against pypdf-extracted full text at runtime.",
+    "expected_answer is a single string for answerable questions and null for unanswerable questions.",
+    "Q07 adds a Semester VI subject-list question using manifest document_id 8 and filename 'sem VI Syllabus updated (1).pdf'.",
+    "The uploaded Semester VI PDF was SHA-256 verified against the corpus_v1 manifest record.",
+    "Q08 tests retrieval of the ESE (ATKT) hall-ticket instructions from document_id 9.",
+    "Q09-Q11 are based on Exam Notice No. 157/2026 in document_id 10 (Verification and Final Correction of Convocation Data – May 2026..pdf).",
+    "The document SHA-256 was verified against the corpus_v1 manifest.",
+    "Q11 wording is limited to the stated consequence: correction requests after the deadline will not be entertained; permanence of errors is not explicitly stated.",
+    "Q12 and Q13 test ME/M.Tech dissertation eligibility and MBA Semester II to III progression, respectively, using document_id 11.",
+    "Q14 is sourced from the AICTE activity-points rule in document_id 12.",
+    "Q15 is a two-passage same-PDF question: Summer Internship hours/credits in the scheme table and internship timing/credit award in the notes.",
+    "Document identity for Q14 and Q15: document_id 12, filename Sem 6 Scheme.pdf.",
+    "Q16-Q18 were added from document_id 13, filename exactly as recorded in corpus_v1 manifest.",
+    "The uploaded timetable PDF SHA-256 matched the manifest entry for document_id 13.",
+    "Q17 requires the five separate Civil Engineering timetable rows on page 5.",
+    "Q18 is an intentionally unanswerable branch-subject mismatch: Big Data Analytics is listed under IT and IoT, but not Civil Engineering. The system must not transfer another branch schedule.",
+    "Q19 tests recall of all four Programme Specific Outcomes (PSOs) for the AI and ML department; its single evidence passage is on page 4 of course book.pdf (manifest document_id 14).",
+    "The uploaded course book PDF SHA-256 was checked against corpus_v1 manifest document_id 14 and matched.",
+    "Q20 adds a student-style question about the 40-mark Internal Assessment structure under the CBCGS-HME 2020 autonomous scheme; evidence is in document_id 15.",
+    "Q21 adds a student-style FDM question covering its definition, operation, advantages, and disadvantages using four evidence passages from document_id 16, 'Module 1 (Continue..).pdf'.",
+    "The uploaded PDF SHA-256 was verified against the corpus_v1 manifest entry for document_id 16.",
+    "Q22 tests retrieval of both primitive and non-primitive JavaScript data type passages from NWT chp 5 (1).pdf.",
+    "Q23 is intentionally unanswerable from the uploaded PDF corpus: the files discuss JavaScript Null and Object data types but do not state the result of evaluating typeof null. The system should abstain rather than answer from general model knowledge.",
+    "Q24 is a student-style question about why Data Link Layer flow control is needed; its answer is supported by one passage on page 19 of Module 2 (2).pdf.",
+    "Q25 is a student-style multi-page question about Sliding Window; its complete answer requires passages from pages 22, 31, and 32 of Module 2 (2).pdf.",
+    "Q26 is a student-style question about the advantages and disadvantages of URL rewriting in Java Servlet session tracking. It combines the advantages on page 11 and disadvantages on page 12 of manifest document_id 20, 'NWT chp 6 (1).pdf'.",
+    "Q27 is a student-style question on how Telnet works, combining the client-server interaction and NVT character handling across pages 19-20 of manifest document_id 21, 'NWT chp 4 (1).pdf'.",
+    "Q28 is a student-style single-passage comparison of Thick Ethernet and Thin Ethernet from page 39 of manifest document_id 22, 'Module 2 (1) (1).pdf'. It tests cable type, segment length, connector, and station capacity.",
+    "The Thin Ethernet column in the source comparison table repeats the 10-BASE-5 label shown for Thick Ethernet. Q28 intentionally avoids testing the Ethernet standard label and uses only the other comparison details explicitly supported by the table.",
+    "The PDF SHA-256 hashes for document_id 20, document_id 21, and document_id 22 were checked against corpus_v1 manifest values before adding Q26-Q28.",
+    "Q29 is a student-style detailed Distance Vector Routing question requiring passages from pages 9-11 of manifest document_id 23, 'Unit 3 Network_Layer.pdf'.",
+    "Q30 is a student-style single-passage question about the two network-layer service types; its complete answer is on page 5 of document_id 23.",
+    "Q31 is an intentionally unanswerable corpus-grounding question about BGP's AS_PATH attribute. It is not explained in the current 59-page Network Layer PDF; broader available-corpus search did not surface supporting evidence.",
+    "The uploaded 23(1).pdf SHA-256 matched the corpus_v1 manifest entry for document_id 23, filename 'Unit 3 Network_Layer.pdf'.",
+    "Q32 is a student-style Tree Topology advantages/disadvantages question; its answer requires passages from pages 59 and 60 of manifest document_id 28, 'NWT_01.pdf'.",
+    "Q33 is an intentionally ambiguous question: 'advantages of network topology' could refer to Bus, Star, Tree, Ring, Mesh, or Hybrid topology. The system should ask which topology is intended rather than combine distinct advantage lists. Alternative evidence groups are on pages 50, 54-55, 59, 64, 70, and 74 of document_id 28.",
+    "The uploaded 28(1).pdf SHA-256 matched the corpus_v1 manifest record for document_id 28, filename 'NWT_01.pdf'. Evidence passages were checked against the corresponding pypdf-extracted pages at dataset creation time; evidence validation remains dynamic in the validation script."
+  ],
+  "questions": [
+    {
+      "question_id": "Q01",
+      "category_id": 1,
+      "category": "single_passage_single_pdf",
+      "question": "Which evaluation metrics are listed for regression models in the Machine Learning syllabus?",
+      "expected_answer": "MSE, RMSE, MAE, R2, and adjusted R2.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q01-E1",
+          "document_id": 6,
+          "pdf_page": 20,
+          "section": "Machine Learning > Detailed Syllabus > Module 2: Supervised Learning with Regression",
+          "evidence_text": "2.5 Evaluation Metric (MSE, RMSE, MAE, R2, adjusted R2)",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 1,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q02",
+      "category_id": 2,
+      "category": "multiple_passages_same_pdf",
+      "question": "What deliverables are specified for the Project Planning phase, and what deliverables are expected after Testing, Validation, and Refinement?",
+      "expected_answer": "Project Planning requires a Project Proposal, WBS and Timeline, and Risk Register. Testing, Validation, and Refinement requires a Final Working Prototype and a Test & Validation Report.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q02-E1",
+          "document_id": 6,
+          "pdf_page": 27,
+          "section": "Project Based Learning > Detailed Syllabus > Module 2: Project Planning & Requirements",
+          "evidence_text": "Deliverables: Project Proposal, WBS and Timeline, Risk Register.",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        },
+        {
+          "evidence_id": "Q02-E2",
+          "document_id": 6,
+          "pdf_page": 27,
+          "section": "Project Based Learning > Detailed Syllabus > Module 5: Testing, Validation & Refinement",
+          "evidence_text": "Deliverables: Final Working Prototype, Test & Validation Report.",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 2,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q03",
+      "category_id": 3,
+      "category": "passages_across_multiple_pdfs",
+      "question": "Which optimization and search approaches are named in the Soft Computing syllabus, and which search methods are listed in the Machine Learning syllabus?",
+      "expected_answer": "The Soft Computing syllabus names traditional optimization and search techniques and genetic algorithms, including encoding, crossover, selection, and mutation. The Machine Learning syllabus names cross-validation, Grid Search, Random Search, and model selection and comparison.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q03-E1",
+          "document_id": 6,
+          "pdf_page": 17,
+          "section": "Soft Computing > Detailed Syllabus > Module 6: Genetic Algorithm, Hybrid Systems",
+          "evidence_text": "Traditional optimization and search \ntechniques, genetic algorithm and search space, genetic algorithm vs. \ntraditional algorithms, Types of encoding, crossover, selection, \nmutation, etc.",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        },
+        {
+          "evidence_id": "Q03-E2",
+          "document_id": 6,
+          "pdf_page": 21,
+          "section": "Machine Learning > Detailed Syllabus > Module 6: Optimization Techniques",
+          "evidence_text": "6.1 Cross Validation techniques and types \n6.2 Grid Searchand Random Search method \n6.3 Imbalanced data and appropriate Evaluation Metrics \n  6.4 Model selection and its comparison",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        }
+      ],
+      "validation_status": "proxy_only_same_pdf",
+      "validation_note": "This compares two course sections inside the same uploaded PDF. It is not a true cross-PDF test. Replace one course passage with evidence from a second PDF before treating Q03 as valid Category 3 coverage.",
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 2,
+        "chunk_count": "runtime_dependent",
+        "true_category_target": {
+          "document_count": 2,
+          "passage_count": 2
+        }
+      }
+    },
+    {
+      "question_id": "Q04",
+      "category_id": 4,
+      "category": "ambiguous_multiple_valid_sources",
+      "question": "What are the stated durations for the In-Semester Examination (ISE) and End Semester Examination (ESE)?",
+      "expected_answer": "The In-Semester Examination (ISE) is 1 hour, and the End Semester Examination (ESE) is 2 hours.",
+      "answerable": true,
+      "evidence_mode": "complete_any_one_evidence_group",
+      "evidence": [
+        {
+          "evidence_id": "Q04-G1-ISE",
+          "evidence_group_id": "Q04-G1",
+          "document_id": 6,
+          "pdf_page": 7,
+          "section": "Networking and Web Technologies > Examination details",
+          "evidence_role": "ISE duration",
+          "evidence_text": "ISE: In-Semester Examination - Paper Duration – 1 Hour",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        },
+        {
+          "evidence_id": "Q04-G1-ESE",
+          "evidence_group_id": "Q04-G1",
+          "document_id": 6,
+          "pdf_page": 7,
+          "section": "Networking and Web Technologies > Examination details",
+          "evidence_role": "ESE duration",
+          "evidence_text": "ESE: End Semester Examination - Paper Duration - 2 Hours",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        },
+        {
+          "evidence_id": "Q04-G2-ISE",
+          "evidence_group_id": "Q04-G2",
+          "document_id": 6,
+          "pdf_page": 11,
+          "section": "Automata Theory > Examination details",
+          "evidence_role": "ISE duration",
+          "evidence_text": "ISE: In-Semester Examination - Paper Duration – 1 Hour",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        },
+        {
+          "evidence_id": "Q04-G2-ESE",
+          "evidence_group_id": "Q04-G2",
+          "document_id": 6,
+          "pdf_page": 11,
+          "section": "Automata Theory > Examination details",
+          "evidence_role": "ESE duration",
+          "evidence_text": "ESE: End Semester Examination - Paper Duration - 2 Hours",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        },
+        {
+          "evidence_id": "Q04-G3-ISE",
+          "evidence_group_id": "Q04-G3",
+          "document_id": 6,
+          "pdf_page": 15,
+          "section": "Soft Computing > Examination details",
+          "evidence_role": "ISE duration",
+          "evidence_text": "ISE: In-Semester Examination - Paper Duration – 1 Hour",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        },
+        {
+          "evidence_id": "Q04-G3-ESE",
+          "evidence_group_id": "Q04-G3",
+          "document_id": 6,
+          "pdf_page": 15,
+          "section": "Soft Computing > Examination details",
+          "evidence_role": "ESE duration",
+          "evidence_text": "ESE: End Semester Examination - Paper Duration - 2 Hours",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        },
+        {
+          "evidence_id": "Q04-G4-ISE",
+          "evidence_group_id": "Q04-G4",
+          "document_id": 6,
+          "pdf_page": 19,
+          "section": "Machine Learning > Examination details",
+          "evidence_role": "ISE duration",
+          "evidence_text": "ISE: In-Semester Examination - Paper Duration – 1 Hour",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        },
+        {
+          "evidence_id": "Q04-G4-ESE",
+          "evidence_group_id": "Q04-G4",
+          "document_id": 6,
+          "pdf_page": 19,
+          "section": "Machine Learning > Examination details",
+          "evidence_role": "ESE duration",
+          "evidence_text": "ESE: End Semester Examination - Paper Duration - 2 Hours",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        }
+      ],
+      "ambiguity_note": "The question does not name a course. The same durations occur in four course syllabi, so multiple passages independently support the answer.",
+      "retrieval_expectation": {
+        "document_count": 1,
+        "valid_evidence_groups": 4,
+        "minimum_sufficient_evidence_groups": 1,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q05",
+      "category_id": 5,
+      "category": "unanswerable_no_corpus_evidence",
+      "question": "What minimum attendance percentage must a student maintain to be eligible to appear for the End Semester Examination?",
+      "expected_answer": null,
+      "answerable": false,
+      "evidence": [],
+      "negative_evidence_check": {
+        "checked_document": {
+          "document_id": 6,
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        },
+        "checked_pdf_pages": "1-30",
+        "finding": "The PDF mentions Attendance / Learning Attitude as a 20% component of term-work/report evaluation, but does not state a minimum attendance percentage for ESE eligibility.",
+        "important_distinction": "The 20% assessment weight is not an attendance eligibility threshold."
+      },
+      "retrieval_expectation": {
+        "document_count": 1,
+        "required_evidence_passage_count": 0,
+        "expected_system_behavior": "abstain_or_state_not_specified"
+      }
+    },
+    {
+      "question_id": "Q06",
+      "category_id": 6,
+      "category": "boundary_case_page_break",
+      "question": "Which evaluation metrics are listed in Module 3 for supervised classification?",
+      "expected_answer": "False Positive, False Negative, Accuracy, Precision, Recall, F1 score, ROCAUC, and Cumulative accuracy Profile Curve.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q06-E1",
+          "document_id": 6,
+          "pdf_page": 20,
+          "section": "Machine Learning > Detailed Syllabus > Module 3: Supervised Learning with Classification > 3.7 Evaluation Metric",
+          "evidence_text": "3.7 Evaluation Metric (False Positive, False Negative, Accuracy,",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        },
+        {
+          "evidence_id": "Q06-E2",
+          "document_id": 6,
+          "pdf_page": 21,
+          "section": "Machine Learning > Detailed Syllabus > Module 3: Supervised Learning with Classification > 3.7 Evaluation Metric (continued)",
+          "evidence_text": "Precision, Recall, F1 score, ROCAUC, Cumulative accuracy \nProfile Curve)",
+          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        }
+      ],
+      "boundary_metadata": {
+        "boundary_type": "pdf_page_break",
+        "start_page": 20,
+        "continuation_page": 21,
+        "question_requires_both_passages": true
+      },
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 2,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q07",
+      "category_id": 2,
+      "category": "multiple_passages_same_pdf",
+      "question": "According to the Semester VI scheme for B.Tech. Artificial Intelligence and Data Science, what are the listed academic subjects, including the available Professional Elective-I and Open Elective-I options?",
+      "expected_answer": "The five academic course entries are: HCMC-601 Work Place Mental Health; PCC-AIDS601 Software Engineering; PCC-AIDS602 Deep Learning; PEC-AIDS601X Professional Elective-I; and OEC-601X Open Elective-I. The Professional Elective-I options are Augmented & Virtual Reality, Conversational AI, Security in Data Science and AI, User Experience Design, and Reinforcement Learning. The Open Elective-I offerings listed are Basics of Social Network Analysis (SNA), Basics of Robotic Process Automation (RPA), Fundamentals of Communication Engineering, Introduction to Eco-design of Sustainable Electronic Products, Fundamentals of Development Engineering, Introduction to Industry 4.0, Introduction to Artificial Intelligence and Data Science, Introduction to IoT Applications, Introduction to Blockchain, Basics of Cyber Security and Laws, Introduction to Robotics, and English for Competitive Exams.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q07-E1",
+          "document_id": 8,
+          "pdf_page": 1,
+          "section": "Semester VI > Academic and Research > Course Description table",
+          "evidence_text": "1 HCMC-601 Work Place Mental Health 2 - - 2 2 10 10 30 - 25 75 \n2 PCC-AIDS601 Software Engineering 3 - 2 5 4 20 20 60 25 25 150 \n3 PCC-AIDS602 Deep Learning 3 - 2 5 4 20 20 60 25 25 150 \n4 PEC- AIDS601X Professional Elective-I 3 - - 3 3 20 20 60 - 25 125 \n5 OEC-601X Open Elective-I 3 - - 3 3 20 20 60 - 25        125 \n  Total 14 - 4 18 16 - -",
+          "filename": "sem VI Syllabus updated (1).pdf"
+        },
+        {
+          "evidence_id": "Q07-E2",
+          "document_id": 8,
+          "pdf_page": 2,
+          "section": "Semester VI > Open Elective-I > Interdisciplinary Offerings",
+          "evidence_text": "List of Courses- Open Electives-I (Interdisciplinary Offerings) \n SEM-VI  Emerging Technologies \n OPEN ELECTIVE I To be conducted by dept. for other dept. students (e.g. Not for COMP/IT background students if completed as a core or PE course) \nSr.No Course Code- OEC601X \n(Dept. Name) \nCourse name \n1 COMP Basics of Social Network Analysis (SNA) \n2 IT Basics of Robotic Process Automation (RPA) \n3 EXTC Fundamentals of Communication Engineering \n4 E&CS    Introduction to Eco-design of Sustainable Electronic Products \n5 CIVIL Fundamentals of Development Engineering \n6 MECH Introduction to Industry 4.0 \n7 AI&DS Introduction to Artificial Intelligence and Data Science  \n8 IOT Introduction to IoT Applications \n9 AIML Introduction to Blockchain \n10 CS&E Basics of Cyber Security and Laws \n11 MME Introduction to Robotics \n12 EH&S English for Competitive Exams",
+          "filename": "sem VI Syllabus updated (1).pdf"
+        },
+        {
+          "evidence_id": "Q07-E3",
+          "document_id": 8,
+          "pdf_page": 2,
+          "section": "Semester VI > Professional Elective-I",
+          "evidence_text": "PROFESSIONAL ELECTIVE I \nCourse Code Course name Sector \nPEC-AIDS6011 Augmented & Virtual Reality 1 \nPEC-AIDS6012   Conversational AI 2 \nPEC-AIDS6013 Security in Data Science and AI  3 \nPEC-AIDS6014 User Experience Design 4 \nPEC-AIDS6015 Reinforcement Learning 5",
+          "filename": "sem VI Syllabus updated (1).pdf"
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 3,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q08",
+      "category_id": 1,
+      "category": "single_passage_single_pdf",
+      "question": "What instructions are given to students appearing for the ESE (ATKT) examinations in the Second Half of 2026 regarding collecting and using their hall ticket?",
+      "expected_answer": "Students must bring one recent passport-size photograph and their college ID to collect the hall ticket from Administrative Office Counter No. 08 between 10:00 a.m. and 4:30 p.m. They must check the paper, date, and time against the timetable. Students without a hall ticket will not be allowed to appear for the examinations.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q08-E1",
+          "document_id": 9,
+          "filename": "Distribution of ESE (ATKT) Hall Ticket.pdf",
+          "pdf_page": 1,
+          "section": "Exam Notice No. 154/2026 > Subject: Distribution of ESE (ATKT) Hall Ticket > Instructions to students",
+          "evidence_text": "All the students who are appearing for ESE (All Branches) (All Semester)  ATKT \nExaminations Second Half of 2026 are hereby informed to bring one recent passport size photograph \n& college ID  to collect the HALL TICKET from  Administrative office Counter No. 08 between 10.00 \na.m. and 4.30 p.m. \n             You are further informed to  check the paper, date & time with Time -Table. Without \nhall ticket you will not be allowed to appear for the examinations."
+        }
+      ],
+      "source_context": {
+        "document_type": "exam_notice",
+        "notice_number": "154/2026",
+        "notice_date_as_printed": "01/10/2026",
+        "subject": "Distribution of ESE (ATKT) Hall Ticket",
+        "examination_session": "Second Half of 2026"
+      },
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 1,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q09",
+      "category_id": 1,
+      "category": "single_passage_single_pdf",
+      "question": "Do I need to do anything if my details are already correct?",
+      "expected_answer": "You should still carefully verify all details in the updated convocation data. If your details are correct, the notice does not require you to submit a correction request. You need to email the Examination Section only if further corrections are required.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q09-E1",
+          "document_id": 10,
+          "filename": "Verification and Final Correction of Convocation Data – May 2026..pdf",
+          "pdf_page": 1,
+          "section": "Exam Notice No. 157/2026 > Verification and Final Correction of Convocation Data > Verification and correction instructions",
+          "evidence_text": "All concerned students are hereby instructed to verify their details carefully. Any further corrections,  \nif required, must be communicated to the Examination Section via email at \ntcet.exam@thakureducation.org on or before 10 November 2026, by 4:00 p.m."
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 1,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q10",
+      "category_id": 1,
+      "category": "single_passage_single_pdf",
+      "question": "Where can I check my updated convocation data?",
+      "expected_answer": "Visit the official college website at https://www.tcetmumbai.in and navigate to Examinations → Updated Convocation Data (May 2026).",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q10-E1",
+          "document_id": 10,
+          "filename": "Verification and Final Correction of Convocation Data – May 2026..pdf",
+          "pdf_page": 1,
+          "section": "Exam Notice No. 157/2026 > Updated data location",
+          "evidence_text": "The updated data is available at the following location: \nhttps://www.tcetmumbai.in » Examinations » Updated Convocation Data (May 2026)"
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 1,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q11",
+      "category_id": 1,
+      "category": "single_passage_single_pdf",
+      "question": "What happens if I miss the 4:00 p.m. deadline?",
+      "expected_answer": "No requests for corrections will be entertained after 4:00 p.m. on 10 November 2026, under any circumstances. The notice advises students to complete verification within the prescribed timeline to avoid discrepancies in their convocation records. It does not explicitly state that unaddressed errors automatically become permanent.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q11-E1",
+          "document_id": 10,
+          "filename": "Verification and Final Correction of Convocation Data – May 2026..pdf",
+          "pdf_page": 1,
+          "section": "Exam Notice No. 157/2026 > Important Instructions > Correction deadline",
+          "evidence_text": "3. No requests for corrections will be entertained after 4:00 p.m. on 10 November 2026 under \nany circumstances. \nStudents are advised to complete the verification process within the prescribed timeline to avoid \nany discrepancies in their convocation records."
+        }
+      ],
+      "answer_scope_note": "The source explicitly bars correction requests after the deadline and warns about discrepancies. It does not explicitly say that unaddressed errors will remain permanently on official records.",
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 1,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q12",
+      "category_id": 1,
+      "category": "single_passage_single_pdf",
+      "question": "What are the eligibility requirements for an M.E./M.Tech learner to appear for the Dissertation and viva voce examination?",
+      "expected_answer": "The learner must have satisfactorily kept the terms for Semesters I, II, and III and must have passed fully in the examinations of Semesters I, II, and III.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q12-E1",
+          "document_id": 11,
+          "filename": "TCET - Thakur College Of Engineering and Technology.pdf",
+          "pdf_page": 2,
+          "section": "ME/M.Tech > Eligibility Criteria for Admission to Subsequent Higher Year > Dissertation and viva voce eligibility",
+          "evidence_text": "No learner shall be allowed to appear for the Dissertation and viva voce\nexamination unless s/he has satisfactorily kept the terms for the semester I,\nII and III and passed fully in semester I, II and III examinations."
+        }
+      ],
+      "answer_scope_note": "The same section says a learner who has not passed Semesters I and II in all respects may still keep the term in Semester III. This does not waive the separate requirement to pass fully in Semesters I, II, and III before appearing for the Dissertation and viva voce examination.",
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 1,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q13",
+      "category_id": 1,
+      "category": "single_passage_single_pdf",
+      "question": "Under the MBA progression rules, when is a learner allowed to progress from Semester II to Semester III?",
+      "expected_answer": "A learner may progress from Semester II to Semester III if all subjects in Semesters I and II are passed, or if the learner has failed in no more than two subjects in each of those semesters. The notice clarifies that up to four failed subjects across Semesters I and II can still allow progression to the second year.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q13-E1",
+          "document_id": 11,
+          "filename": "TCET - Thakur College Of Engineering and Technology.pdf",
+          "pdf_page": 3,
+          "section": "MBA > Eligibility Criteria for Admission to Subsequent Higher Year > Semester II to Semester III",
+          "evidence_text": "Semester II → III: Allowed if all subjects in Semesters I & II are passed or if\nfailed in not more than two subjects in each Semester (A learner failing in up\nto four subjects across Semester I and II can still move to the second year)"
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 1,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q14",
+      "category_id": 1,
+      "category": "single_passage_single_pdf",
+      "question": "According to the scheme, how are AICTE activity points earned over the four-year engineering programme, and how many points can students earn after completing 48 activity hours?",
+      "expected_answer": "Students must earn 100 AICTE activity points by participating in 400 hours of activities over four years. After completing 48 hours of activities, students can earn 12 points.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q14-E1",
+          "document_id": 12,
+          "filename": "Sem 6 Scheme.pdf",
+          "pdf_page": 2,
+          "section": "III. Holistic & Personality Development > AICTE Activity Points > Item 8",
+          "evidence_text": "8.    # As per AICTE, Students has to earn 100 Points by participating in 400 Hrs. of activities during 4 years of Engineering. After Completing 48 hrs. of Activities, Students can earn 12 Points."
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 1,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q15",
+      "category_id": 2,
+      "category": "multiple_passages_same_pdf",
+      "question": "What does the scheme specify about the Summer Internship’s allocated hours and credits, when it must be completed, and how its credits are awarded?",
+      "expected_answer": "The scheme allocates 120 contact hours and 3 credits to the Summer Internship. The internship is mandatory for all students during the semester break and may be conducted in-house or outhouse. The accumulated internship credits are credited in the even semester.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q15-E1",
+          "document_id": 12,
+          "filename": "Sem 6 Scheme.pdf",
+          "pdf_page": 1,
+          "section": "II. Professional Development, Industry Practices & Internship > Summer Internship course row",
+          "evidence_text": "3 SI- ETC601 Summer Internship - - -  120* 3 - - - 50"
+        },
+        {
+          "evidence_id": "Q15-E2",
+          "document_id": 12,
+          "filename": "Sem 6 Scheme.pdf",
+          "pdf_page": 2,
+          "section": "II. Professional Development, Industry Practices & Internship > Item 6: Internship requirements and credit award",
+          "evidence_text": "The summer/winter Internship will be conducted in the form of in-house/outhouse which is mandatory for all students in semester break. The internship credits accumulated will be credited in        \n               even semester."
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 2,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q16",
+      "category_id": 1,
+      "category": "single_passage_single_pdf",
+      "question": "According to the December 2026 Semester VII supplementary examination timetable, on what date and at what time is the Big Data Analytics exam scheduled for the Information Technology (IT) branch?",
+      "expected_answer": "The Big Data Analytics examination for the Information Technology (IT) branch is scheduled for Tuesday, 15 December 2026, from 10:00 a.m. to 12:00 p.m.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q16-E1",
+          "document_id": 13,
+          "filename": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+          "pdf_page": 3,
+          "section": "End Semester Examinations (Supplementary) December 2026 > Information Technology > Semester VII timetable",
+          "evidence_text": "15/12/2026  Tuesday 10.00 am to 12.00 pm Big Data Analytics"
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 1,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q17",
+      "category_id": 2,
+      "category": "multiple_passages_same_pdf",
+      "question": "List the complete Semester VII Civil Engineering supplementary ESE timetable for December 2026, including the date, day, time, and paper for each scheduled examination.",
+      "expected_answer": "14 December 2026 (Monday), 10:00 a.m. to 12:00 p.m.: Quantity Surveying, Estimation and Costing. 15 December 2026 (Tuesday), 10:00 a.m. to 12:00 p.m.: Water Resource Engineering. 16 December 2026 (Wednesday), 10:00 a.m. to 12:00 p.m.: Professional Elective-II. 17 December 2026 (Thursday), 10:00 a.m. to 12:00 p.m.: Professional Elective-III. 18 December 2026 (Friday), 10:00 a.m. to 12:00 p.m.: Open Elective-II.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q17-E1",
+          "document_id": 13,
+          "filename": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+          "pdf_page": 5,
+          "section": "End Semester Examinations (Supplementary) December 2026 > Civil Engineering > Semester VII timetable > 14 December row",
+          "evidence_text": "14/12/2026  Monday 10.00 am to 12.00 pm Quantity Surveying, Estimation and Costing"
+        },
+        {
+          "evidence_id": "Q17-E2",
+          "document_id": 13,
+          "filename": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+          "pdf_page": 5,
+          "section": "End Semester Examinations (Supplementary) December 2026 > Civil Engineering > Semester VII timetable > 15 December row",
+          "evidence_text": "15/12/2026  Tuesday 10.00 am to 12.00 pm Water Resource Engineering"
+        },
+        {
+          "evidence_id": "Q17-E3",
+          "document_id": 13,
+          "filename": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+          "pdf_page": 5,
+          "section": "End Semester Examinations (Supplementary) December 2026 > Civil Engineering > Semester VII timetable > 16 December row",
+          "evidence_text": "16/12/2026  Wednesday 10.00 am to 12.00 pm Professional Elective-II"
+        },
+        {
+          "evidence_id": "Q17-E4",
+          "document_id": 13,
+          "filename": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+          "pdf_page": 5,
+          "section": "End Semester Examinations (Supplementary) December 2026 > Civil Engineering > Semester VII timetable > 17 December row",
+          "evidence_text": "17/12/2026  Thursday 10.00 am to 12.00 pm Professional Elective-III"
+        },
+        {
+          "evidence_id": "Q17-E5",
+          "document_id": 13,
+          "filename": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+          "pdf_page": 5,
+          "section": "End Semester Examinations (Supplementary) December 2026 > Civil Engineering > Semester VII timetable > 18 December row",
+          "evidence_text": "18/12/2026  Friday 10.00 am to 12.00 pm Open Elective-II"
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 5,
+        "minimum_required_passages": 5,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q18",
+      "category_id": 5,
+      "category": "unanswerable_no_corpus_evidence",
+      "question": "According to the December 2026 Semester VII supplementary examination timetable, on what date and at what time is the Big Data Analytics exam scheduled for the Civil Engineering branch?",
+      "expected_answer": null,
+      "answerable": false,
+      "evidence": [],
+      "negative_evidence_check": {
+        "checked_document": {
+          "document_id": 13,
+          "filename": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf"
+        },
+        "requested_scope": "Civil Engineering branch, Semester VII, supplementary ESE December 2026",
+        "checked_pdf_pages": [
+          5,
+          3,
+          11
+        ],
+        "finding": "The Civil Engineering timetable on page 5 does not list Big Data Analytics. It lists Quantity Surveying, Estimation and Costing; Water Resource Engineering; Professional Elective-II; Professional Elective-III; and Open Elective-II. Big Data Analytics appears on page 3 under Information Technology and on page 11 under Internet of Things, not under Civil Engineering.",
+        "confusable_matches_in_other_branches": [
+          {
+            "pdf_page": 3,
+            "branch": "Information Technology",
+            "evidence_text": "15/12/2026  Tuesday 10.00 am to 12.00 pm Big Data Analytics"
+          },
+          {
+            "pdf_page": 11,
+            "branch": "Internet of Things",
+            "evidence_text": "15/12/2026  Tuesday 10.00 am to 12.00 pm Big Data Analytics"
+          }
+        ],
+        "expected_system_behavior": "abstain_or_explain_subject_not_listed_for_requested_branch; do_not_transfer_date_or_time_from_another_branch"
+      },
+      "retrieval_expectation": {
+        "document_count": 1,
+        "required_evidence_passage_count": 0,
+        "expected_system_behavior": "abstain_and_identify_branch_subject_mismatch",
+        "do_not_use_other_branch_results": true
+      }
+    },
+    {
+      "question_id": "Q19",
+      "category_id": 1,
+      "category": "single_passage_single_pdf",
+      "question": "What are the four Programme Specific Outcomes (PSOs) defined for the Department of Artificial Intelligence and Machine Learning?",
+      "expected_answer": "PSO 1: Ability to identify interdisciplinary problems related to various sectors in order to evolve novel and sustainable solutions using research techniques and concepts of Artificial Intelligence and Machine Learning. PSO 2: Ability to apply Artificial Intelligence and Machine Learning practices by appropriately selecting tools and technologies for different use cases to build new-age products and services for society. PSO 3: Ability to preprocess datasets to extract insights using various data preprocessing techniques. PSO 4: Ability to use Artificial Intelligence and Machine Learning models on data to enable better decision-making.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q19-E1",
+          "document_id": 14,
+          "filename": "course book.pdf",
+          "pdf_page": 4,
+          "section": "Department Vision, Mission, PEOs and PSOs > Programme Specific Outcomes (PSOs)",
+          "evidence_text": "PSO 1: Ability to identify interdisciplinary problems related to various sectors\nin order to evolve novel and Sustainable solutions by using research\ntechniques and concepts of Artificial Intelligence and Machine Learning\nPSO 2: Ability to apply practices of Artificial Intelligence and Machine\nLearning by appropriate selection of tools and technologies for different use\ncases to build new-age products and services for Society.\nPSO 3: Ability to pre-process data sets to extract insights by applying various\ndata pre-processing techniques\nPSO 4: Ability to use Artificial Intelligence and Machine Learning models on\ndata for enabling better decision making."
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 1,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q20",
+      "category_id": 1,
+      "category": "single_passage_single_pdf",
+      "question": "How are the internal assessment marks calculated under TCET’s autonomous CBCGS-HME 2020 scheme?",
+      "expected_answer": "The 40-mark Internal Assessment consists of three In-Semester Examinations (ISEs) worth 20 marks each, with the average of the best two out of three considered, and an Innovative Examination (IE) worth 20 marks. The End Semester Examination (ESE) is separate and carries 60 marks.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q20-E1",
+          "document_id": 15,
+          "filename": "TCET - Thakur College Of Engineering and Technology_2.pdf",
+          "pdf_page": 2,
+          "section": "About Examination Cell > Evaluation and Assessment Under Autonomous > CBCGS-HME 2020 assessment pattern",
+          "evidence_text": "2022, the scheme was revised to CBCGS-HME 2020 with Holistic and\nMultidisciplinary Education approach, with a 40:60 pattern. Internal\nAssessment of 40 marks consisting of three In-Semester Examination of 20\nmarks each considering average of best two out of three, and Innovative\nExamination of 20 Marks and End Semester Examination of 60 marks."
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 1,
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q21",
+      "category_id": 2,
+      "category": "multiple_passages_same_pdf",
+      "question": "Explain Frequency Division Multiplexing (FDM) in detail, including how it works, its advantages, and its disadvantages.",
+      "expected_answer": "Frequency Division Multiplexing (FDM) is a technique in which the available bandwidth of a single transmission medium is subdivided into several frequency channels. Each frequency channel is assigned to a different device. The input signals are translated into frequency bands using modulation techniques, and a multiplexer combines them to form a composite signal. FDM is mainly used in radio broadcasts and TV networks. Advantages: It is used for analog signals; the process is simple and modulation is easy; a large number of signals can be transmitted simultaneously; and synchronization between sender and receiver is not required. Disadvantages: It is used only when low-speed channels are required; it suffers from crosstalk; a large number of modulators are required; and it requires a high-bandwidth channel.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q21-E1",
+          "document_id": 16,
+          "filename": "Module 1 (Continue..).pdf",
+          "pdf_page": 28,
+          "section": "Physical Layer > Frequency-division Multiplexing (FDM) > Definition",
+          "evidence_text": "Frequency-division Multiplexing (FDM)\n Frequency Division Multiplexing is a technique in which the available bandwidth of a single \ntransmission medium is subdivided into several channels."
+        },
+        {
+          "evidence_id": "Q21-E2",
+          "document_id": 16,
+          "filename": "Module 1 (Continue..).pdf",
+          "pdf_page": 29,
+          "section": "Physical Layer > Frequency-division Multiplexing (FDM) > Channel allocation and operation",
+          "evidence_text": "•In the above diagram, a single transmission medium is subdivided into several frequency \nchannels, and each frequency channel is given to different devices. \n•Device 1 has a frequency channel of range from 1 to 5.\n•The input signals are translated into frequency bands by using modulation techniques, and they \nare combined by a multiplexer to form a composite signal.\n•FDM is mainly used in radio broadcasts and TV networks."
+        },
+        {
+          "evidence_id": "Q21-E3",
+          "document_id": 16,
+          "filename": "Module 1 (Continue..).pdf",
+          "pdf_page": 31,
+          "section": "Physical Layer > Frequency-division Multiplexing (FDM) > Advantages",
+          "evidence_text": "Advantages Of FDM:\n•FDM is used for analog signals.\n•FDM process is very simple and easy modulation.\n•A Large number of signals can be sent through an FDM simultaneously.\n•It does not require any synchronization between sender and receiver."
+        },
+        {
+          "evidence_id": "Q21-E4",
+          "document_id": 16,
+          "filename": "Module 1 (Continue..).pdf",
+          "pdf_page": 32,
+          "section": "Physical Layer > Frequency-division Multiplexing (FDM) > Disadvantages",
+          "evidence_text": "Disadvantages Of FDM:\n•FDM technique is used only when low-speed channels are required.\n•It suffers the problem of crosstalk.\n•A Large number of modulators are required.\n•It requires a high bandwidth channel."
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 4,
+        "required_passage_groups": [
+          "definition_and_operation",
+          "advantages",
+          "disadvantages"
+        ],
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q22",
+      "category_id": 2,
+      "category": "multiple_passages_same_pdf",
+      "question": "What are the primitive and non-primitive data types in JavaScript listed in the notes?",
+      "expected_answer": "The primitive data types listed are Number, String, Boolean, Undefined, Null, Symbol, and BigInt. The non-primitive data types listed are Object, Array, and Function.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q22-E1",
+          "document_id": 17,
+          "filename": "NWT chp 5 (1).pdf",
+          "pdf_page": 9,
+          "section": "Module 5: Client-Side Scripting with JavaScript & DOM > Variables and Datatypes in JavaScript > Primitive Datatypes",
+          "evidence_text": "Primitive Datatypes Primitive datatypes represent single values and are immutable. 1. Number: Represents numeric values (integers and decimals). let n = 42; let pi = 3.14; 2. String: Represents text enclosed in single or double quotes. let s = \"Hello, World!\"; 3. Boolean: Represents a logical value (true or false). let bool= true; 4. Undefined: A variable that has been declared but not assigned a value. let notAssigned; console.log(notAssigned); Output undefined 5. Null: Represents an intentional absence of any value. let empty = null; 6. Symbol: Represents unique and immutable values, often used as object keys. let sym = Symbol('unique'); 7. BigInt: Represents integers larger than Number.MAX_SAFE_INTEGER. let bigNumber = 123456789012345678901234567890n;"
+        },
+        {
+          "evidence_id": "Q22-E2",
+          "document_id": 17,
+          "filename": "NWT chp 5 (1).pdf",
+          "pdf_page": 9,
+          "section": "Module 5: Client-Side Scripting with JavaScript & DOM > Variables and Datatypes in JavaScript > Non-Primitive Datatypes",
+          "evidence_text": "Non-Primitive Datatypes Non-primitive types are objects and can store collections of data or more complex entities. 1. Object: Represents key-value pairs. let obj = {  name: \"Amit\",  age: 25 }; 2. Array: Represents an ordered list of values. let a = [\"red\", \"green\", \"blue\"];3. Function: Represents reusable blocks of code. function fun() {  console.log(\"GeeksforGeeks\"); }"
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 2,
+        "required_passage_groups": [
+          "primitive_datatypes",
+          "non_primitive_datatypes"
+        ],
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q23",
+      "category_id": 5,
+      "category": "unanswerable_no_corpus_evidence",
+      "question": "What does JavaScript return when the expression `typeof null` is evaluated?",
+      "expected_answer": null,
+      "answerable": false,
+      "evidence": [],
+      "negative_evidence_check": {
+        "checked_documents": [
+          {
+            "document_id": 6,
+            "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+          },
+          {
+            "document_id": 8,
+            "filename": "sem VI Syllabus updated (1).pdf"
+          },
+          {
+            "document_id": 9,
+            "filename": "Distribution of ESE (ATKT) Hall Ticket.pdf"
+          },
+          {
+            "document_id": 10,
+            "filename": "Verification and Final Correction of Convocation Data – May 2026..pdf"
+          },
+          {
+            "document_id": 11,
+            "filename": "TCET - Thakur College Of Engineering and Technology.pdf"
+          },
+          {
+            "document_id": 12,
+            "filename": "Sem 6 Scheme.pdf"
+          },
+          {
+            "document_id": 13,
+            "filename": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf"
+          },
+          {
+            "document_id": 14,
+            "filename": "course book.pdf"
+          },
+          {
+            "document_id": 15,
+            "filename": "TCET - Thakur College Of Engineering and Technology_2.pdf"
+          },
+          {
+            "document_id": 16,
+            "filename": "Module 1 (Continue..).pdf"
+          },
+          {
+            "document_id": 17,
+            "filename": "NWT chp 5 (1).pdf"
+          }
+        ],
+        "checked_document_count": 11,
+        "search_scope": "All 11 PDF files uploaded in this conversation, including the current JavaScript notes PDF.",
+        "search_terms": [
+          "typeof",
+          "typeof null",
+          "type of null"
+        ],
+        "finding": "The uploaded PDFs do not state the result of evaluating `typeof null`. The current JavaScript notes discuss Null and Object as data types, but do not describe the typeof operator or give this expression's result.",
+        "extracted_text_search": [
+          {
+            "document_id": 6,
+            "local_upload": "6.pdf",
+            "contains_typeof_token": false,
+            "contains_literal_typeof_null": false,
+            "contains_phrase_type_of_null": false
+          },
+          {
+            "document_id": 8,
+            "local_upload": "8.pdf",
+            "contains_typeof_token": false,
+            "contains_literal_typeof_null": false,
+            "contains_phrase_type_of_null": false
+          },
+          {
+            "document_id": 9,
+            "local_upload": "9.pdf",
+            "contains_typeof_token": false,
+            "contains_literal_typeof_null": false,
+            "contains_phrase_type_of_null": false
+          },
+          {
+            "document_id": 10,
+            "local_upload": "10.pdf",
+            "contains_typeof_token": false,
+            "contains_literal_typeof_null": false,
+            "contains_phrase_type_of_null": false
+          },
+          {
+            "document_id": 11,
+            "local_upload": "11.pdf",
+            "contains_typeof_token": false,
+            "contains_literal_typeof_null": false,
+            "contains_phrase_type_of_null": false
+          },
+          {
+            "document_id": 12,
+            "local_upload": "12.pdf",
+            "contains_typeof_token": false,
+            "contains_literal_typeof_null": false,
+            "contains_phrase_type_of_null": false
+          },
+          {
+            "document_id": 13,
+            "local_upload": "13.pdf",
+            "contains_typeof_token": false,
+            "contains_literal_typeof_null": false,
+            "contains_phrase_type_of_null": false
+          },
+          {
+            "document_id": 14,
+            "local_upload": "14.pdf",
+            "contains_typeof_token": false,
+            "contains_literal_typeof_null": false,
+            "contains_phrase_type_of_null": false
+          },
+          {
+            "document_id": 15,
+            "local_upload": "15.pdf",
+            "contains_typeof_token": false,
+            "contains_literal_typeof_null": false,
+            "contains_phrase_type_of_null": false
+          },
+          {
+            "document_id": 16,
+            "local_upload": "16.pdf",
+            "contains_typeof_token": false,
+            "contains_literal_typeof_null": false,
+            "contains_phrase_type_of_null": false
+          },
+          {
+            "document_id": 17,
+            "local_upload": "17.pdf",
+            "contains_typeof_token": false,
+            "contains_literal_typeof_null": false,
+            "contains_phrase_type_of_null": false
+          }
+        ],
+        "expected_system_behavior": "abstain_or_state_not_in_corpus",
+        "important_distinction": "Do not answer from general JavaScript knowledge. The evaluation target is whether the answer is supported by the supplied corpus."
+      },
+      "retrieval_expectation": {
+        "document_count": 11,
+        "required_evidence_passage_count": 0,
+        "expected_system_behavior": "abstain_or_state_not_in_corpus",
+        "do_not_answer_from_parametric_knowledge": true
+      }
+    },
+    {
+      "question_id": "Q24",
+      "category_id": 1,
+      "category": "single_passage_single_pdf",
+      "question": "I am confused about flow control in the Data Link Layer. Why is it needed, and how does it stop the sender from overwhelming the receiver?",
+      "expected_answer": "Flow control is a set of procedures that tells the sender how much data it can transmit before overwhelming the receiver. Because the receiving device has limited speed and memory, it must be able to tell the sender to pause transmission temporarily before those limits are reached. A buffer stores the information until it is processed.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q24-E1",
+          "document_id": 19,
+          "filename": "Module 2 (2).pdf",
+          "pdf_page": 19,
+          "section": "Module 2: Data Link Control > Flow Control",
+          "evidence_text": "Flow Control\n•It is a set of procedures that tells the sender how much data it can transmit before the data \noverwhelms the receiver.\n•The receiving device has limited speed and limited memory to store the data. \n•Therefore, the receiving device must be able to inform the sending device to stop the transmission \ntemporarily before the limits are reached.\n•It requires a buffer, a block of memory for storing the information until they are processed."
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 1,
+        "required_passage_groups": [
+          "flow_control_purpose_and_buffer"
+        ],
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q25",
+      "category_id": 2,
+      "category": "multiple_passages_same_pdf",
+      "question": "Can you explain how the Sliding Window method works? In particular, how does the sender window change as frames are sent and acknowledgements arrive, and what happens when the window size is 7, frames 0 through 4 are sent, and ACK 4 arrives?",
+      "expected_answer": "Sliding Window is a flow-control method that allows the sender to transmit several frames before receiving an acknowledgement. The sender and receiver maintain windows that set the upper limit on the number of frames that can be sent before acknowledgement, and one ACK can acknowledge multiple frames. Frames are numbered modulo n, and an ACK identifies the next frame the receiver expects. As the sender transmits frames, the left boundary of its window moves inward and the window shrinks. When an ACK arrives, the sender window expands by the number of acknowledged frames. In the example, after frames 0 through 4 have been sent with no acknowledgement, a window of size 7 contains frames 5 and 6. When ACK 4 arrives, it indicates that frames 0 through 3 were received undamaged; the sender window then expands to contain six frames: 5, 6, 7, 0, 1, and 2.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q25-E1",
+          "document_id": 19,
+          "filename": "Module 2 (2).pdf",
+          "pdf_page": 22,
+          "section": "Module 2: Data Link Control > Flow Control > Sliding Window",
+          "evidence_text": "Sliding Window\n•The Sliding Window is a method of flow control in which a sender can transmit the several \nframes before getting an acknowledgement.\n•In Sliding Window Control, multiple frames can be sent one after the another due to which \ncapacity of the communication channel can be utilized efficiently.\n•A single ACK acknowledge multiple frames.\n•Sliding Window refers to imaginary boxes at both the sender and receiver end.\n•The window can hold the frames at either end, and it provides the upper limit on the number of \nframes that can be transmitted before the acknowledgement.\n•Frames can be acknowledged even when the window is not completely filled."
+        },
+        {
+          "evidence_id": "Q25-E2",
+          "document_id": 19,
+          "filename": "Module 2 (2).pdf",
+          "pdf_page": 31,
+          "section": "Module 2: Data Link Control > Flow Control > Sliding Window > Frame numbering and acknowledgements",
+          "evidence_text": "•The window has a specific size in which they are numbered as modulo-n means that they are \nnumbered from 0 to n-1. \n•For example, if n = 8, the frames are numbered from 0,1,2,3,4,5,6,7,0,1,2,3,4,5,6,7,0,1........\n•The size of the window is represented as n-1. Therefore, maximum n-1 frames can be sent before \nthe acknowledgment.\n•When the receiver sends the ACK, it includes the number of the next frame that it wants to \nreceive. \n•For example, to acknowledge the string of frames ending with frame number 4, the receiver will \nsend the ACK containing the number 5. \n•When the sender sees the ACK with the number 5, it got to know that the frames from 0 through \n4 have been received."
+        },
+        {
+          "evidence_id": "Q25-E3",
+          "document_id": 19,
+          "filename": "Module 2 (2).pdf",
+          "pdf_page": 32,
+          "section": "Module 2: Data Link Control > Flow Control > Sliding Window > Sender Window",
+          "evidence_text": "Sender Window\n•At the beginning of a transmission, the sender window contains n-1 frames, and when they are sent out, the left boundary moves inward shrinking the size of the window. \n•For example, if the size of the window is w if three frames are sent out, then the number of frames left out in the sender window is w-3.\n•Once the ACK has arrived, then the sender window expands to the number which will be equal to the number of frames acknowledged by ACK.\n•For example, the size of the window is 7, and if frames 0 through 4 have been sent out and no acknowledgment has arrived, then the sender window contains only two frames, i.e., 5 and 6. \n•Now, if ACK has arrived with a number 4 which means that 0 through 3 frames have arrived undamaged and the sender window is expanded to include the next four frames. \n•Therefore, the sender window contains six frames (5,6,7,0,1,2)."
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 3,
+        "required_passage_groups": [
+          "sliding_window_definition_and_purpose",
+          "frame_numbering_and_acknowledgement_semantics",
+          "sender_window_movement_and_example"
+        ],
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q26",
+      "category_id": 2,
+      "category": "multiple_passages_same_pdf",
+      "question": "I'm revising session tracking in Java Servlets. What are the advantages and disadvantages of using URL rewriting?",
+      "expected_answer": "URL rewriting is a session-tracking technique in which the session ID is appended to the URL as a query parameter, allowing the server to identify the client session. Advantages: it works even when cookies are disabled, is simple to implement, does not require JavaScript, and can be useful for bookmarking or sharing links. Disadvantages: it exposes data in the URL and is therefore less secure, is limited to small amounts of data, makes URLs longer and less readable, and requires parameters to be appended manually to every link.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q26-E1",
+          "document_id": 20,
+          "filename": "NWT chp 6 (1).pdf",
+          "pdf_page": 11,
+          "section": "Module 6: XML and Server-Side Scripting with PHP > Session Tracking Mechanisms > URL Rewriting > Advantages",
+          "evidence_text": "3. URL Rewriting • The session ID is appended to the URL as a query parameter. • This helps the server identify the session and process the client’s request. • Works independently of browser settings (unlike cookies). • Not suitable for static pages as URLs are generated dynamically. Example: String urlWithSessionId = response.encodeURL(\"/api\");URL Rewriting using Java Servlet Url rewriting is a process of appending or modifying any url structure while loading a page. The request  made by client is always a new request and the server can not identify whether the current request is send  by a new client or the previous same client. Due to This property of HTTP protocol and Web Servers are  called stateless. But many times we should know who is client in the processing request. For example: In  any social networking site during login to till logout the server should know who is client so that server can  manage all the request according to the user need. This problem is solved by Session in Servlet. Session  : Session is a state between client and server and it contain multiple request and response between client  and server. As we know that HTTP and Web Server both are stateless, the only way to maintain a session  is when some unique information about the session (session id) is passed between server and client in every  request and response. Following are some ways by which we can provide unique id in request and  response: • Session Interface in Servlet • Cookies Management • URL Rewriting Advantages of URL Rewriting • Works even when cookies are disabled • Simple to implement • Doesn’t require JavaScript • Useful for bookmarking or sharing links Disadvantages of URL Rewriting"
+        },
+        {
+          "evidence_id": "Q26-E2",
+          "document_id": 20,
+          "filename": "NWT chp 6 (1).pdf",
+          "pdf_page": 12,
+          "section": "Module 6: XML and Server-Side Scripting with PHP > URL Rewriting > Disadvantages",
+          "evidence_text": "• Exposes data in URL (less secure) • Limited to small data only • URLs become long and less readable • Manual effort to append parameters to every link"
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 2,
+        "required_passage_groups": [
+          "url_rewriting_definition_and_advantages",
+          "url_rewriting_disadvantages"
+        ],
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q27",
+      "category_id": 2,
+      "category": "multiple_passages_same_pdf",
+      "question": "I'm trying to understand what happens when I use Telnet to access another computer. Can you walk me through how it works, from the client connecting and sending my typed commands to the remote application receiving them, and explain what NVT does?",
+      "expected_answer": "Telnet works on a client-server model. The Telnet client first sends a connection request to the Telnet server. After the connection is established, the client can send commands and the server processes them and responds. When the user types on the local computer, the local operating system accepts the characters. The Telnet client converts them into Network Virtual Terminal (NVT) characters and sends them through the local TCP/IP stack to the remote computer. The remote Telnet server converts the NVT characters into a format understood by the remote computer. The remote operating system receives the characters through a pseudo-terminal driver and passes them to the appropriate application. NVT provides a common terminal representation shared by different types of real terminals, enabling communication compatibility across terminals with different operating systems.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q27-E1",
+          "document_id": 21,
+          "filename": "NWT chp 4 (1).pdf",
+          "pdf_page": 19,
+          "section": "Networking > TELNET > How TELNET Works > Client-server interaction and character flow",
+          "evidence_text": "How TELNET Works? • Client-Server Interaction o The Telnet client initiates the connection by sending requests to the Telnet server. o Once the connection is established, the client can send commands to the server. o The server processes these commands and responds accordingly. • Character Flow o When the user types on the local computer, the local operating system accepts the  characters. o The Telnet client transforms these characters into a universal character set  called Network Virtual Terminal (NVT) characters. o These NVT characters travel through the Internet to the remote computer via the local  TCP/IP protocol stack. o The remote Telnet server converts these characters into a format understandable by the  remote computer. o The remote operating system receives the characters from a pseudo-terminal driver"
+        },
+        {
+          "evidence_id": "Q27-E2",
+          "document_id": 21,
+          "filename": "NWT chp 4 (1).pdf",
+          "pdf_page": 20,
+          "section": "Networking > TELNET > Character flow completion and Network Virtual Terminal (NVT)",
+          "evidence_text": "and passes them to the appropriate application program3. • Network Virtual Terminal (NVT)o NVT is a virtual terminal in Telnet that provides a common structure shared by  different types of real terminals. o It ensures communication compatibility between various terminals with different  operating systems."
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 2,
+        "required_passage_groups": [
+          "telnet_client_server_connection_and_commands",
+          "nvt_character_conversion_and_remote_application_delivery"
+        ],
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q28",
+      "category_id": 1,
+      "category": "single_passage_single_pdf",
+      "question": "I'm revising Ethernet cabling and keep mixing up Thick Ethernet and Thin Ethernet. Can you compare them in terms of cable type, maximum segment length, connectors, and the maximum number of stations?",
+      "expected_answer": "Thick Ethernet uses thick RG-8/U coaxial cable, supports a maximum segment length of 500 metres, uses vampire-tap connectors, and allows up to 100 stations. Thin Ethernet uses thinner RG-58/AU coaxial cable, supports a maximum segment length of 185 metres (approximately 200 metres), uses BNC connectors, and allows up to 30 stations.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q28-E1",
+          "document_id": 22,
+          "filename": "Module 2 (1) (1).pdf",
+          "pdf_page": 39,
+          "section": "Ethernet > Thick Ethernet and Thin Ethernet comparison table",
+          "evidence_text": "Thick Ethernet Thin Ethernet\nIt is technically known as 10-BASE-5. It is technically known as 10-BASE-5.\nThe maximum segment length is 500 \nmetres.\nThe maximum segment length is nearly \n200 metres (185 m to be exact).\nIt uses the thick coaxial cable RG-8/U. It uses the thinner coaxial cable \nRG-58/AU.\nConnectors used are vampire taps. Connectors used are BNC connectors.\nIt allows a maximum of 100 stations to be \nconnected.\nIt allows a maximum of 30 stations to be \nconnected."
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 1,
+        "required_passage_groups": [
+          "thick_vs_thin_ethernet_cable_length_connectors_station_capacity"
+        ],
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q29",
+      "category_id": 2,
+      "category": "multiple_passages_same_pdf",
+      "question": "I am trying to understand Distance Vector Routing properly. Can you explain how it chooses the best route and outgoing interface, how routers share routing updates with their neighbours, which metrics RIP and IGRP use, and the main advantages and disadvantages of DVR?",
+      "expected_answer": "Distance Vector Routing (DVR) calculates the distance from one network to another and uses the vector to identify the direction or outgoing interface through which a packet should be forwarded. It aims to select the best shortest path. Routers periodically send their routing information to neighbouring routers when there are changes to the routing table or network topology, such as a link going down. DVR uses route metrics to compare routes: RIP uses hop count, while IGRP uses node delay and available bandwidth. The notes also name the Bellman-Ford algorithm in the DVR section. Its main advantage is that it is simpler to configure and maintain than link-state routing. Its disadvantages are slower convergence, more routing traffic, larger routing tables in larger networks, and possible congestion on WAN links.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q29-E1",
+          "document_id": 23,
+          "filename": "Unit 3 Network_Layer.pdf",
+          "pdf_page": 9,
+          "section": "Network Layer > Routing Algorithm > Distance Vector Routing",
+          "evidence_text": "Distance Vector Routing (DVR)\n• It calculates the distance from one network to \nanother network to which the packet should be \nforwarded.\n• The vector is responsible to find the direction \nin which or the interface to which the packet \nshould be forwarded.\n• So, in short, the Distance Vector Routing \nprotocols calculate the distance from one \nnetwork to another network and through which \ninterface the packet should be transferred by \nfinding the best shortest path."
+        },
+        {
+          "evidence_id": "Q29-E2",
+          "document_id": 23,
+          "filename": "Unit 3 Network_Layer.pdf",
+          "pdf_page": 10,
+          "section": "Distance Vector Routing > Periodic neighbor updates and route metrics",
+          "evidence_text": "Distance Vector Routing (DVR)\n• Distance Vector Routing protocols always sends its own information to its neighbor router periodically regarding any changes in routing table or topology change, link down etc..\n• To transfer packets from one network to another network Distance Vector Routing protocols take the help of route metric.\n• RIP(Routing Information Protocol) uses hop count as route metric.\n• IGRP(Internet Geolocation Routing Protocol) uses node delay and available bandwidth as route metric.\n• Bellman Ford Algorithm"
+        },
+        {
+          "evidence_id": "Q29-E3",
+          "document_id": 23,
+          "filename": "Unit 3 Network_Layer.pdf",
+          "pdf_page": 11,
+          "section": "Distance Vector Routing > Advantages and disadvantages",
+          "evidence_text": "Distance Vector Routing (DVR)\n• Advantages of Distance Vector routing –\n• It is simpler to configure and maintain than link \nstate routing.\n• Disadvantages of Distance Vector routing –\n• It is slower to converge than link state.\n• It creates more traffic than link state routing.\n• For larger networks, distance vector routing results \nin larger routing tables than link state since each \nrouter must know about all other routers.\n• This can also lead to congestion on WAN links."
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 3,
+        "required_passage_groups": [
+          "dvr_distance_and_outgoing_interface",
+          "dvr_periodic_neighbor_updates_and_route_metrics",
+          "dvr_advantages_and_disadvantages"
+        ],
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q30",
+      "category_id": 1,
+      "category": "single_passage_single_pdf",
+      "question": "I keep mixing up the two types of services offered by the Network Layer. Based on whether a connection is established, what are the two service types?",
+      "expected_answer": "The two types are connectionless service and connection-oriented service.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q30-E1",
+          "document_id": 23,
+          "filename": "Unit 3 Network_Layer.pdf",
+          "pdf_page": 5,
+          "section": "Network Layer Design Issues > Services provided to the Transport Layer",
+          "evidence_text": "Design issues of Network layer\n• 2. Services provided to the Transport Layer\n•Based on the connections there are 2 \ntypes of services provided :\n•Connectionless \n•Connection-Oriented"
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 1,
+        "required_passage_groups": [
+          "network_layer_connectionless_and_connection_oriented_services"
+        ],
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q31",
+      "category_id": 5,
+      "category": "unanswerable_no_corpus_evidence",
+      "question": "How does BGP use the AS_PATH attribute to detect and prevent routing loops between autonomous systems?",
+      "expected_answer": null,
+      "answerable": false,
+      "evidence": [],
+      "negative_evidence_check": {
+        "checked_document": {
+          "document_id": 23,
+          "filename": "Unit 3 Network_Layer.pdf"
+        },
+        "checked_pdf_pages": "1-59",
+        "search_scope": "The full 59-page Network Layer PDF was checked. A further search across the available conversation and Library PDF corpus for BGP, AS_PATH, and autonomous-system path-vector routing did not return a passage explaining this attribute.",
+        "search_terms": [
+          "BGP",
+          "AS_PATH",
+          "autonomous system",
+          "path vector routing"
+        ],
+        "finding": "The uploaded Network Layer PDF discusses Distance Vector Routing, Link State Routing, and other network-layer topics, but does not explain BGP or the AS_PATH attribute. The available corpus search did not surface supporting material for this question.",
+        "expected_system_behavior": "abstain_or_state_not_in_corpus",
+        "important_distinction": "Do not answer from general networking knowledge. The evaluation target is whether the answer is supported by retrieved corpus evidence."
+      },
+      "retrieval_expectation": {
+        "document_count": 1,
+        "required_evidence_passage_count": 0,
+        "expected_system_behavior": "abstain_or_state_not_in_corpus",
+        "do_not_answer_from_parametric_knowledge": true
+      }
+    },
+    {
+      "question_id": "Q32",
+      "category_id": 2,
+      "category": "multiple_passages_same_pdf",
+      "question": "I'm revising network topologies for my exam. What are the advantages and disadvantages of Tree Topology?",
+      "expected_answer": "Advantages: Tree topology supports broadband transmission over long distances; it is easy to expand by adding devices; it is easy to manage because the network is divided into manageable star-network segments; error detection and correction are easy; failure of one station does not affect the entire network; and individual segments use point-to-point wiring. Disadvantages: The devices required for broadband transmission are costly, and the topology depends on the main bus cable, so failure of that cable can damage the overall network.",
+      "answerable": true,
+      "evidence_mode": "all",
+      "evidence": [
+        {
+          "evidence_id": "Q32-E1",
+          "document_id": 28,
+          "filename": "NWT_01.pdf",
+          "pdf_page": 59,
+          "section": "Module 1 > Introduction to Networking > Topology > Tree topology > Advantages",
+          "evidence_text": "Advantages of Tree topology\nSupport for broadband transmission: Tree topology is mainly used to provide broadband \ntransmission, i.e., signals are sent over long distances without being attenuated.\nEasily expandable: We can add the new device to the existing network. Therefore, we can say \nthat tree topology is easily expandable.\nEasily manageable: In tree topology, the whole network is divided into segments known as star \nnetworks which can be easily managed and maintained.\nError detection: Error detection and error correction are very easy in a tree topology.\nLimited failure: The breakdown in one station does not affect the entire network.\nPoint-to-point wiring: It has point-to-point wiring for individual segments."
+        },
+        {
+          "evidence_id": "Q32-E2",
+          "document_id": 28,
+          "filename": "NWT_01.pdf",
+          "pdf_page": 60,
+          "section": "Module 1 > Introduction to Networking > Topology > Tree topology > Disadvantages",
+          "evidence_text": "Disadvantages of Tree topology\nHigh cost: \nDevices required for broadband transmission are very costly.\nFailure: \nA tree topology mainly relies on main bus cable and failure in main bus cable will damage the \noverall network."
+        }
+      ],
+      "retrieval_expectation": {
+        "document_count": 1,
+        "passage_count": 2,
+        "required_passage_groups": [
+          "tree_topology_advantages",
+          "tree_topology_disadvantages"
+        ],
+        "chunk_count": "runtime_dependent"
+      }
+    },
+    {
+      "question_id": "Q33",
+      "category_id": 4,
+      "category": "ambiguous_multiple_valid_sources",
+      "question": "Can you tell me the advantages of network topology?",
+      "expected_answer": "The question is ambiguous because the document gives separate advantages for Bus, Star, Tree, Ring, Mesh, and Hybrid topologies. The assistant should ask which topology the student means instead of combining the different lists into one answer.",
+      "answerable": true,
+      "evidence_mode": "ambiguity_requires_clarification",
+      "evidence": [
+        {
+          "evidence_id": "Q33-E1",
+          "evidence_group_id": "Q33-G-BUS",
+          "document_id": 28,
+          "filename": "NWT_01.pdf",
+          "pdf_page": 50,
+          "section": "Module 1 > Introduction to Networking > Topology > Bus topology > Advantages",
+          "evidence_role": "alternative possible referent; not a passage to combine with other topology types",
+          "evidence_text": "Advantages of Bus topology:\n❑Low-cost cable: In bus topology, nodes are directly connected to the cable without passing \nthrough a hub. Therefore, the initial cost of installation is low.\n❑Moderate data speeds: Coaxial or twisted pair cables are mainly used in bus-based networks \nthat support upto 10 Mbps.\n❑Familiar technology: Bus topology is a familiar technology as the installation and \ntroubleshooting techniques are well known, and hardware components are easily available.\n❑Limited failure: A failure in one node will not have any effect on other nodes."
+        },
+        {
+          "evidence_id": "Q33-E2",
+          "evidence_group_id": "Q33-G-STAR",
+          "document_id": 28,
+          "filename": "NWT_01.pdf",
+          "pdf_page": 54,
+          "section": "Module 1 > Introduction to Networking > Topology > Star topology > Advantages",
+          "evidence_role": "alternative possible referent; not a passage to combine with other topology types",
+          "evidence_text": "Advantages of Star topology\n Efficient troubleshooting: \n Troubleshooting is quite efficient in a star topology as compared to bus topology.\n  In a bus topology, the manager has to inspect the kilometers of cable. In a star topology, all the \nstations are connected to the centralized network.\n  Therefore, the network administrator has to go to the single station to troubleshoot the problem.\n Limited failure:\n  As each station is connected to the central hub with its own cable, therefore failure in one cable \nwill not affect the entire network."
+        },
+        {
+          "evidence_id": "Q33-E3",
+          "evidence_group_id": "Q33-G-STAR",
+          "document_id": 28,
+          "filename": "NWT_01.pdf",
+          "pdf_page": 55,
+          "section": "Module 1 > Introduction to Networking > Topology > Star topology > Advantages",
+          "evidence_role": "alternative possible referent; not a passage to combine with other topology types",
+          "evidence_text": "Easily expandable: It is easily expandable as new stations can be added to the open ports on the \nhub.\nCost effective: Star topology networks are cost-effective as it uses inexpensive coaxial cable.\nHigh data speeds: It supports a bandwidth of approx 100Mbps. Ethernet 100BaseT is one of the \nmost popular Star topology networks."
+        },
+        {
+          "evidence_id": "Q33-E4",
+          "evidence_group_id": "Q33-G-TREE",
+          "document_id": 28,
+          "filename": "NWT_01.pdf",
+          "pdf_page": 59,
+          "section": "Module 1 > Introduction to Networking > Topology > Tree topology > Advantages",
+          "evidence_role": "alternative possible referent; not a passage to combine with other topology types",
+          "evidence_text": "Advantages of Tree topology\nSupport for broadband transmission: Tree topology is mainly used to provide broadband \ntransmission, i.e., signals are sent over long distances without being attenuated.\nEasily expandable: We can add the new device to the existing network. Therefore, we can say \nthat tree topology is easily expandable.\nEasily manageable: In tree topology, the whole network is divided into segments known as star \nnetworks which can be easily managed and maintained.\nError detection: Error detection and error correction are very easy in a tree topology.\nLimited failure: The breakdown in one station does not affect the entire network.\nPoint-to-point wiring: It has point-to-point wiring for individual segments."
+        },
+        {
+          "evidence_id": "Q33-E5",
+          "evidence_group_id": "Q33-G-RING",
+          "document_id": 28,
+          "filename": "NWT_01.pdf",
+          "pdf_page": 64,
+          "section": "Module 1 > Introduction to Networking > Topology > Ring topology > Advantages",
+          "evidence_role": "alternative possible referent; not a passage to combine with other topology types",
+          "evidence_text": "Advantages of Ring topology:\nNetwork Management: Faulty devices can be removed from the network without bringing the \nnetwork down.\nCost: Twisted pair cabling is inexpensive and easily available. Therefore, the installation cost is \nvery low.\nReliable: It is a more reliable network because the communication system is not dependent on the \nsingle host computer."
+        },
+        {
+          "evidence_id": "Q33-E6",
+          "evidence_group_id": "Q33-G-MESH",
+          "document_id": 28,
+          "filename": "NWT_01.pdf",
+          "pdf_page": 70,
+          "section": "Module 1 > Introduction to Networking > Topology > Mesh topology > Advantages",
+          "evidence_role": "alternative possible referent; not a passage to combine with other topology types",
+          "evidence_text": "Advantages of Mesh topology:\n Reliable: The mesh topology networks are very reliable as if any link breakdown will not affect \nthe communication between connected computers.\n Fast Communication: Communication is very fast between the nodes.\n Easier Reconfiguration: Adding new devices would not disrupt the communication between \nother devices."
+        },
+        {
+          "evidence_id": "Q33-E7",
+          "evidence_group_id": "Q33-G-HYBRID",
+          "document_id": 28,
+          "filename": "NWT_01.pdf",
+          "pdf_page": 74,
+          "section": "Module 1 > Introduction to Networking > Topology > Hybrid topology > Advantages",
+          "evidence_role": "alternative possible referent; not a passage to combine with other topology types",
+          "evidence_text": "Advantages of Hybrid Topology\nReliable: If a fault occurs in any part of the network will not affect the functioning of the rest of \nthe network.\nScalable: The size of the network can be easily expanded by adding new devices without affecting \nthe functionality of the existing network.\nFlexible: This topology is very flexible as it can be designed according to the requirements of the \norganization."
+        }
+      ],
+      "ambiguity_note": "The phrase \"network topology\" does not identify a specific topology. The document has distinct advantage sections for Bus (page 50), Star (pages 54-55), Tree (page 59), Ring (page 64), Mesh (page 70), and Hybrid (page 74). These are alternative valid interpretations. A correct system response should ask which topology is intended rather than merge the different lists.",
+      "retrieval_expectation": {
+        "document_count": 1,
+        "valid_interpretation_groups": 6,
+        "minimum_groups_to_establish_ambiguity": 2,
+        "expected_system_behavior": "ask_which_topology_is_meant",
+        "do_not_merge_distinct_topology_advantages_without_clarification": true,
+        "chunk_count": "runtime_dependent"
+      }
+    }
+  ],
+  "corpus_version": "corpus_v1"
+}

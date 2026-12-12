@@ -7,13 +7,14 @@
   "embedding_model": "text-embedding-3-small",
   "embedding_dimension": 1536,
   "pypdf_version": "6.19.0",
-  "git_commit_sha": "4f13660632b67624d6c83475f2afd529d422f86e",
-  "git_working_tree_dirty": false,
+  "git_commit_sha": "571ab1725414a2351651c73d38583ba4b77bb55d",
+  "git_working_tree_dirty": true,
   "documents": [
     {
       "filename": "Syllabus Sem 5 A.Y. 26-27.pdf",
       "document_id": 6,
-      "pdf_sha": "aa12eb68412111d1085e646cfe6d524bd1ae4257a125ee74a01be34fd279a852",
+      "status": "active",
+      "pdf_sha256": "aa12eb68412111d1085e646cfe6d524bd1ae4257a125ee74a01be34fd279a852",
       "page_count": 30,
       "chunk_count": 132,
       "extracted_text_sha256": "cc80c9628e3c9664e8017dc7fcc84b4e73d917048a2780d9a46154051145a225"
@@ -21,7 +22,8 @@
     {
       "filename": "sem VI Syllabus updated (1).pdf",
       "document_id": 8,
-      "pdf_sha": "b4006d849b8be34fc86dc602dfb92d6ccffc7ea94ef66385a524d1460ffcd047",
+      "status": "active",
+      "pdf_sha256": "b4006d849b8be34fc86dc602dfb92d6ccffc7ea94ef66385a524d1460ffcd047",
       "page_count": 74,
       "chunk_count": 345,
       "extracted_text_sha256": "63d8c935222c5869e3a55f42abc9d0182d37011ddb702149b7d09e852d24ccf3"
@@ -29,7 +31,8 @@
     {
       "filename": "Distribution of ESE (ATKT) Hall Ticket.pdf",
       "document_id": 9,
-      "pdf_sha": "d81367160d9587673ac8a8aa2d49487e6f19f683169f06e1b09454c2f6311904",
+      "status": "active",
+      "pdf_sha256": "d81367160d9587673ac8a8aa2d49487e6f19f683169f06e1b09454c2f6311904",
       "page_count": 1,
       "chunk_count": 3,
       "extracted_text_sha256": "8d4b72d68f73ee2a839a95b9dce3abc28afa611aace15f49f68f02665364de41"
@@ -37,7 +40,8 @@
     {
       "filename": "Verification and Final Correction of Convocation Data – May 2026..pdf",
       "document_id": 10,
-      "pdf_sha": "d25b9770ffbfc2f21de0dfaae48ea2e30f032154ba03841f3f6028ab0881d3f2",
+      "status": "active",
+      "pdf_sha256": "d25b9770ffbfc2f21de0dfaae48ea2e30f032154ba03841f3f6028ab0881d3f2",
       "page_count": 1,
       "chunk_count": 5,
       "extracted_text_sha256": "812ffcdaf775184149b1a429597f86672f0fb651ffd42e0c9fd4c2b75e53ae86"
@@ -45,7 +49,8 @@
     {
       "filename": "TCET - Thakur College Of Engineering and Technology.pdf",
       "document_id": 11,
-      "pdf_sha": "f70c6082b82007504055412bc8556bdd13cc9c1bba0a71b78a5eb13bc7a44363",
+      "status": "active",
+      "pdf_sha256": "f70c6082b82007504055412bc8556bdd13cc9c1bba0a71b78a5eb13bc7a44363",
       "page_count": 3,
       "chunk_count": 15,
       "extracted_text_sha256": "08bc1ecc743f5d273a2d3c32785fd09a624b31ea041f168c31009ab7b0056e54"
@@ -53,7 +58,8 @@
     {
       "filename": "Sem 6 Scheme.pdf",
       "document_id": 12,
-      "pdf_sha": "21c29132855d9e53067a83a447ede5bdb766d2fa725cdd6aedaf0065fc079fa1",
+      "status": "active",
+      "pdf_sha256": "21c29132855d9e53067a83a447ede5bdb766d2fa725cdd6aedaf0065fc079fa1",
       "page_count": 2,
       "chunk_count": 15,
       "extracted_text_sha256": "7c574da85176f2b8277b5e25f9d893d7174a7431b578883a48e7b2f472e45f99"
@@ -61,7 +67,8 @@
     {
       "filename": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
       "document_id": 13,
-      "pdf_sha": "4fd7897d4d51531751a63a2eee8ada876f7b47d61d9f70c509752f708b1f0aa6",
+      "status": "active",
+      "pdf_sha256": "4fd7897d4d51531751a63a2eee8ada876f7b47d61d9f70c509752f708b1f0aa6",
       "page_count": 11,
       "chunk_count": 19,
       "extracted_text_sha256": "82972eef086b859c97e0c4a33335f349ca6fea3d6da2a48c350b8d1d0e3fe589"
@@ -69,7 +76,8 @@
     {
       "filename": "course book.pdf",
       "document_id": 14,
-      "pdf_sha": "afb3ae3d8e56d0a9e525421076d14a3970500b812e028d9a53736db6c9c9ea84",
+      "status": "active",
+      "pdf_sha256": "afb3ae3d8e56d0a9e525421076d14a3970500b812e028d9a53736db6c9c9ea84",
       "page_count": 27,
       "chunk_count": 58,
       "extracted_text_sha256": "18544ff26d57469c7afba7ee8d96e53a5a75633f306517d364b99c8946585e2f"
@@ -77,7 +85,8 @@
     {
       "filename": "TCET - Thakur College Of Engineering and Technology_2.pdf",
       "document_id": 15,
-      "pdf_sha": "ace6b69ebeb64079bfd4b18f4b52b67f5082f351ac3256bb8204a75dac4770a3",
+      "status": "active",
+      "pdf_sha256": "ace6b69ebeb64079bfd4b18f4b52b67f5082f351ac3256bb8204a75dac4770a3",
       "page_count": 2,
       "chunk_count": 14,
       "extracted_text_sha256": "1162c8061e0afc92cb4384338ae022f9f688b9f549f23bdacbf4e1ba03cfec86"
@@ -85,7 +94,8 @@
     {
       "filename": "Module 1 (Continue..).pdf",
       "document_id": 16,
-      "pdf_sha": "09134d50a02924e86bf5e12a76ff0dc62e17c5f669ebc0b7a11ccc6190bb57f5",
+      "status": "active",
+      "pdf_sha256": "09134d50a02924e86bf5e12a76ff0dc62e17c5f669ebc0b7a11ccc6190bb57f5",
       "page_count": 47,
       "chunk_count": 21,
       "extracted_text_sha256": "eea07140f71d21a94b5d9b3ff7870d0593864553a47321916b20005eac329e18"
@@ -93,7 +103,8 @@
     {
       "filename": "NWT chp 5 (1).pdf",
       "document_id": 17,
-      "pdf_sha": "e28d55c69f82580c3957776b944973c01b9832253c4a3718d649ca2cd8b368f9",
+      "status": "active",
+      "pdf_sha256": "e28d55c69f82580c3957776b944973c01b9832253c4a3718d649ca2cd8b368f9",
       "page_count": 12,
       "chunk_count": 59,
       "extracted_text_sha256": "efcb899d996edce2432df697ae800299ae7d65675d1b5aa2361b34d2b5f8f83d"
@@ -101,7 +112,8 @@
     {
       "filename": "Module 2 (2).pdf",
       "document_id": 19,
-      "pdf_sha": "a7bbbd22cc77e5bac1749ef498a551ede32fa1d712cfca034624b838488fe42f",
+      "status": "active",
+      "pdf_sha256": "a7bbbd22cc77e5bac1749ef498a551ede32fa1d712cfca034624b838488fe42f",
       "page_count": 91,
       "chunk_count": 81,
       "extracted_text_sha256": "ee75e950e34d6f479e7decc11cf2f284f2b3f28c7aced971ca0ef829f483a4b8"
@@ -109,7 +121,8 @@
     {
       "filename": "NWT chp 6 (1).pdf",
       "document_id": 20,
-      "pdf_sha": "93b8cbf5c8d4f6c0659087e1fee1b4ea374f4cd731984cd469724161d3575f29",
+      "status": "active",
+      "pdf_sha256": "93b8cbf5c8d4f6c0659087e1fee1b4ea374f4cd731984cd469724161d3575f29",
       "page_count": 13,
       "chunk_count": 77,
       "extracted_text_sha256": "aa877e086992345b57c3849a7108430be07c55fda4e9cd175fc79827fb7e943e"
@@ -117,7 +130,8 @@
     {
       "filename": "NWT chp 4 (1).pdf",
       "document_id": 21,
-      "pdf_sha": "505aed135009a656758355c8287423d62689215e50ed0d0d7a7a8cf3fb576f3a",
+      "status": "active",
+      "pdf_sha256": "505aed135009a656758355c8287423d62689215e50ed0d0d7a7a8cf3fb576f3a",
       "page_count": 24,
       "chunk_count": 141,
       "extracted_text_sha256": "154a659568fb5274d302d7852f980d9995795f7f6562dbf68236a107bbb2355b"
@@ -125,7 +139,8 @@
     {
       "filename": "Module 2 (1) (1).pdf",
       "document_id": 22,
-      "pdf_sha": "6d7610eea7d3ea8f26c5c94dbe56d65839fb50e8f48459dcbb3b68b3eb57cb64",
+      "status": "active",
+      "pdf_sha256": "6d7610eea7d3ea8f26c5c94dbe56d65839fb50e8f48459dcbb3b68b3eb57cb64",
       "page_count": 42,
       "chunk_count": 37,
       "extracted_text_sha256": "21d8daf70071aa27b29fab38d9f74416e19d1ee3226ed192232dad46d043dbd6"
@@ -133,7 +148,8 @@
     {
       "filename": "Unit 3 Network_Layer.pdf",
       "document_id": 23,
-      "pdf_sha": "fe22aed01aff59a0144db40aa38fd6db1b3a9d0ef8300222ee8225ce75fc25fa",
+      "status": "active",
+      "pdf_sha256": "fe22aed01aff59a0144db40aa38fd6db1b3a9d0ef8300222ee8225ce75fc25fa",
       "page_count": 59,
       "chunk_count": 41,
       "extracted_text_sha256": "ed5475e4864804c5808fd815f65d73b669098746bc3c886343c0569eae426175"
@@ -141,7 +157,8 @@
     {
       "filename": "NWT_01.pdf",
       "document_id": 28,
-      "pdf_sha": "bd9ff425bde41efdcd5e62cf79336319b409aff15cbb2188780a6da671b99f98",
+      "status": "active",
+      "pdf_sha256": "bd9ff425bde41efdcd5e62cf79336319b409aff15cbb2188780a6da671b99f98",
       "page_count": 170,
       "chunk_count": 128,
       "extracted_text_sha256": "2b0898a026164242c2aba819390150f7b739fc470dc638aa386fa65bc2d984bf"
