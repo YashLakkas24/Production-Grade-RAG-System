@@ -6,11 +6,16 @@ from pathlib import Path
 from app.embeddings import generate_embeddings
 from app.vector_store import search_similar
 
-BASE_DIR = Path(__file__).parent
-QUESTIONS_PATH = BASE_DIR / "retrieval_questions.json"
-CACHE_PATH = BASE_DIR / ".query_embedding_cache.json"
+ROOT_DIR = Path(__file__).resolve().parent.parent
+
+GOLDEN_DATASET_PATH = ROOT_DIR / "eval" / "golden_dataset.json"
+
+MANIFEST_PATH = ROOT_DIR / "eval" / "corpus_v1" / "manifest.json"
+
+CACHE_PATH = Path(__file__).resolve().parent / "query_embedding_cache.json"
 
 EMBEDDING_MODEL = "text-embedding-3-small"
+
 K_VALUES = (1, 3, 5, 10)
 RETRIEVAL_K = max(K_VALUES)
 
@@ -20,13 +25,57 @@ def normalize(text: str) -> str:
     return " ".join(text.casefold().split())
 
 
+def load_golden_dataset() -> list[dict]:
+    """Load questions from the golden dataset and verify corpus version."""
+
+    if not GOLDEN_DATASET_PATH.exists():
+        raise FileNotFoundError(f"Golden dataset not found: {GOLDEN_DATASET_PATH}")
+
+    with open(GOLDEN_DATASET_PATH, "r", encoding="utf-8") as file:
+        dataset = json.load(file)
+
+    with open(MANIFEST_PATH, "r", encoding="utf-8") as file:
+        manifest = json.load(file)
+
+    dataset_version = dataset.get("corpus_version")
+    manifest_version = manifest.get("corpus_version")
+
+    if dataset_version != manifest_version:
+        raise ValueError(
+            f"Corpus version mismatch. "
+            f"Dataset: {dataset_version}, "
+            f"Manifest: {manifest_version}"
+        )
+
+    questions = dataset.get("questions")
+
+    if not isinstance(questions, list) or not questions:
+        raise ValueError("Golden dataset contains no questions.")
+
+    for item in questions:
+        if item.get("answerable") is True and not item.get("evidence"):
+            raise ValueError(
+                f"{item.get('question_id')} is answerable but has no evidence."
+            )
+
+        if item.get("answerable") is False and item.get("evidence"):
+            raise ValueError(
+                f"{item.get('question_id')} is unanswerable but contains evidence."
+            )
+
+    return questions
+
+
 def load_embedding_cache() -> dict:
     if CACHE_PATH.exists():
-        with open(CACHE_PATH, "r", encoding="utf-8") as file:
-            cache = json.load(file)
+        try:
+            with open(CACHE_PATH, "r", encoding="utf-8") as file:
+                cache = json.load(file)
 
-        if cache.get("model") == EMBEDDING_MODEL:
-            return cache
+            if cache.get("model") == EMBEDDING_MODEL:
+                return cache
+        except json.JSONDecodeError:
+            print("Embedding cache is invalid. Creating a new cache.")
 
     return {"model": EMBEDDING_MODEL, "embeddings": {}}
 
@@ -46,6 +95,36 @@ def get_query_embedding(question: str, cache: dict) -> list[float]:
         json.dump(cache, file)
 
     return embedding
+
+
+def get_matching_evidence(chunk: dict, item: dict) -> list[str]:
+    """
+    Check whether a retrieved chunk matches any evidence passage
+    belonging to the question.
+
+    The first 80 characters are used as an anchor because some
+    golden evidence passages are longer than the 500-character
+    retrieval chunk size.
+    """
+
+    chunk_source = normalize(chunk.get("source", ""))
+    chunk_text = normalize(chunk.get("text", ""))
+
+    matched_evidence_ids = []
+
+    for evidence in item.get("evidence", []):
+        expected_filename = normalize(evidence.get("filename", ""))
+
+        if chunk_source != expected_filename:
+            continue
+
+        evidence_text = evidence.get("evidence_text", "")
+        evidence_anchor = normalize(evidence_text[:80])
+
+        if evidence_anchor and evidence_anchor in chunk_text:
+            matched_evidence_ids.append(evidence["evidence_id"])
+
+    return matched_evidence_ids
 
 
 def is_relevant(chunk: dict, item: dict) -> bool:
