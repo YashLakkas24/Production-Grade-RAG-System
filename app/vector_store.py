@@ -135,6 +135,7 @@ def search_similar(query_embedding: list[float], k: int = 3) -> list[dict]:
                 """
                 SELECT
                     c.id,
+                    c.document_id,
                     c.source,
                     c.text,
                     c.page_numbers,

@@ -128,19 +128,13 @@ def get_matching_evidence(chunk: dict, item: dict) -> list[str]:
 
 
 def is_relevant(chunk: dict, item: dict) -> bool:
-    if normalize(chunk["source"]) != normalize(item["expected_source"]):
-        return False
+    """Check a chunk against the golden dataset evidence schema."""
 
-    chunk_text = normalize(chunk["text"])
-
-    return any(
-        normalize(evidence) in chunk_text for evidence in item["relevant_evidence"]
-    )
+    return bool(get_matching_evidence(chunk, item))
 
 
 def main():
-    with open(QUESTIONS_PATH, "r", encoding="utf-8") as file:
-        questions = json.load(file)
+    questions = load_golden_dataset()
 
     if not questions:
         raise ValueError("The evaluation dataset is empty.")
