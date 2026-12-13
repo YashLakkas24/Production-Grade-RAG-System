@@ -26,8 +26,12 @@ def normalize_text(text: str) -> str:
 
     text = unicodedata.normalize("NFKC", text)
     text = text.replace("\x00", "")
-    text = re.sub(r"\s+", " ", text)
 
+    # Join words split by line breaks.
+    text = re.sub(r"(?<=[A-Za-z])\n(?=[a-z])", "", text)
+
+    # Normalize all remaining whitespace.
+    text = re.sub(r"\s+", " ", text)
     return text.strip()
 
 
@@ -285,6 +289,18 @@ def validate_dataset() -> int:
             actual = normalize_text(page_text)
 
             if expected not in actual:
+                print("\n--- EVIDENCE DEBUG ---")
+                print(f"Question: {question_id}")
+                print(f"Evidence ID: {evidence_id}")
+                print(f"Filename: {filename}")
+                print(f"Page: {page_number}")
+
+                print("\nGolden dataset evidence:")
+                print(repr(evidence_text))
+
+                print("\nActual extracted page text:")
+                print(repr(page_text))
+                print("--- END DEBUG ---\n")
                 errors.append(
                     f"{question_id}/{evidence_id}: evidence text "
                     f"not found on page {page_number} of '{filename}'."

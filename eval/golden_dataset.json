@@ -796,6 +796,7 @@
           "pdf_page": 9,
           "section": "Module 5: Client-Side Scripting with JavaScript & DOM > Variables and Datatypes in JavaScript > Non-Primitive Datatypes",
           "evidence_text": "Non-Primitive Datatypes Non-primitive types are objects and can store collections of data or more complex entities. 1. Object: Represents key-value pairs. let obj = {  name: \"Amit\",  age: 25 }; 2. Array: Represents an ordered list of values. let a = [\"red\", \"green\", \"blue\"];3. Function: Represents reusable blocks of code. function fun() {  console.log(\"GeeksforGeeks\"); }"
+
         }
       ],
       "retrieval_expectation": {
@@ -1047,7 +1048,7 @@
           "filename": "NWT chp 6 (1).pdf",
           "pdf_page": 11,
           "section": "Module 6: XML and Server-Side Scripting with PHP > Session Tracking Mechanisms > URL Rewriting > Advantages",
-          "evidence_text": "3. URL Rewriting • The session ID is appended to the URL as a query parameter. • This helps the server identify the session and process the client’s request. • Works independently of browser settings (unlike cookies). • Not suitable for static pages as URLs are generated dynamically. Example: String urlWithSessionId = response.encodeURL(\"/api\");URL Rewriting using Java Servlet Url rewriting is a process of appending or modifying any url structure while loading a page. The request  made by client is always a new request and the server can not identify whether the current request is send  by a new client or the previous same client. Due to This property of HTTP protocol and Web Servers are  called stateless. But many times we should know who is client in the processing request. For example: In  any social networking site during login to till logout the server should know who is client so that server can  manage all the request according to the user need. This problem is solved by Session in Servlet. Session  : Session is a state between client and server and it contain multiple request and response between client  and server. As we know that HTTP and Web Server both are stateless, the only way to maintain a session  is when some unique information about the session (session id) is passed between server and client in every  request and response. Following are some ways by which we can provide unique id in request and  response: • Session Interface in Servlet • Cookies Management • URL Rewriting Advantages of URL Rewriting • Works even when cookies are disabled • Simple to implement • Doesn’t require JavaScript • Useful for bookmarking or sharing links Disadvantages of URL Rewriting"
+          "evidence_text": "3. URL Rewriting • The session ID is appended to the URL as a query parameter. • This helps the server identify the session and process the client’s request. • Works independently of browser settings (unlike cookies). • Not suitable for static pages as URLs are generated dynamically. Example: String urlWithSessionId = response.encodeURL(\"/api\"); URL Rewriting using Java Servlet Url rewriting is a process of appending or modifying any url structure while loading a page. The request  made by client is always a new request and the server can not identify whether the current request is send  by a new client or the previous same client. Due to This property of HTTP protocol and Web Servers are  called stateless. But many times we should know who is client in the processing request. For example: In  any social networking site during login to till logout the server should know who is client so that server can  manage all the request according to the user need. This problem is solved by Session in Servlet. Session  : Session is a state between client and server and it contain multiple request and response between client  and server. As we know that HTTP and Web Server both are stateless, the only way to maintain a session  is when some unique information about the session (session id) is passed between server and client in every  request and response. Following are some ways by which we can provide unique id in request and  response: • Session Interface in Servlet • Cookies Management • URL Rewriting Advantages of URL Rewriting • Works even when cookies are disabled • Simple to implement • Doesn’t require JavaScript • Useful for bookmarking or sharing links Disadvantages of URL Rewriting"
         },
         {
           "evidence_id": "Q26-E2",
@@ -1091,7 +1092,7 @@
           "filename": "NWT chp 4 (1).pdf",
           "pdf_page": 20,
           "section": "Networking > TELNET > Character flow completion and Network Virtual Terminal (NVT)",
-          "evidence_text": "and passes them to the appropriate application program3. • Network Virtual Terminal (NVT)o NVT is a virtual terminal in Telnet that provides a common structure shared by  different types of real terminals. o It ensures communication compatibility between various terminals with different  operating systems."
+          "evidence_text": "and passes them to the appropriate application program3. • Network Virtual Terminal (NVT) o NVT is a virtual terminal in Telnet that provides a common structure shared by different types of real terminals. o It ensures communication compatibility between various terminals with different operating systems."
         }
       ],
       "retrieval_expectation": {
@@ -1191,7 +1192,7 @@
           "filename": "Unit 3 Network_Layer.pdf",
           "pdf_page": 5,
           "section": "Network Layer Design Issues > Services provided to the Transport Layer",
-          "evidence_text": "Design issues of Network layer\n• 2. Services provided to the Transport Layer\n•Based on the connections there are 2 \ntypes of services provided :\n•Connectionless \n•Connection-Oriented"
+          "evidence_text": "Design issues of Network layer\n• 2. Services provided to the Transport Layer\n• Based on the connections there are 2 \ntypes of services provided :\n• Connectionless \n• Connection-Oriented"
         }
       ],
       "retrieval_expectation": {
