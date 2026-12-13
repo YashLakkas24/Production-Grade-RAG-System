@@ -28,10 +28,14 @@ def normalize_text(text: str) -> str:
     text = text.replace("\x00", "")
 
     # Join words split by line breaks.
+
     text = re.sub(r"(?<=[A-Za-z])\n(?=[a-z])", "", text)
 
-    # Normalize all remaining whitespace.
-    text = re.sub(r"\s+", " ", text)
+    # Collapse remaining whitespace.
+    text = re.sub(r"\s+", " ", text).strip()
+
+    # Remove inconsistent whitespace around punctuation.
+    text = re.sub(r"\s*([,.;:!?])\s*", r"\1", text)
     return text.strip()
 
 
