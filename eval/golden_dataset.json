@@ -47,6 +47,20 @@
     "Q33 is an intentionally ambiguous question: 'advantages of network topology' could refer to Bus, Star, Tree, Ring, Mesh, or Hybrid topology. The system should ask which topology is intended rather than combine distinct advantage lists. Alternative evidence groups are on pages 50, 54-55, 59, 64, 70, and 74 of document_id 28.",
     "The uploaded 28(1).pdf SHA-256 matched the corpus_v1 manifest record for document_id 28, filename 'NWT_01.pdf'. Evidence passages were checked against the corresponding pypdf-extracted pages at dataset creation time; evidence validation remains dynamic in the validation script."
   ],
+  "split_config": {
+    "strategy": "fixed_stratified_question_split",
+    "version": "v1",
+    "held_out_question_ids": [
+      "Q02",
+      "Q08",
+      "Q13",
+      "Q18",
+      "Q22",
+      "Q28",
+      "Q29",
+      "Q33"
+    ]
+  },
   "questions": [
     {
       "question_id": "Q01",
