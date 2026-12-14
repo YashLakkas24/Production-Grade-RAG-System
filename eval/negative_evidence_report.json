@@ -1,0 +1,585 @@
+{
+  "report_generated_at": "2026-12-14T10:24:56.170114+00:00",
+  "corpus_version": "corpus_v1",
+  "manifest_git_commit_sha": "571ab1725414a2351651c73d38583ba4b77bb55d",
+  "summary": {
+    "manifest_document_count": 17,
+    "successfully_searched": 17,
+    "failed_document_count": 0,
+    "search_complete": true
+  },
+  "documents": [
+    {
+      "document_id": 6,
+      "filename": "Syllabus Sem 5 A.Y. 26-27.pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 30,
+      "pages_with_extractable_text": 30
+    },
+    {
+      "document_id": 8,
+      "filename": "sem VI Syllabus updated (1).pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 74,
+      "pages_with_extractable_text": 74
+    },
+    {
+      "document_id": 9,
+      "filename": "Distribution of ESE (ATKT) Hall Ticket.pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 1,
+      "pages_with_extractable_text": 1
+    },
+    {
+      "document_id": 10,
+      "filename": "Verification and Final Correction of Convocation Data – May 2026..pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 1,
+      "pages_with_extractable_text": 1
+    },
+    {
+      "document_id": 11,
+      "filename": "TCET - Thakur College Of Engineering and Technology.pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 3,
+      "pages_with_extractable_text": 3
+    },
+    {
+      "document_id": 12,
+      "filename": "Sem 6 Scheme.pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 2,
+      "pages_with_extractable_text": 2
+    },
+    {
+      "document_id": 13,
+      "filename": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 11,
+      "pages_with_extractable_text": 11
+    },
+    {
+      "document_id": 14,
+      "filename": "course book.pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 27,
+      "pages_with_extractable_text": 24
+    },
+    {
+      "document_id": 15,
+      "filename": "TCET - Thakur College Of Engineering and Technology_2.pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 2,
+      "pages_with_extractable_text": 2
+    },
+    {
+      "document_id": 16,
+      "filename": "Module 1 (Continue..).pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 47,
+      "pages_with_extractable_text": 24
+    },
+    {
+      "document_id": 17,
+      "filename": "NWT chp 5 (1).pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 12,
+      "pages_with_extractable_text": 12
+    },
+    {
+      "document_id": 19,
+      "filename": "Module 2 (2).pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 91,
+      "pages_with_extractable_text": 74
+    },
+    {
+      "document_id": 20,
+      "filename": "NWT chp 6 (1).pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 13,
+      "pages_with_extractable_text": 13
+    },
+    {
+      "document_id": 21,
+      "filename": "NWT chp 4 (1).pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 24,
+      "pages_with_extractable_text": 24
+    },
+    {
+      "document_id": 22,
+      "filename": "Module 2 (1) (1).pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 42,
+      "pages_with_extractable_text": 32
+    },
+    {
+      "document_id": 23,
+      "filename": "Unit 3 Network_Layer.pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 59,
+      "pages_with_extractable_text": 59
+    },
+    {
+      "document_id": 28,
+      "filename": "NWT_01.pdf",
+      "manifest_status": "active",
+      "verified": true,
+      "page_count": 170,
+      "pages_with_extractable_text": 137
+    }
+  ],
+  "questions": {
+    "Q05": {
+      "purpose": "Search for attendance and ESE eligibility requirements.",
+      "documents_searched": 17,
+      "terms": {
+        "attendance": {
+          "pattern": "\\battendance\\b",
+          "total_occurrences": 31,
+          "documents_with_matches": [
+            6,
+            8
+          ],
+          "hits": [
+            {
+              "document_id": 6,
+              "filename": "Syllabus Sem 5 A.Y. 26-27.pdf",
+              "page": 3,
+              "matched_text": "Attendance",
+              "context": "age of marks for continuous evaluation of Term work/ Report: Formative (40%), Timely  completion of practical (40%) and Attendance/Learning Attitude (20%)  Prerequisite- Communication Skills, English language, and Organization culture    Course Objec"
+            },
+            {
+              "document_id": 6,
+              "filename": "Syllabus Sem 5 A.Y. 26-27.pdf",
+              "page": 7,
+              "matched_text": "Attendance",
+              "context": "tage of marks for continuous evaluation of Term work/Report: Formative (40%), Timely  completion of practical (40%) and Attendance / Learning Attitude (20%)  Prerequisite: Introduction to Networking ,Web Technology, Web Application    Course Objectiv"
+            },
+            {
+              "document_id": 6,
+              "filename": "Syllabus Sem 5 A.Y. 26-27.pdf",
+              "page": 11,
+              "matched_text": "Attendance",
+              "context": "age of marks for continuous evaluation of Term work/Report: Formative (40%), Timely  completion of  practical (40%) and Attendance / Learning Attitude (20%)  Prerequisite: Basic Mathematics    Course Objective:  1. To characterize the fundamental con"
+            },
+            {
+              "document_id": 6,
+              "filename": "Syllabus Sem 5 A.Y. 26-27.pdf",
+              "page": 15,
+              "matched_text": "Attendance",
+              "context": "tage of marks for continuous evaluation of Term work/Report: Formative (40%), Timely  completion of practical (40%) and Attendance / Learning Attitude (20%)  Prerequisite: Introduction to Discrete Mathematics    Course Objective: The Objective of thi"
+            },
+            {
+              "document_id": 6,
+              "filename": "Syllabus Sem 5 A.Y. 26-27.pdf",
+              "page": 19,
+              "matched_text": "Attendance",
+              "context": "tage of marks for continuous evaluation of Term work/Report: Formative (40%), Timely  completion of practical (40%) and Attendance / Learning Attitude (20%)  Prerequisite: Linear Algebra, Calculus, Probability, Statistics    Course Objective: The cou"
+            },
+            {
+              "document_id": 6,
+              "filename": "Syllabus Sem 5 A.Y. 26-27.pdf",
+              "page": 24,
+              "matched_text": "Attendance",
+              "context": "tage of marks for continuous evaluation of Term work/Report: Formative (40%), Timely  completion of practical (40%) and Attendance / Learning Attitude (20%)  Prerequisite: Basics of DevOps Model"
+            },
+            {
+              "document_id": 6,
+              "filename": "Syllabus Sem 5 A.Y. 26-27.pdf",
+              "page": 26,
+              "matched_text": "Attendance",
+              "context": " weightage of marks for continuous evaluation of Term work: Formative (40%), Timely completion of  practical (40%), and Attendance / Learning Attitude (20%).  Prerequisite: Subject Knowledge of all subjects studied in FE and SE       Course Objective"
+            },
+            {
+              "document_id": 6,
+              "filename": "Syllabus Sem 5 A.Y. 26-27.pdf",
+              "page": 29,
+              "matched_text": "Attendance",
+              "context": "tage of marks for continuous evaluation of Term work/Report: Formative (40%), Timely  completion of practical (40%) and Attendance / Learning Attitude (20%)  Prerequisite: NA.    Course Objective: The objective of this course is to give knowledge of "
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 4,
+              "matched_text": "Attendance",
+              "context": "age of marks for continuous evaluation of Term work/ Report: Formative (40%), Timely completion of practical  (40%) and Attendance/Learning Attitude (20%)  Prerequisite- Organization and Workplace Scenario, Communication Skills and English language  "
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 7,
+              "matched_text": "Attendance",
+              "context": "tage of marks for continuous evaluation of Term work/Report: Formative (40%), Timely completion of  practical (40%) and Attendance / Learning Attitude (20%)   Prerequisite: Object Oriented Programming, Frontend Backend connectivity  Sr.  No.  Course "
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 10,
+              "matched_text": "Attendance",
+              "context": "tage of marks for continuous evaluation of Term work/Report: Formative (40%), Timely completion of practical  (40%) and Attendance / Learning Attitude (20%)    Prerequisite: Basic Mathematics    Course Objective:  1. To understand the basics of Neura"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 13,
+              "matched_text": "Attendance",
+              "context": "tage of marks for continuous evaluation of Term work/Report: Formative (40%), Timely completion of  practical (40%) and Attendance / Learning Attitude (20%)    Prerequisite: Object Oriented Programming, Frontend Backend connectivity      Course Objec"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 16,
+              "matched_text": "Attendance",
+              "context": "tage of marks for continuous evaluation of Term work/Report: Formative (40%), Timely completion of practical  (40%) and Attendance / Learning Attitude (20%)  Prerequisite: Algorithms, Python, Cloud Foundations (Storage, Databases, compute options)   "
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 19,
+              "matched_text": "Attendance",
+              "context": "tage of marks for continuous evaluation of Term work/Report: Formative (40%), Timely completion of practical  (40%) and Attendance / Learning Attitude (20%)  Prerequisite- Basic knowledge of English language, Grammar and Vocabulary    Course Objectiv"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 22,
+              "matched_text": "Attendance",
+              "context": "tage of marks for continuous evaluation of Term work/Report: Formative (40%), Timely completion of  practical (40%) and Attendance / Learning Attitude (20%)  Prerequisite- Web Technologies; Software Engineering; Experience in designing interfaces for"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 25,
+              "matched_text": "Attendance",
+              "context": "htage of marks for continuous evaluation of Term work/Report: Formative (40%),  Timely completion of practical(40%) and Attendance / Learning Attitude (20%)  Prerequisite- Derivatives and Understanding Matrix Vector Operations, Notation, Probabilitie"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 27,
+              "matched_text": "Attendance",
+              "context": "arks for continuous evaluation taken with Term work/Report : Formative (40%), Timely completion of  practical (40%) and Attendance/Learning Attitude (20%)  Prerequisite: Basics of Computer networks, graphs, algorithms      Course Objective: This cour"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 31,
+              "matched_text": "attendance",
+              "context": "ns. Progress of the project will be checked on a weekly basis.  Term work consists of at least 2 formative assessment , attendance in lab and project report."
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 34,
+              "matched_text": "Attendance",
+              "context": "marks for continuous evaluation taken with Term work/Report: Formative (40%), Timely completion of  practical (40%) and Attendance/Learning Attitude (20%)  Prerequisite: Basic Mathematics    Course Objectives: The course intends to give an overview o"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 37,
+              "matched_text": "Attendance",
+              "context": "arks for continuous evaluation taken with Term work/Report : Formative (40%), Timely completion of practical  (40%) and Attendance/Learning Attitude (20%)   Prerequisite: Basic Physics and Environmental Science       Course Objective:  To acquire the"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 40,
+              "matched_text": "Attendance",
+              "context": "arks for continuous evaluation taken with Term work/Report : Formative (40%), Timely completion of  practical (40%) and Attendance/Learning Attitude (20%)   Prerequisite:     Course Objectives:     Understand Rural Development Concepts and Historical"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 43,
+              "matched_text": "Attendance",
+              "context": "arks for continuous evaluation taken with Term work/Report : Formative (40%), Timely completion of  practical (40%) and Attendance/Learning Attitude (20%)   Prerequisite: Sensor/ transducer, field transmitters, converters, final control element, Comp"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 46,
+              "matched_text": "Attendance",
+              "context": "arks for continuous evaluation taken with Term work/Report : Formative (40%), Timely completion of  practical (40%) and Attendance/Learning Attitude (20%)   Prerequisite: Basic linear algebra, basic probability and statistics       Course Objective: "
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 49,
+              "matched_text": "Attendance",
+              "context": "arks for continuous evaluation taken with Term work/Report : Formative (40%), Timely completion of practical  (40%) and Attendance/Learning Attitude (20%)   Prerequisite: Basic Computer skills, programming knowledge, electronics and circuits, mathema"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 52,
+              "matched_text": "Attendance",
+              "context": "arks for continuous evaluation taken with Term work/Report : Formative (40%), Timely completion of practical (40%)  and Attendance/Learning Attitude (20%)   Prerequisite: Substantial programming experience, software engineering       Course Objective"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 55,
+              "matched_text": "Attendance",
+              "context": "arks for continuous evaluation taken with Term work/Report : Formative (40%), Timely completion of practical  (40%) and Attendance/Learning Attitude (20%)   Prerequisite: Cryptography and Network Security       Course Objective: The course intends to"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 58,
+              "matched_text": "Attendance",
+              "context": "arks for continuous evaluation taken with Term work/Report : Formative (40%), Timely completion of  practical (40%) and Attendance/Learning Attitude (20%)   Prerequisite: Sensors and Actuators, Design of Machine Elements & Mechanical System.       Co"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 61,
+              "matched_text": "Attendance",
+              "context": "arks for continuous evaluation taken with Term work/Report : Formative (40%), Timely completion of  practical (40%) and Attendance/Learning Attitude (20%)   Prerequisite: Basic knowledge of English language, Grammar and Vocabulary       Course Object"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 66,
+              "matched_text": "Attendance",
+              "context": "us Assessment / Evaluation  Hours Per Week Term Work (50)    Total  Theory Tutorial Practical Contact    Hours  Credits Attendance          Formative          Assessment  Oral   50  1 - 1 2 1 10 20 20    The weightage of marks for continuous evaluati"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 66,
+              "matched_text": "Attendance",
+              "context": "ve          Assessment  Oral   50  1 - 1 2 1 10 20 20    The weightage of marks for continuous evaluation of Term work: Attendance (20%), Formative (40%) and Oral  (40%)  Prerequisite: Computer Basics, Procedural  Programming Languages    Course Obje"
+            },
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 70,
+              "matched_text": "Attendance",
+              "context": "age of marks for continuous evaluation of Term work/ Report: Formative (40%), Timely completion of  practical (40%) and Attendance/Learning Attitude (20%)  Prerequisite: Basic programming skills, familiarity with web development, and an understanding"
+            }
+          ]
+        },
+        "75%": {
+          "pattern": "75\\s*%",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "75 percent": {
+          "pattern": "\\b75\\s+percent\\b|\\b75\\s+per\\s+cent\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "seventy-five percent": {
+          "pattern": "\\bseventy[\\s-]+five\\s+percent\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "minimum attendance": {
+          "pattern": "\\bminimum\\s+attendance\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "attendance requirement": {
+          "pattern": "\\battendance\\s+requirement\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "eligible to appear": {
+          "pattern": "\\beligible\\s+to\\s+appear\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "eligibility": {
+          "pattern": "\\beligibility\\b",
+          "total_occurrences": 7,
+          "documents_with_matches": [
+            8,
+            11
+          ],
+          "hits": [
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 26,
+              "matched_text": "Eligibility",
+              "context": "achine  Learning  - New Sections: Advanced Techniques in Function Approximation , Gradient MC  and Semi-gradient TD(0), Eligibility Traces, Deep Reinforcement Learning with  Experience Replay, Least Squares  - New Algorithms: Control with Function App"
+            },
+            {
+              "document_id": 11,
+              "filename": "TCET - Thakur College Of Engineering and Technology.pdf",
+              "page": 1,
+              "matched_text": "Eligibility",
+              "context": "Rules For Progression  BE/B.Tech/B.Voc Eligibility Criteria for Admission to Subsequent Higher Year A candidate shall be allowed to keep term for Semester II irrespective"
+            },
+            {
+              "document_id": 11,
+              "filename": "TCET - Thakur College Of Engineering and Technology.pdf",
+              "page": 2,
+              "matched_text": "Eligibility",
+              "context": "Eligibility Criteria for Admission to Subsequent Higher Year A learner who has not passed semesters I and II examination in all res"
+            },
+            {
+              "document_id": 11,
+              "filename": "TCET - Thakur College Of Engineering and Technology.pdf",
+              "page": 2,
+              "matched_text": "Eligibility",
+              "context": "isfactorily kept the terms for the semester I, II and III and passed fully in semester I, II and III examinations.  BCA Eligibility Criteria for Admission to Subsequent Higher Year A candidate shall be allowed to keep term for Semester II irrespective"
+            },
+            {
+              "document_id": 11,
+              "filename": "TCET - Thakur College Of Engineering and Technology.pdf",
+              "page": 2,
+              "matched_text": "Eligibility",
+              "context": "didate shall be allowed to keep term for Semester VI irrespective of grades obtained in each course of Semester-V.  MCA Eligibility Criteria for Admission to Subsequent Higher Year A learner shall be allowed to keep term for Semester II irrespective o"
+            },
+            {
+              "document_id": 11,
+              "filename": "TCET - Thakur College Of Engineering and Technology.pdf",
+              "page": 3,
+              "matched_text": "Eligibility",
+              "context": "Eligibility Criteria for Admission to Subsequent Higher Year A learner who passes all papers in Semester I can proceed to Semester "
+            },
+            {
+              "document_id": 11,
+              "filename": "TCET - Thakur College Of Engineering and Technology.pdf",
+              "page": 3,
+              "matched_text": "Eligibility",
+              "context": "ficate. Once a learner passes all semesters of the BBA program, they cannot re- register to improve their results.  MBA Eligibility Criteria for Admission to Subsequent Higher Year i) A learner who passes all papers in Semester I can proceed to Semest"
+            }
+          ]
+        },
+        "detained": {
+          "pattern": "\\bdetained\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "shortage of attendance": {
+          "pattern": "\\bshortage\\s+of\\s+attendance\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        }
+      }
+    },
+    "Q23": {
+      "purpose": "Search for JavaScript typeof expressions involving null.",
+      "documents_searched": 17,
+      "terms": {
+        "typeof": {
+          "pattern": "\\btypeof\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "typeof null": {
+          "pattern": "\\btypeof\\s*\\(?\\s*null\\s*\\)?\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "type of null": {
+          "pattern": "\\btype\\s+of\\s+null\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        }
+      }
+    },
+    "Q31": {
+      "purpose": "Search for BGP and autonomous-system routing-loop terminology.",
+      "documents_searched": 17,
+      "terms": {
+        "BGP": {
+          "pattern": "\\bBGP\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "AS_PATH": {
+          "pattern": "\\bAS_PATH\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "AS PATH": {
+          "pattern": "\\bAS[\\s_-]+PATH\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "Border Gateway Protocol": {
+          "pattern": "\\bBorder\\s+Gateway\\s+Protocol\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "autonomous system": {
+          "pattern": "\\bautonomous\\s+systems?\\b",
+          "total_occurrences": 1,
+          "documents_with_matches": [
+            8
+          ],
+          "hits": [
+            {
+              "document_id": 8,
+              "filename": "sem VI Syllabus updated (1).pdf",
+              "page": 59,
+              "matched_text": "Autonomous Systems",
+              "context": "M. Weiss, R.   N. Nagel, N. G. Odrey   SIE  2nd Edition  2017   5  Wheeled Mobile Robotics   From Fundamentals Towards  Autonomous Systems   Gregor Klanˇcar ,Andrej   Zdešar, Sašo Blažiˇc, Igor  Škrjanc   Elesvier  ButterworthHeinemann  -  2017"
+            }
+          ]
+        },
+        "path vector": {
+          "pattern": "\\bpath[\\s-]+vector\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "routing loop": {
+          "pattern": "\\brouting[\\s-]+loops?\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "route loop": {
+          "pattern": "\\broute[\\s-]+loops?\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        },
+        "loop prevention": {
+          "pattern": "\\bloop[\\s-]+prevention\\b",
+          "total_occurrences": 0,
+          "documents_with_matches": [],
+          "hits": []
+        }
+      }
+    }
+  }
+}

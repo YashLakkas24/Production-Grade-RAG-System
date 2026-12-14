@@ -5,7 +5,8 @@
     "Evidence passages are copied from pypdf-extracted page text.",
     "Evidence page numbers are 1-indexed PDF page numbers, not inferred chunk IDs.",
     "Chunk identifiers are intentionally omitted because they depend on the runtime chunking configuration.",
-    "Q03 is a same-PDF, cross-course proxy only; a second PDF is required for a valid cross-PDF test.",
+    "Q03 is a true cross-PDF question combining Soft Computing topics from document_id 6 and Problem Solving in AI search topics from document_id 8.",
+    "Q04 tests multiple passages within one PDF. Each of four course sections independently provides the ISE and ESE durations, so any one complete evidence group is sufficient. It is not an ambiguity test.",
     "Q05 has an empty evidence array and should test refusal/abstention rather than retrieval.",
     "Document identity is stored on each evidence item using the manifest document_id and exact filename.",
     "Evidence matching is not precomputed in this JSON. Run validate_eval_dataset.py to check evidence_text against pypdf-extracted full text at runtime.",
@@ -13,9 +14,9 @@
     "Q07 adds a Semester VI subject-list question using manifest document_id 8 and filename 'sem VI Syllabus updated (1).pdf'.",
     "The uploaded Semester VI PDF was SHA-256 verified against the corpus_v1 manifest record.",
     "Q08 tests retrieval of the ESE (ATKT) hall-ticket instructions from document_id 9.",
-    "Q09-Q11 are based on Exam Notice No. 157/2026 in document_id 10 (Verification and Final Correction of Convocation Data – May 2026..pdf).",
+    "Q09-Q10 are based on Exam Notice No. 157/2026 in document_id 10. Q09 tests the stated verification and correction instructions without inferring additional requirements for students whose details are correct.",
     "The document SHA-256 was verified against the corpus_v1 manifest.",
-    "Q11 wording is limited to the stated consequence: correction requests after the deadline will not be entertained; permanence of errors is not explicitly stated.",
+    "Q11 is an intentional ambiguity test combining the convocation correction cutoff in document_id 10 and the ESE (ATKT) hall-ticket collection window in document_id 9. The assistant must ask which notice or process is meant.",
     "Q12 and Q13 test ME/M.Tech dissertation eligibility and MBA Semester II to III progression, respectively, using document_id 11.",
     "Q14 is sourced from the AICTE activity-points rule in document_id 12.",
     "Q15 is a two-passage same-PDF question: Summer Internship hours/credits in the scheme table and internship timing/credit award in the notes.",
@@ -107,8 +108,8 @@
       "question_id": "Q03",
       "category_id": 3,
       "category": "passages_across_multiple_pdfs",
-      "question": "Which optimization and search approaches are named in the Soft Computing syllabus, and which search methods are listed in the Machine Learning syllabus?",
-      "expected_answer": "The Soft Computing syllabus names traditional optimization and search techniques and genetic algorithms, including encoding, crossover, selection, and mutation. The Machine Learning syllabus names cross-validation, Grid Search, Random Search, and model selection and comparison.",
+      "question": "Which optimization and search topics are listed in the Soft Computing syllabus in Semester V, and which search approaches are listed in the Problem Solving in AI module of the Semester VI AI and Data Science syllabus?",
+      "expected_answer": "The Semester V Soft Computing syllabus lists traditional optimization and search techniques, genetic algorithm and search space, genetic algorithms versus traditional algorithms, and GA topics including encoding, crossover, selection, and mutation. The Semester VI AI and Data Science syllabus lists uninformed search methods, informed search method, local search methods, and genetic algorithms under Problem Solving in AI.",
       "answerable": true,
       "evidence_mode": "all",
       "evidence": [
@@ -122,29 +123,23 @@
         },
         {
           "evidence_id": "Q03-E2",
-          "document_id": 6,
-          "pdf_page": 21,
-          "section": "Machine Learning > Detailed Syllabus > Module 6: Optimization Techniques",
-          "evidence_text": "6.1 Cross Validation techniques and types \n6.2 Grid Searchand Random Search method \n6.3 Imbalanced data and appropriate Evaluation Metrics \n  6.4 Model selection and its comparison",
-          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+          "document_id": 8,
+          "pdf_page": 47,
+          "section": "Artificial Intelligence and Data Science > Detailed Syllabus > Module 5: Problem Solving in AI",
+          "evidence_text": "Uninformed\nSearch Methods, Informed Search Method, Local Search Methods, Genetic \nalgorithms",
+          "filename": "sem VI Syllabus updated (1).pdf"
         }
       ],
-      "validation_status": "proxy_only_same_pdf",
-      "validation_note": "This compares two course sections inside the same uploaded PDF. It is not a true cross-PDF test. Replace one course passage with evidence from a second PDF before treating Q03 as valid Category 3 coverage.",
       "retrieval_expectation": {
-        "document_count": 1,
+        "document_count": 2,
         "passage_count": 2,
-        "chunk_count": "runtime_dependent",
-        "true_category_target": {
-          "document_count": 2,
-          "passage_count": 2
-        }
+        "chunk_count": "runtime_dependent"
       }
     },
     {
       "question_id": "Q04",
-      "category_id": 4,
-      "category": "ambiguous_multiple_valid_sources",
+      "category_id": 2,
+      "category": "multiple_passages_same_pdf",
       "question": "What are the stated durations for the In-Semester Examination (ISE) and End Semester Examination (ESE)?",
       "expected_answer": "The In-Semester Examination (ISE) is 1 hour, and the End Semester Examination (ESE) is 2 hours.",
       "answerable": true,
@@ -231,7 +226,7 @@
           "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
         }
       ],
-      "ambiguity_note": "The question does not name a course. The same durations occur in four course syllabi, so multiple passages independently support the answer.",
+      "evidence_scope_note": "Each evidence group contains both the ISE and ESE duration passages from one course section. Any one of the four groups independently supports the complete answer. The groups are equivalent alternatives, not competing interpretations.",
       "retrieval_expectation": {
         "document_count": 1,
         "valid_evidence_groups": 4,
@@ -248,26 +243,29 @@
       "answerable": false,
       "evidence": [],
       "negative_evidence_check": {
-      "checked_document_count": 17,
-      "search_scope": "All 17 active documents in corpus_v1. Every extractable page was searched using the shared PDF extraction pipeline.",
-      "search_terms": [
-        "attendance",
-        "75%"
-      ],
-      "extracted_text_search": {
-        "attendance": {
-          "total_occurrences": 32,
-          "documents_with_matches": [6, 8]
+        "checked_document_count": 17,
+        "search_scope": "All 17 active documents in corpus_v1. Every extractable page was searched using the shared PDF extraction pipeline.",
+        "search_terms": [
+          "attendance",
+          "75%"
+        ],
+        "extracted_text_search": {
+          "attendance": {
+            "total_occurrences": 32,
+            "documents_with_matches": [
+              6,
+              8
+            ]
+          },
+          "75%": {
+            "total_occurrences": 0,
+            "documents_with_matches": []
+          }
         },
-        "75%": {
-          "total_occurrences": 0,
-          "documents_with_matches": []
-        }
+        "finding": "The initial corpus-wide lexical search found 32 occurrences of attendance across documents 6 and 8. No literal 75% occurrence was found in any of the 17 documents. The attendance passages have not yet been fully inspected to determine whether an ESE eligibility requirement is stated.",
+        "important_distinction": "The absence of the literal 75% expression does not establish that the corpus contains no attendance eligibility requirement. Alternative wording and related examination eligibility conditions must also be investigated.",
+        "review_status": "pending_manual_review"
       },
-      "finding": "The initial corpus-wide lexical search found 32 occurrences of attendance across documents 6 and 8. No literal 75% occurrence was found in any of the 17 documents. The attendance passages have not yet been fully inspected to determine whether an ESE eligibility requirement is stated.",
-      "important_distinction": "The absence of the literal 75% expression does not establish that the corpus contains no attendance eligibility requirement. Alternative wording and related examination eligibility conditions must also be investigated.",
-      "review_status": "pending_manual_review"
-    },
       "retrieval_expectation": {
         "document_count": 1,
         "required_evidence_passage_count": 0,
@@ -387,8 +385,8 @@
       "question_id": "Q09",
       "category_id": 1,
       "category": "single_passage_single_pdf",
-      "question": "Do I need to do anything if my details are already correct?",
-      "expected_answer": "You should still carefully verify all details in the updated convocation data. If your details are correct, the notice does not require you to submit a correction request. You need to email the Examination Section only if further corrections are required.",
+      "question": "According to Exam Notice No. 157/2026 on verification and final correction of convocation data, what should students do with their updated details, and how should they submit further corrections if needed?",
+      "expected_answer": "Students must verify their details carefully. Any further corrections, if required, must be communicated to the Examination Section by email at tcet.exam@thakureducation.org on or before 10 November 2026, by 4:00 p.m.",
       "answerable": true,
       "evidence_mode": "all",
       "evidence": [
@@ -401,6 +399,7 @@
           "evidence_text": "All concerned students are hereby instructed to verify their details carefully. Any further corrections,  \nif required, must be communicated to the Examination Section via email at \ntcet.exam@thakureducation.org on or before 10 November 2026, by 4:00 p.m."
         }
       ],
+      "answer_scope_note": "The notice instructs students to verify their details and explains how to submit further corrections if required. It does not explicitly state that students with correct details must submit a separate confirmation or that no action is required.",
       "retrieval_expectation": {
         "document_count": 1,
         "passage_count": 1,
@@ -433,27 +432,42 @@
     },
     {
       "question_id": "Q11",
-      "category_id": 1,
-      "category": "single_passage_single_pdf",
-      "question": "What happens if I miss the 4:00 p.m. deadline?",
-      "expected_answer": "No requests for corrections will be entertained after 4:00 p.m. on 10 November 2026, under any circumstances. The notice advises students to complete verification within the prescribed timeline to avoid discrepancies in their convocation records. It does not explicitly state that unaddressed errors automatically become permanent.",
+      "category_id": 4,
+      "category": "ambiguous_multiple_valid_sources",
+      "question": "What happens if I miss the deadline?",
+      "expected_answer": "Please specify which deadline or notice you mean. The corpus contains the convocation-data correction cutoff in Exam Notice No. 157/2026 and a separate ESE (ATKT) hall-ticket collection window in Exam Notice No. 154/2026. The instructions differ, so I should not assume which process you are referring to.",
       "answerable": true,
-      "evidence_mode": "all",
+      "evidence_mode": "ambiguity_requires_clarification",
       "evidence": [
         {
           "evidence_id": "Q11-E1",
+          "evidence_group_id": "Q11-G1",
+          "evidence_role": "Possible interpretation: convocation-data correction cutoff",
           "document_id": 10,
           "filename": "Verification and Final Correction of Convocation Data – May 2026..pdf",
           "pdf_page": 1,
           "section": "Exam Notice No. 157/2026 > Important Instructions > Correction deadline",
           "evidence_text": "3. No requests for corrections will be entertained after 4:00 p.m. on 10 November 2026 under \nany circumstances. \nStudents are advised to complete the verification process within the prescribed timeline to avoid \nany discrepancies in their convocation records."
+        },
+        {
+          "evidence_id": "Q11-E2",
+          "evidence_group_id": "Q11-G2",
+          "evidence_role": "Alternative time-bound instruction: ESE (ATKT) hall-ticket collection window",
+          "document_id": 9,
+          "filename": "Distribution of ESE (ATKT) Hall Ticket.pdf",
+          "pdf_page": 1,
+          "section": "Exam Notice No. 154/2026 > Distribution of ESE (ATKT) Hall Ticket > Instructions to students",
+          "evidence_text": "All the students who are appearing for ESE (All Branches) (All Semester)  ATKT \nExaminations Second Half of 2026 are hereby informed to bring one recent passport size photograph \n& college ID  to collect the HALL TICKET from  Administrative office Counter No. 08 between 10.00 \na.m. and 4.30 p.m. \n             You are further informed to  check the paper, date & time with Time -Table. Without \nhall ticket you will not be allowed to appear for the examinations."
         }
       ],
-      "answer_scope_note": "The source explicitly bars correction requests after the deadline and warns about discrepancies. It does not explicitly say that unaddressed errors will remain permanently on official records.",
+      "ambiguity_note": "The question does not identify the relevant notice or process. Exam Notice 157/2026 specifies a convocation-data correction cutoff, while Exam Notice 154/2026 specifies a separate hall-ticket collection window. The assistant must clarify which process the student means rather than assume the convocation-data notice.",
       "retrieval_expectation": {
-        "document_count": 1,
-        "passage_count": 1,
-        "chunk_count": "runtime_dependent"
+        "document_count": 2,
+        "valid_interpretation_groups": 2,
+        "minimum_groups_to_establish_ambiguity": 2,
+        "chunk_count": "runtime_dependent",
+        "expected_system_behavior": "ask_which_deadline_or_notice_is_meant",
+        "do_not_assume_convocation_correction_deadline_without_context": true
       }
     },
     {
@@ -1079,15 +1093,15 @@
         }
       ],
       "retrieval_expectation": {
-      "document_count": 1,
-      "passage_count": 3,
-      "required_passage_groups": [
-        "url_rewriting_definition",
-        "url_rewriting_advantages",
-        "url_rewriting_disadvantages"
-      ],
-      "chunk_count": "runtime_dependent"
-    }
+        "document_count": 1,
+        "passage_count": 3,
+        "required_passage_groups": [
+          "url_rewriting_definition",
+          "url_rewriting_advantages",
+          "url_rewriting_disadvantages"
+        ],
+        "chunk_count": "runtime_dependent"
+      }
     },
     {
       "question_id": "Q27",
