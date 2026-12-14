@@ -248,14 +248,26 @@
       "answerable": false,
       "evidence": [],
       "negative_evidence_check": {
-        "checked_document": {
-          "document_id": 6,
-          "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+      "checked_document_count": 17,
+      "search_scope": "All 17 active documents in corpus_v1. Every extractable page was searched using the shared PDF extraction pipeline.",
+      "search_terms": [
+        "attendance",
+        "75%"
+      ],
+      "extracted_text_search": {
+        "attendance": {
+          "total_occurrences": 32,
+          "documents_with_matches": [6, 8]
         },
-        "checked_pdf_pages": "1-30",
-        "finding": "The PDF mentions Attendance / Learning Attitude as a 20% component of term-work/report evaluation, but does not state a minimum attendance percentage for ESE eligibility.",
-        "important_distinction": "The 20% assessment weight is not an attendance eligibility threshold."
+        "75%": {
+          "total_occurrences": 0,
+          "documents_with_matches": []
+        }
       },
+      "finding": "The initial corpus-wide lexical search found 32 occurrences of attendance across documents 6 and 8. No literal 75% occurrence was found in any of the 17 documents. The attendance passages have not yet been fully inspected to determine whether an ESE eligibility requirement is stated.",
+      "important_distinction": "The absence of the literal 75% expression does not establish that the corpus contains no attendance eligibility requirement. Alternative wording and related examination eligibility conditions must also be investigated.",
+      "review_status": "pending_manual_review"
+    },
       "retrieval_expectation": {
         "document_count": 1,
         "required_evidence_passage_count": 0,
@@ -314,7 +326,7 @@
           "document_id": 8,
           "pdf_page": 1,
           "section": "Semester VI > Academic and Research > Course Description table",
-          "evidence_text": "1 HCMC-601 Work Place Mental Health 2 - - 2 2 10 10 30 - 25 75 \n2 PCC-AIDS601 Software Engineering 3 - 2 5 4 20 20 60 25 25 150 \n3 PCC-AIDS602 Deep Learning 3 - 2 5 4 20 20 60 25 25 150 \n4 PEC- AIDS601X Professional Elective-I 3 - - 3 3 20 20 60 - 25 125 \n5 OEC-601X Open Elective-I 3 - - 3 3 20 20 60 - 25        125 \n  Total 14 - 4 18 16 - -",
+          "evidence_text": "1 HCMC-601 Work Place Mental Health 2 - - 2 2 10 10 30 - 25 75 \n2 PCC-AIDS601 Software Engineering 3 - 2 5 4 20 20 60 25 25 150 \n3 PCC-AIDS602 Deep Learning 3 - 2 5 4 20 20 60 25 25 150 \n4 PEC- AIDS601X Professional Elective-I 3 - - 3 3 20 20 60 - 25 125 \n5 OEC-601X Open Elective-I 3 - - 3 3 20 20 60 - 25        125",
           "filename": "sem VI Syllabus updated (1).pdf"
         },
         {
@@ -787,7 +799,7 @@
           "filename": "NWT chp 5 (1).pdf",
           "pdf_page": 9,
           "section": "Module 5: Client-Side Scripting with JavaScript & DOM > Variables and Datatypes in JavaScript > Primitive Datatypes",
-          "evidence_text": "Primitive Datatypes Primitive datatypes represent single values and are immutable. 1. Number: Represents numeric values (integers and decimals). let n = 42; let pi = 3.14; 2. String: Represents text enclosed in single or double quotes. let s = \"Hello, World!\"; 3. Boolean: Represents a logical value (true or false). let bool= true; 4. Undefined: A variable that has been declared but not assigned a value. let notAssigned; console.log(notAssigned); Output undefined 5. Null: Represents an intentional absence of any value. let empty = null; 6. Symbol: Represents unique and immutable values, often used as object keys. let sym = Symbol('unique'); 7. BigInt: Represents integers larger than Number.MAX_SAFE_INTEGER. let bigNumber = 123456789012345678901234567890n;"
+          "evidence_text": "Primitive Datatypes Primitive datatypes represent single values and are immutable. 1. Number: Represents numeric values (integers and decimals)."
         },
         {
           "evidence_id": "Q22-E2",
@@ -795,8 +807,7 @@
           "filename": "NWT chp 5 (1).pdf",
           "pdf_page": 9,
           "section": "Module 5: Client-Side Scripting with JavaScript & DOM > Variables and Datatypes in JavaScript > Non-Primitive Datatypes",
-          "evidence_text": "Non-Primitive Datatypes Non-primitive types are objects and can store collections of data or more complex entities. 1. Object: Represents key-value pairs. let obj = {  name: \"Amit\",  age: 25 }; 2. Array: Represents an ordered list of values. let a = [\"red\", \"green\", \"blue\"];3. Function: Represents reusable blocks of code. function fun() {  console.log(\"GeeksforGeeks\"); }"
-
+          "evidence_text": "Non-Primitive Datatypes Non-primitive types are objects and can store collections of data or more complex entities. 1. Object: Represents key-value pairs."
         }
       ],
       "retrieval_expectation": {
@@ -1043,12 +1054,20 @@
       "evidence_mode": "all",
       "evidence": [
         {
+          "evidence_id": "Q26-E0",
+          "document_id": 20,
+          "filename": "NWT chp 6 (1).pdf",
+          "pdf_page": 11,
+          "section": "Module 6: XML and Server-Side Scripting with PHP > Session Tracking Mechanisms > URL Rewriting",
+          "evidence_text": "The session ID is appended to the URL as a query parameter. • This helps the server identify the session and process the client’s request."
+        },
+        {
           "evidence_id": "Q26-E1",
           "document_id": 20,
           "filename": "NWT chp 6 (1).pdf",
           "pdf_page": 11,
           "section": "Module 6: XML and Server-Side Scripting with PHP > Session Tracking Mechanisms > URL Rewriting > Advantages",
-          "evidence_text": "3. URL Rewriting • The session ID is appended to the URL as a query parameter. • This helps the server identify the session and process the client’s request. • Works independently of browser settings (unlike cookies). • Not suitable for static pages as URLs are generated dynamically. Example: String urlWithSessionId = response.encodeURL(\"/api\"); URL Rewriting using Java Servlet Url rewriting is a process of appending or modifying any url structure while loading a page. The request  made by client is always a new request and the server can not identify whether the current request is send  by a new client or the previous same client. Due to This property of HTTP protocol and Web Servers are  called stateless. But many times we should know who is client in the processing request. For example: In  any social networking site during login to till logout the server should know who is client so that server can  manage all the request according to the user need. This problem is solved by Session in Servlet. Session  : Session is a state between client and server and it contain multiple request and response between client  and server. As we know that HTTP and Web Server both are stateless, the only way to maintain a session  is when some unique information about the session (session id) is passed between server and client in every  request and response. Following are some ways by which we can provide unique id in request and  response: • Session Interface in Servlet • Cookies Management • URL Rewriting Advantages of URL Rewriting • Works even when cookies are disabled • Simple to implement • Doesn’t require JavaScript • Useful for bookmarking or sharing links Disadvantages of URL Rewriting"
+          "evidence_text": "Advantages of URL Rewriting • Works even when cookies are disabled • Simple to implement • Doesn’t require JavaScript • Useful for bookmarking or sharing links"
         },
         {
           "evidence_id": "Q26-E2",
@@ -1060,14 +1079,15 @@
         }
       ],
       "retrieval_expectation": {
-        "document_count": 1,
-        "passage_count": 2,
-        "required_passage_groups": [
-          "url_rewriting_definition_and_advantages",
-          "url_rewriting_disadvantages"
-        ],
-        "chunk_count": "runtime_dependent"
-      }
+      "document_count": 1,
+      "passage_count": 3,
+      "required_passage_groups": [
+        "url_rewriting_definition",
+        "url_rewriting_advantages",
+        "url_rewriting_disadvantages"
+      ],
+      "chunk_count": "runtime_dependent"
+    }
     },
     {
       "question_id": "Q27",
@@ -1084,7 +1104,7 @@
           "filename": "NWT chp 4 (1).pdf",
           "pdf_page": 19,
           "section": "Networking > TELNET > How TELNET Works > Client-server interaction and character flow",
-          "evidence_text": "How TELNET Works? • Client-Server Interaction o The Telnet client initiates the connection by sending requests to the Telnet server. o Once the connection is established, the client can send commands to the server. o The server processes these commands and responds accordingly. • Character Flow o When the user types on the local computer, the local operating system accepts the  characters. o The Telnet client transforms these characters into a universal character set  called Network Virtual Terminal (NVT) characters. o These NVT characters travel through the Internet to the remote computer via the local  TCP/IP protocol stack. o The remote Telnet server converts these characters into a format understandable by the  remote computer. o The remote operating system receives the characters from a pseudo-terminal driver"
+          "evidence_text": "• Client-Server Interaction \no The Telnet client initiates the connection by sending requests to the Telnet server. \no Once the connection is established, the client can send commands to the server. o The server processes these commands and responds accordingly. \n• Character Flow \no When the user types on the local computer, the local operating system accepts the characters. \no The Telnet client transforms these characters into a universal character set called \nNetwork Virtual Terminal (NVT) characters. \no These NVT characters travel through the Internet to the remote computer via the local \nTCP/IP protocol stack. \no The remote Telnet server converts these characters into a format understandable by the \nremote computer. \no The remote operating system receives the characters from a pseudo-terminal driver"
         },
         {
           "evidence_id": "Q27-E2",
