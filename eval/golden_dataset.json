@@ -1,6 +1,6 @@
 {
-  "dataset_id": "tcet_sem_syllabus_eval_seed_25q",
-  "schema_version": "1.13",
+  "dataset_id": "tcet_sem_syllabus_eval_seed_33q",
+  "schema_version": "1.14",
   "dataset_notes": [
     "Evidence passages are copied from pypdf-extracted page text.",
     "Evidence page numbers are 1-indexed PDF page numbers, not inferred chunk IDs.",
@@ -1256,6 +1256,7 @@
     },
     {
       "question_id": "Q30",
+      "split": "dev",
       "category_id": 1,
       "category": "single_passage_single_pdf",
       "question": "I keep mixing up the two types of services offered by the Network Layer. Based on whether a connection is established, what are the two service types?",
