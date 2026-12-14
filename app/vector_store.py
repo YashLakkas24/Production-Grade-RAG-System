@@ -157,6 +157,7 @@ def search_similar(query_embedding: list[float], k: int = 3) -> list[dict]:
     for row in rows:
         (
             chunk_id,
+            document_id,
             source,
             text,
             page_numbers,
@@ -168,6 +169,7 @@ def search_similar(query_embedding: list[float], k: int = 3) -> list[dict]:
         relevant_chunks.append(
             {
                 "id": chunk_id,
+                "document_id": document_id,
                 "source": source,
                 "text": text,
                 "page_numbers": page_numbers,

@@ -50,6 +50,7 @@
   "questions": [
     {
       "question_id": "Q01",
+      "split": "dev",
       "category_id": 1,
       "category": "single_passage_single_pdf",
       "question": "Which evaluation metrics are listed for regression models in the Machine Learning syllabus?",
@@ -74,6 +75,7 @@
     },
     {
       "question_id": "Q02",
+      "split": "held_out",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
       "question": "What deliverables are specified for the Project Planning phase, and what deliverables are expected after Testing, Validation, and Refinement?",
@@ -106,6 +108,7 @@
     },
     {
       "question_id": "Q03",
+      "split": "dev",
       "category_id": 3,
       "category": "passages_across_multiple_pdfs",
       "question": "Which optimization and search topics are listed in the Soft Computing syllabus in Semester V, and which search approaches are listed in the Problem Solving in AI module of the Semester VI AI and Data Science syllabus?",
@@ -138,6 +141,7 @@
     },
     {
       "question_id": "Q04",
+      "split": "dev",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
       "question": "What are the stated durations for the In-Semester Examination (ISE) and End Semester Examination (ESE)?",
@@ -236,6 +240,7 @@
     },
     {
       "question_id": "Q05",
+      "split": "dev",
       "category_id": 5,
       "category": "unanswerable_no_corpus_evidence",
       "question": "What minimum attendance percentage must a student maintain to be eligible to appear for the End Semester Examination?",
@@ -274,6 +279,7 @@
     },
     {
       "question_id": "Q06",
+      "split": "dev",
       "category_id": 6,
       "category": "boundary_case_page_break",
       "question": "Which evaluation metrics are listed in Module 3 for supervised classification?",
@@ -312,6 +318,7 @@
     },
     {
       "question_id": "Q07",
+      "split": "dev",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
       "question": "According to the Semester VI scheme for B.Tech. Artificial Intelligence and Data Science, what are the listed academic subjects, including the available Professional Elective-I and Open Elective-I options?",
@@ -352,6 +359,7 @@
     },
     {
       "question_id": "Q08",
+      "split": "held_out",
       "category_id": 1,
       "category": "single_passage_single_pdf",
       "question": "What instructions are given to students appearing for the ESE (ATKT) examinations in the Second Half of 2026 regarding collecting and using their hall ticket?",
@@ -383,6 +391,7 @@
     },
     {
       "question_id": "Q09",
+      "split": "dev",
       "category_id": 1,
       "category": "single_passage_single_pdf",
       "question": "According to Exam Notice No. 157/2026 on verification and final correction of convocation data, what should students do with their updated details, and how should they submit further corrections if needed?",
@@ -408,6 +417,7 @@
     },
     {
       "question_id": "Q10",
+      "split": "dev",
       "category_id": 1,
       "category": "single_passage_single_pdf",
       "question": "Where can I check my updated convocation data?",
@@ -432,6 +442,7 @@
     },
     {
       "question_id": "Q11",
+      "split": "dev",
       "category_id": 4,
       "category": "ambiguous_multiple_valid_sources",
       "question": "What happens if I miss the deadline?",
@@ -472,6 +483,7 @@
     },
     {
       "question_id": "Q12",
+      "split": "dev",
       "category_id": 1,
       "category": "single_passage_single_pdf",
       "question": "What are the eligibility requirements for an M.E./M.Tech learner to appear for the Dissertation and viva voce examination?",
@@ -497,6 +509,7 @@
     },
     {
       "question_id": "Q13",
+      "split": "held_out",
       "category_id": 1,
       "category": "single_passage_single_pdf",
       "question": "Under the MBA progression rules, when is a learner allowed to progress from Semester II to Semester III?",
@@ -521,6 +534,7 @@
     },
     {
       "question_id": "Q14",
+      "split": "dev",
       "category_id": 1,
       "category": "single_passage_single_pdf",
       "question": "According to the scheme, how are AICTE activity points earned over the four-year engineering programme, and how many points can students earn after completing 48 activity hours?",
@@ -545,6 +559,7 @@
     },
     {
       "question_id": "Q15",
+      "split": "dev",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
       "question": "What does the scheme specify about the Summer Internship’s allocated hours and credits, when it must be completed, and how its credits are awarded?",
@@ -577,6 +592,7 @@
     },
     {
       "question_id": "Q16",
+      "split": "dev",
       "category_id": 1,
       "category": "single_passage_single_pdf",
       "question": "According to the December 2026 Semester VII supplementary examination timetable, on what date and at what time is the Big Data Analytics exam scheduled for the Information Technology (IT) branch?",
@@ -601,6 +617,7 @@
     },
     {
       "question_id": "Q17",
+      "split": "dev",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
       "question": "List the complete Semester VII Civil Engineering supplementary ESE timetable for December 2026, including the date, day, time, and paper for each scheduled examination.",
@@ -658,6 +675,7 @@
     },
     {
       "question_id": "Q18",
+      "split": "held_out",
       "category_id": 5,
       "category": "unanswerable_no_corpus_evidence",
       "question": "According to the December 2026 Semester VII supplementary examination timetable, on what date and at what time is the Big Data Analytics exam scheduled for the Civil Engineering branch?",
@@ -699,6 +717,7 @@
     },
     {
       "question_id": "Q19",
+      "split": "dev",
       "category_id": 1,
       "category": "single_passage_single_pdf",
       "question": "What are the four Programme Specific Outcomes (PSOs) defined for the Department of Artificial Intelligence and Machine Learning?",
@@ -723,6 +742,7 @@
     },
     {
       "question_id": "Q20",
+      "split": "dev",
       "category_id": 1,
       "category": "single_passage_single_pdf",
       "question": "How are the internal assessment marks calculated under TCET’s autonomous CBCGS-HME 2020 scheme?",
@@ -747,6 +767,7 @@
     },
     {
       "question_id": "Q21",
+      "split": "dev",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
       "question": "Explain Frequency Division Multiplexing (FDM) in detail, including how it works, its advantages, and its disadvantages.",
@@ -800,6 +821,7 @@
     },
     {
       "question_id": "Q22",
+      "split": "held_out",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
       "question": "What are the primitive and non-primitive data types in JavaScript listed in the notes?",
@@ -836,6 +858,7 @@
     },
     {
       "question_id": "Q23",
+      "split": "dev",
       "category_id": 5,
       "category": "unanswerable_no_corpus_evidence",
       "question": "What does JavaScript return when the expression `typeof null` is evaluated?",
@@ -988,6 +1011,7 @@
     },
     {
       "question_id": "Q24",
+      "split": "dev",
       "category_id": 1,
       "category": "single_passage_single_pdf",
       "question": "I am confused about flow control in the Data Link Layer. Why is it needed, and how does it stop the sender from overwhelming the receiver?",
@@ -1015,6 +1039,7 @@
     },
     {
       "question_id": "Q25",
+      "split": "dev",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
       "question": "Can you explain how the Sliding Window method works? In particular, how does the sender window change as frames are sent and acknowledgements arrive, and what happens when the window size is 7, frames 0 through 4 are sent, and ACK 4 arrives?",
@@ -1060,6 +1085,7 @@
     },
     {
       "question_id": "Q26",
+      "split": "dev",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
       "question": "I'm revising session tracking in Java Servlets. What are the advantages and disadvantages of using URL rewriting?",
@@ -1105,6 +1131,7 @@
     },
     {
       "question_id": "Q27",
+      "split": "dev",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
       "question": "I'm trying to understand what happens when I use Telnet to access another computer. Can you walk me through how it works, from the client connecting and sending my typed commands to the remote application receiving them, and explain what NVT does?",
@@ -1141,6 +1168,7 @@
     },
     {
       "question_id": "Q28",
+      "split": "held_out",
       "category_id": 1,
       "category": "single_passage_single_pdf",
       "question": "I'm revising Ethernet cabling and keep mixing up Thick Ethernet and Thin Ethernet. Can you compare them in terms of cable type, maximum segment length, connectors, and the maximum number of stations?",
@@ -1168,6 +1196,7 @@
     },
     {
       "question_id": "Q29",
+      "split": "held_out",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
       "question": "I am trying to understand Distance Vector Routing properly. Can you explain how it chooses the best route and outgoing interface, how routers share routing updates with their neighbours, which metrics RIP and IGRP use, and the main advantages and disadvantages of DVR?",
@@ -1240,6 +1269,7 @@
     },
     {
       "question_id": "Q31",
+      "split": "dev",
       "category_id": 5,
       "category": "unanswerable_no_corpus_evidence",
       "question": "How does BGP use the AS_PATH attribute to detect and prevent routing loops between autonomous systems?",
@@ -1272,6 +1302,7 @@
     },
     {
       "question_id": "Q32",
+      "split": "dev",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
       "question": "I'm revising network topologies for my exam. What are the advantages and disadvantages of Tree Topology?",
@@ -1308,6 +1339,7 @@
     },
     {
       "question_id": "Q33",
+      "split": "held_out",
       "category_id": 4,
       "category": "ambiguous_multiple_valid_sources",
       "question": "Can you tell me the advantages of network topology?",
