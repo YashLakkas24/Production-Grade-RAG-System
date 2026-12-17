@@ -267,7 +267,7 @@ def index_documents(manifest: dict, label: str) -> dict:
         if not isinstance(document, dict):
             raise ValueError(f"{label} manifest contains an invalid document entry.")
 
-        document_id = document.get("document_id")
+        document_id = document.get("document_id",MISSING)
 
         if document_id is MISSING:
             raise ValueError(
@@ -307,59 +307,57 @@ def compare_manifests(existing: dict, current: dict) -> list[str]:
 
         differences.extend(compare_value(expected, actual, field))
 
-        old_documents = index_documents(
-            existing,
-            "Frozen",
+    old_documents = index_documents(
+        existing,
+        "Frozen",
+    )
+
+    new_documents = index_documents(
+        actual,
+        "Current",
+    )
+
+    old_ids = set(old_documents)
+    new_ids = set(new_documents)
+
+    for document_id in sorted(old_ids - new_ids):
+        filename = old_documents[document_id].get(
+            "filename",
+            "<unknown>",
         )
 
-        new_documents = index_documents(
-            actual,
-            "Current",
+        differences.append(f"Removed document: ID={document_id}, filename={filename}")
+
+    for document_id in sorted(new_ids - old_ids):
+        filename = new_documents[document_id].get(
+            "filename",
+            "<unknown>",
         )
 
-        old_ids = set(old_documents)
-        new_ids = set(new_documents)
+        differences.append(f"Added document: ID={document_id}, filename={filename}")
 
-        for document_id in sorted(old_ids - new_ids):
-            filename = old_documents[document_id].get(
-                "filename",
-                "<unknown>",
-            )
+    for document_id in sorted(old_ids & new_ids):
+        old_document = old_documents[document_id]
+        new_document = new_documents[document_id]
 
-            differences.append(
-                f"Removed document: ID={document_id}, filename={filename}"
-            )
+        filename = old_document.get(
+            "filename",
+            document_id,
+        )
 
-        for document_id in sorted(new_ids - old_ids):
-            filename = new_documents[document_id].get(
-                "filename",
-                "<unknown>",
-            )
+        for field in DOCUMENT_IDENTITY_FIELDS:
+            expected = old_documents.get(field, MISSING)
+            actual = new_documents.get(field, MISSING)
 
-            differences.append(f"Added document: ID={document_id}, filename={filename}")
-
-        for document_id in sorted(old_ids & new_ids):
-            old_document = old_documents[document_id]
-            new_document = new_documents[document_id]
-
-            filename = old_document.get(
-                "filename",
-                document_id,
-            )
-
-            for field in DOCUMENT_IDENTITY_FIELDS:
-                expected = old_documents.get(field, MISSING)
-                actual = new_documents.get(field, MISSING)
-
-                differences.extend(
-                    compare_value(
-                        expected,
-                        actual,
-                        f"documents[{filename}].{field}",
-                    )
+            differences.extend(
+                compare_value(
+                    expected,
+                    actual,
+                    f"documents[{filename}].{field}",
                 )
+            )
 
-        return differences
+    return differences
 
 
 # --------------------------------------------------
