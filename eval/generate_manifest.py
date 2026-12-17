@@ -303,13 +303,13 @@ def compare_manifests(existing: dict, current: dict) -> list[str]:
 
     for field in IDENTITY_FIELDS:
         expected = existing.get(field, MISSING)
-        actual = current.get(field, MISSING)
+        actual_value = current.get(field, MISSING)
 
-        differences.extend(compare_value(expected, actual, field))
+        differences.extend(compare_value(expected, actual_value, field))
 
     old_documents = index_documents(existing, "Frozen")
 
-    new_documents = index_documents(actual, "Current")
+    new_documents = index_documents(current, "Current")
 
     old_ids = set(old_documents)
     new_ids = set(new_documents)
@@ -489,7 +489,7 @@ def main():
         print("[REFUSED] Manifest already exists.")
         print("Use --check to validate or --force to regenerate.")
         return 1
-    
+
     try:
         manifest = generate_manifest()
 
