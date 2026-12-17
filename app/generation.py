@@ -2,6 +2,8 @@ import os
 
 from dotenv import load_dotenv
 from openai import OpenAI
+from app.config import GENERATION_MODEL, GENERATION_TEMPERATURE
+from app.prompts import SYSTEM_PROMPT, PROMPT_VERSION
 
 load_dotenv(override=True)
 
@@ -10,30 +12,45 @@ client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
 
 def generate_answer(question: str, relevant_chunks: list[dict]) -> str:
     if not relevant_chunks:
-        return "I could not find relevant information in the uploaded documents."
+        return (
+            "I could not find sufficient information "
+            "in the knowledge base to answer this question."
+        )
 
-    context = "\n\n".join(
-        f"Source:{chunk['source']} |"
-        f"Pages:{chunk['page_numbers']}\n"
-        f"{chunk['text']}"
-        for chunk in relevant_chunks
-    )
+    context_parts = []
+    for index, chunk in enumerate(relevant_chunks, start=1):
+        context_parts.append(f"""<SOURCE id="{index}">
+        Filename: {chunk['source']}
+        Pages: {chunk['page_numbers']}
+        <DOCUMENT_DATA>
+        {chunk['text']
+        }</DOCUMENT_DATA>
+        </SOURCE>""")
+
+    context = "\n\n".join(context_parts)
+
+    user_prompt = f"""
+        Retrieved knowledge base context:
+
+        {context}
+
+        Question:
+        {question}
+
+        Answer using the system instructions.
+    """
 
     response = client.chat.completions.create(
         model="gpt-4o-mini",
+        temperature=GENERATION_TEMPERATURE,
         messages=[
             {
                 "role": "system",
-                "content": (
-                    "Answer the user's question using only the provided context. "
-                    "If the context does not contain enough information to answer, "
-                    "say that the information is not available in the provided "
-                    "documents. Do not invent facts."
-                ),
+                "content": SYSTEM_PROMPT,
             },
             {
                 "role": "user",
-                "content": (f"Context:\n{context}\n\n" f"Question: {question}"),
+                "content": user_prompt,
             },
         ],
     )
