@@ -267,7 +267,7 @@ def index_documents(manifest: dict, label: str) -> dict:
         if not isinstance(document, dict):
             raise ValueError(f"{label} manifest contains an invalid document entry.")
 
-        document_id = document.get("document_id",MISSING)
+        document_id = document.get("document_id", MISSING)
 
         if document_id is MISSING:
             raise ValueError(
@@ -307,24 +307,15 @@ def compare_manifests(existing: dict, current: dict) -> list[str]:
 
         differences.extend(compare_value(expected, actual, field))
 
-    old_documents = index_documents(
-        existing,
-        "Frozen",
-    )
+    old_documents = index_documents(existing, "Frozen")
 
-    new_documents = index_documents(
-        actual,
-        "Current",
-    )
+    new_documents = index_documents(actual, "Current")
 
     old_ids = set(old_documents)
     new_ids = set(new_documents)
 
     for document_id in sorted(old_ids - new_ids):
-        filename = old_documents[document_id].get(
-            "filename",
-            "<unknown>",
-        )
+        filename = old_documents[document_id].get("filename", "<unknown>")
 
         differences.append(f"Removed document: ID={document_id}, filename={filename}")
 
@@ -346,8 +337,8 @@ def compare_manifests(existing: dict, current: dict) -> list[str]:
         )
 
         for field in DOCUMENT_IDENTITY_FIELDS:
-            expected = old_documents.get(field, MISSING)
-            actual = new_documents.get(field, MISSING)
+            expected = old_document.get(field, MISSING)
+            actual = new_document.get(field, MISSING)
 
             differences.extend(
                 compare_value(
@@ -449,12 +440,19 @@ def main():
 
                 return 1
 
+            print("\n[PASS] Corpus matches the frozen manifest.")
+            print("No integrity differences detected.")
+            print("The frozen manifest was NOT modified.")
+
+            return 0
+
         except Exception as exc:
             print(
                 f"\n[ERROR] Integrity check failed: {exc}",
                 file=sys.stderr,
             )
             return 1
+
     manifest = generate_manifest()
 
     MANIFEST_PATH.parent.mkdir(
@@ -487,6 +485,11 @@ def main():
     # GENERATION MODE
     # ----------------------------------------------
 
+    if MANIFEST_PATH.exists() and not args.force:
+        print("[REFUSED] Manifest already exists.")
+        print("Use --check to validate or --force to regenerate.")
+        return 1
+    
     try:
         manifest = generate_manifest()
 
