@@ -20,7 +20,7 @@ def generate_answer(question: str, relevant_chunks: list[dict]) -> str:
     )
 
     response = client.chat.completions.create(
-        model="gpt-5-nano",
+        model="gpt-4o-mini",
         messages=[
             {
                 "role": "system",

@@ -7,6 +7,8 @@ import pypdf
 
 from app.pdf_processing import extract_pdf_text
 from app.vector_store import get_connection
+import argparse
+import sys
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 
@@ -21,6 +23,34 @@ EMBEDDING_DIMENSION = 1536
 
 MANIFEST_PATH = ROOT_DIR / "eval" / CORPUS_VERSION / "manifest.json"
 
+# --------------------------------------------------
+# Fields used for corpus integrity comparison
+# --------------------------------------------------
+
+# These fields describe the frozen corpus.
+# Volatile Git metadata and freeze_date are intentionally excluded.
+
+IDENTITY_FIELDS = [
+    "corpus_version",
+    "chunk_size",
+    "chunk_overlap",
+    "chunker_version",
+    "embedding_model",
+    "embedding_dimension",
+    "pypdf_version",
+]
+
+DOCUMENT_IDENTITY_FIELDS = [
+    "document_id",
+    "filename",
+    "status",
+    "pdf_sha256",
+    "page_count",
+    "chunk_count",
+    "extracted_text_sha256",
+]
+
+MISSING = object()
 
 # --------------------------------------------------
 # Hashing
@@ -156,7 +186,7 @@ def generate_manifest() -> dict:
             {
                 "filename": filename,
                 "document_id": document["document_id"],
-                "status":document["status"],
+                "status": document["status"],
                 "pdf_sha256": pdf_hash,
                 "page_count": page_count,
                 "chunk_count": document["chunk_count"],
@@ -184,7 +214,249 @@ def generate_manifest() -> dict:
     return manifest
 
 
+def load_existing_manifest() -> dict:
+    """Load the currently frozen manifest."""
+
+    if not MANIFEST_PATH.is_file():
+        raise FileNotFoundError(f"Frozen manifest not found: {MANIFEST_PATH}")
+    with MANIFEST_PATH.open("r", encoding="utf-8") as file:
+        manifest = json.load(file)
+
+    if not isinstance(manifest, dict):
+        raise ValueError("Existing manifest must contain a JSON object.")
+
+    return manifest
+
+
+# --------------------------------------------------
+# Comparison helpers
+# --------------------------------------------------
+
+
+def format_value(value) -> str:
+    """Format values for readable comparison output."""
+
+    if value is MISSING:
+        return "<missing>"
+
+    return json.dumps(value, ensure_ascii=False, sort_keys=True)
+
+
+def compare_value(expected, actual, path: str) -> list[str]:
+    """Compare two values and report differences."""
+
+    if expected == actual:
+        return []
+
+    return [
+        f"{path}: frozen={format_value(expected)}," f"current={format_value(actual)} "
+    ]
+
+
+def index_documents(manifest: dict, label: str) -> dict:
+    """Index documents by their database IDs."""
+
+    documents = manifest.get("documents")
+
+    if not isinstance(documents, list):
+        raise ValueError(f"{label} manifest has an invalid documents field.")
+
+    indexed = {}
+
+    for document in documents:
+        if not isinstance(document, dict):
+            raise ValueError(f"{label} manifest contains an invalid document entry.")
+
+        document_id = document.get("document_id")
+
+        if document_id is MISSING:
+            raise ValueError(
+                f"{label} manifest contains a document without document_id."
+            )
+
+        key = str(document_id)
+
+        if key in indexed:
+            raise ValueError(f"{label} manifest contains duplicate document ID: {key}")
+
+        indexed[key] = document
+
+    return indexed
+
+
+# --------------------------------------------------
+# Manifest comparison
+# --------------------------------------------------
+
+
+def compare_manifests(existing: dict, current: dict) -> list[str]:
+    """
+    Compare the current corpus against the frozen manifest.
+
+    Ignore volatile metadata:
+        - freeze_date
+        - git_commit_sha
+        - git_working_tree_dirty
+    """
+
+    differences = []
+
+    for field in IDENTITY_FIELDS:
+        expected = existing.get(field, MISSING)
+        actual = current.get(field, MISSING)
+
+        differences.extend(compare_value(expected, actual, field))
+
+        old_documents = index_documents(
+            existing,
+            "Frozen",
+        )
+
+        new_documents = index_documents(
+            actual,
+            "Current",
+        )
+
+        old_ids = set(old_documents)
+        new_ids = set(new_documents)
+
+        for document_id in sorted(old_ids - new_ids):
+            filename = old_documents[document_id].get(
+                "filename",
+                "<unknown>",
+            )
+
+            differences.append(
+                f"Removed document: ID={document_id}, filename={filename}"
+            )
+
+        for document_id in sorted(new_ids - old_ids):
+            filename = new_documents[document_id].get(
+                "filename",
+                "<unknown>",
+            )
+
+            differences.append(f"Added document: ID={document_id}, filename={filename}")
+
+        for document_id in sorted(old_ids & new_ids):
+            old_document = old_documents[document_id]
+            new_document = new_documents[document_id]
+
+            filename = old_document.get(
+                "filename",
+                document_id,
+            )
+
+            for field in DOCUMENT_IDENTITY_FIELDS:
+                expected = old_documents.get(field, MISSING)
+                actual = new_documents.get(field, MISSING)
+
+                differences.extend(
+                    compare_value(
+                        expected,
+                        actual,
+                        f"documents[{filename}].{field}",
+                    )
+                )
+
+        return differences
+
+
+# --------------------------------------------------
+# Atomic manifest writing
+# --------------------------------------------------
+
+
+def write_manifest(manifest: dict) -> None:
+    """Write a manifest using an atomic replacement."""
+
+    MANIFEST_PATH.parent.mkdir(
+        parents=True,
+        exist_ok=True,
+    )
+
+    temporary_path = MANIFEST_PATH.with_suffix(MANIFEST_PATH.suffix + ".tmp")
+
+    try:
+        with temporary_path.open("w", encoding="utf-8") as file:
+            json.dump(
+                manifest,
+                file,
+                indent=2,
+                ensure_ascii=False,
+            )
+            file.write("\n")
+
+        temporary_path.replace(MANIFEST_PATH)
+    finally:
+        if temporary_path.exists():
+            temporary_path.unlink()
+
+
+# --------------------------------------------------
+# Summary
+# --------------------------------------------------
+def print_manifest_summary(manifest: dict) -> None:
+
+    total_chunks = sum(document["chunk_count"] for document in manifest["documents"])
+
+    print(f"Output: {MANIFEST_PATH}")
+    print(f"Corpus version: {manifest['corpus_version']}")
+    print(f"Documents: {len(manifest['documents'])}")
+    print(f"Total chunks: {total_chunks}")
+    print(f"Freeze date: {manifest['freeze_date']}")
+    print(
+        "Git working tree dirty:",
+        manifest["git_working_tree_dirty"],
+    )
+
+
 def main():
+
+    # def parse_args():
+    parser = argparse.ArgumentParser(
+        description="Generate or verify the corpus manifest."
+    )
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument(
+        "--check",
+        action="store_true",
+        help="Verify current corpus against existing manifest",
+    )
+    modes.add_argument(
+        "--force",
+        action="store_true",
+        help="Overwrite existing manifest",
+    )
+
+    args = parser.parse_args()
+    if args.check:
+        try:
+            existing = load_existing_manifest()
+            current = generate_manifest()
+
+            differences = compare_manifests(existing, current)
+
+            print("\n" + "=" * 60)
+            print("CORPUS INTEGRITY CHECK")
+            print("=" * 60)
+
+            if differences:
+                print("\n[FAIL] Corpus drift detected!\n")
+
+                for difference in differences:
+                    print(f"- {difference}")
+
+                print("\nThe frozen manifest was NOT modified.")
+
+                return 1
+
+        except Exception as exc:
+            print(
+                f"\n[ERROR] Integrity check failed: {exc}",
+                file=sys.stderr,
+            )
+            return 1
     manifest = generate_manifest()
 
     MANIFEST_PATH.parent.mkdir(
@@ -214,6 +486,28 @@ def main():
         manifest["git_working_tree_dirty"],
     )
 
+    # GENERATION MODE
+    # ----------------------------------------------
+
+    try:
+        manifest = generate_manifest()
+
+        write_manifest(manifest)
+
+        print("\nManifest generated successfully.")
+        print_manifest_summary(manifest)
+
+        return 0
+
+    except Exception as exc:
+
+        print(
+            f"\n[ERROR] Manifest generation failed: {exc}",
+            file=sys.stderr,
+        )
+
+        return 1
+
 
 if __name__ == "__main__":
-    main()
+    raise (SystemExit(main()))
