@@ -1,11 +1,12 @@
 {
-  "report_generated_at": "2026-12-19T14:26:06.636284+00:00",
+  "report_generated_at": "2026-12-19T15:22:52.028789+00:00",
   "evaluation_type": "retrieval_only",
   "split": "dev",
   "metadata": {
     "dataset_id": "tcet_sem_syllabus_eval_seed_33q",
     "schema_version": "1.15",
     "corpus_version": "corpus_v1",
+    "golden_dataset_sha256": "9b331b5efa44e0a3f4969e1534a6f1b1ce161badda2a50ea93bc24acb6c21f86",
     "split_config": {
       "strategy": "fixed_stratified_question_split",
       "version": "v1",
