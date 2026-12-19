@@ -169,7 +169,7 @@ def load_questions_for_split(split: str) -> tuple[list[dict[str, Any]], dict[str
     dataset_bytes = DATASET_PATH.read_bytes()
     dataset = json.loads(dataset_bytes.decode("utf-8"))
     dataset_sha256 = hashlib.sha256(dataset_bytes).hexdigest()
-    manifest = json.loads(MANIFEST_PATH)
+    manifest = load_json(MANIFEST_PATH)
 
     dataset_version = dataset.get("corpus_version")
     manifest_version = manifest.get("corpus_version")
