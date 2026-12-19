@@ -1,12 +1,12 @@
 {
   "dataset_id": "tcet_sem_syllabus_eval_seed_33q",
-  "schema_version": "1.14",
+  "schema_version": "1.15",
   "dataset_notes": [
     "Evidence passages are copied from pypdf-extracted page text.",
     "Evidence page numbers are 1-indexed PDF page numbers, not inferred chunk IDs.",
     "Chunk identifiers are intentionally omitted because they depend on the runtime chunking configuration.",
     "Q03 is a true cross-PDF question combining Soft Computing topics from document_id 6 and Problem Solving in AI search topics from document_id 8.",
-    "Q04 tests multiple passages within one PDF. Each of four course sections independently provides the ISE and ESE durations, so any one complete evidence group is sufficient. It is not an ambiguity test.",
+    "Q04 tests alternative complete evidence groups across source PDFs. Each of the four original course sections and one course book section independently provides both ISE and ESE durations, so any one complete evidence group is sufficient. It is not an ambiguity test.",
     "Q05 has an empty evidence array and should test refusal/abstention rather than retrieval.",
     "Document identity is stored on each evidence item using the manifest document_id and exact filename.",
     "Evidence matching is not precomputed in this JSON. Run validate_eval_dataset.py to check evidence_text against pypdf-extracted full text at runtime.",
@@ -45,7 +45,8 @@
     "The uploaded 23(1).pdf SHA-256 matched the corpus_v1 manifest entry for document_id 23, filename 'Unit 3 Network_Layer.pdf'.",
     "Q32 is a student-style Tree Topology advantages/disadvantages question; its answer requires passages from pages 59 and 60 of manifest document_id 28, 'NWT_01.pdf'.",
     "Q33 is an intentionally ambiguous question: 'advantages of network topology' could refer to Bus, Star, Tree, Ring, Mesh, or Hybrid topology. The system should ask which topology is intended rather than combine distinct advantage lists. Alternative evidence groups are on pages 50, 54-55, 59, 64, 70, and 74 of document_id 28.",
-    "The uploaded 28(1).pdf SHA-256 matched the corpus_v1 manifest record for document_id 28, filename 'NWT_01.pdf'. Evidence passages were checked against the corresponding pypdf-extracted pages at dataset creation time; evidence validation remains dynamic in the validation script."
+    "The uploaded 28(1).pdf SHA-256 matched the corpus_v1 manifest record for document_id 28, filename 'NWT_01.pdf'. Evidence passages were checked against the corresponding pypdf-extracted pages at dataset creation time; evidence validation remains dynamic in the validation script.",
+    "The uploaded course book PDF SHA-256 was verified against corpus_v1 manifest document_id 14, filename 'course book.pdf'. Q04-G5 uses the ISE and ESE duration passages from page 7."
   ],
   "split_config": {
     "strategy": "fixed_stratified_question_split",
@@ -242,12 +243,32 @@
           "evidence_role": "ESE duration",
           "evidence_text": "ESE: End Semester Examination - Paper Duration - 2 Hours",
           "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        },
+        {
+          "evidence_id": "Q04-G5-ISE",
+          "evidence_group_id": "Q04-G5",
+          "document_id": 14,
+          "pdf_page": 7,
+          "section": "Scheme HME 2023 > Semester-I > Guidelines for the Semester",
+          "evidence_role": "ISE duration",
+          "evidence_text": "Under IA, 20 marks of ISE (In-Semester\nExamination) shall be conducted for 1 hour.",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G5-ESE",
+          "evidence_group_id": "Q04-G5",
+          "document_id": 14,
+          "pdf_page": 7,
+          "section": "Scheme HME 2023 > Semester-I > Guidelines for the Semester",
+          "evidence_role": "ESE duration",
+          "evidence_text": "ESE shall be conducted for 60 marks with duration of 2 hours.",
+          "filename": "course book.pdf"
         }
       ],
-      "evidence_scope_note": "Each evidence group contains both the ISE and ESE duration passages from one course section. Any one of the four groups independently supports the complete answer. The groups are equivalent alternatives, not competing interpretations.",
+      "evidence_scope_note": "Each evidence group contains both the ISE and ESE duration passages from one course section or document. Any one of the five groups independently supports the complete answer. The groups are equivalent alternatives, not competing interpretations.",
       "retrieval_expectation": {
         "document_count": 1,
-        "valid_evidence_groups": 4,
+        "valid_evidence_groups": 5,
         "minimum_sufficient_evidence_groups": 1,
         "chunk_count": "runtime_dependent"
       }
@@ -1444,5 +1465,6 @@
       }
     }
   ],
-  "corpus_version": "corpus_v1"
+  "corpus_version": "corpus_v1",
+  "dataset_revision_note": "Labels changed from dataset version 1.14: Q04 now includes a fifth complete alternative evidence group (Q04-G5) from course book.pdf, document_id 14, PDF page 7. The previous and new dev retrieval baselines are not directly comparable without accounting for this Q04 relevance-label expansion."
 }
