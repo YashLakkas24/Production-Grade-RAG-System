@@ -1,6 +1,7 @@
 {
   "dataset_id": "tcet_sem_syllabus_eval_seed_33q",
-  "schema_version": "1.14",
+  "schema_version": "1.15",
+  "dataset_revision_note": "Version 1.15 expands Q04 relevance labels from four to twelve alternative complete evidence groups by adding the eight semester guideline groups from course book.pdf. Retrieval baseline metrics may change because the evidence labels have expanded.",
   "dataset_notes": [
     "Evidence passages are copied from pypdf-extracted page text.",
     "Evidence page numbers are 1-indexed PDF page numbers, not inferred chunk IDs.",
@@ -158,8 +159,8 @@
       "split": "dev",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
-      "question": "What are the stated durations for the In-Semester Examination (ISE) and End Semester Examination (ESE)?",
-      "expected_answer": "The In-Semester Examination (ISE) is 1 hour, and the End Semester Examination (ESE) is 2 hours.",
+      "question": "What are the standard durations for the In-Semester Examination (ISE) and End Semester Examination (ESE) in the semester guidelines?",
+      "expected_answer": "The standard ISE duration is 1 hour, and the standard ESE duration is 2 hours.",
       "answerable": true,
       "evidence_mode": "complete_any_one_evidence_group",
       "evidence": [
@@ -242,12 +243,172 @@
           "evidence_role": "ESE duration",
           "evidence_text": "ESE: End Semester Examination - Paper Duration - 2 Hours",
           "filename": "Syllabus Sem 5 A.Y. 26-27.pdf"
+        },
+        {
+          "evidence_id": "Q04-G5-ISE",
+          "evidence_group_id": "Q04-G5",
+          "document_id": 14,
+          "pdf_page": 7,
+          "section": "Scheme HME 2023 > Semester-I > Guidelines for the Semester",
+          "evidence_role": "ISE duration",
+          "evidence_text": "Under IA, 20 marks of ISE (In-Semester Examination) shall be conducted for 1 hour",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G5-ESE",
+          "evidence_group_id": "Q04-G5",
+          "document_id": 14,
+          "pdf_page": 7,
+          "section": "Scheme HME 2023 > Semester-I > Guidelines for the Semester",
+          "evidence_role": "ESE duration",
+          "evidence_text": "ESE shall be conducted for 60 marks with duration of 2 hours",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G6-ISE",
+          "evidence_group_id": "Q04-G6",
+          "document_id": 14,
+          "pdf_page": 8,
+          "section": "Scheme HME 2023 > Semester-II > Guidelines for the Semester",
+          "evidence_role": "ISE duration",
+          "evidence_text": "Under IA, 20 marks of ISE (In-Semester Examination) shall be conducted for 1 hour",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G6-ESE",
+          "evidence_group_id": "Q04-G6",
+          "document_id": 14,
+          "pdf_page": 8,
+          "section": "Scheme HME 2023 > Semester-II > Guidelines for the Semester",
+          "evidence_role": "ESE duration",
+          "evidence_text": "ESE shall be conducted for 60 marks with duration of 2 hours",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G7-ISE",
+          "evidence_group_id": "Q04-G7",
+          "document_id": 14,
+          "pdf_page": 9,
+          "section": "S.T. Semester-III > Guidelines for the Semester",
+          "evidence_role": "ISE duration",
+          "evidence_text": "Under IA, 20 marks of ISE (In-Semester Examination) shall be conducted for 1 hour",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G7-ESE",
+          "evidence_group_id": "Q04-G7",
+          "document_id": 14,
+          "pdf_page": 9,
+          "section": "S.T. Semester-III > Guidelines for the Semester",
+          "evidence_role": "ESE duration",
+          "evidence_text": "ESE shall be conducted for 60 marks with duration of 2 hours",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G8-ISE",
+          "evidence_group_id": "Q04-G8",
+          "document_id": 14,
+          "pdf_page": 11,
+          "section": "S.T. Semester-IV > Guidelines for the Semester",
+          "evidence_role": "ISE duration",
+          "evidence_text": "Under IA, 20 marks of ISE (In-Semester Examination) shall be conducted for 1 hour",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G8-ESE",
+          "evidence_group_id": "Q04-G8",
+          "document_id": 14,
+          "pdf_page": 11,
+          "section": "S.T. Semester-IV > Guidelines for the Semester",
+          "evidence_role": "ESE duration",
+          "evidence_text": "ESE shall be conducted for 60 marks with duration of 2 hours",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G9-ISE",
+          "evidence_group_id": "Q04-G9",
+          "document_id": 14,
+          "pdf_page": 13,
+          "section": "T.T. Semester-V > Guidelines for this semester",
+          "evidence_role": "ISE duration",
+          "evidence_text": "ISE (In-Semester Examination) shall be conducted for 1 hour",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G9-ESE",
+          "evidence_group_id": "Q04-G9",
+          "document_id": 14,
+          "pdf_page": 13,
+          "section": "T.T. Semester-V > Guidelines for this semester",
+          "evidence_role": "ESE duration",
+          "evidence_text": "for 60 marks with duration of 2 hours",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G10-ISE",
+          "evidence_group_id": "Q04-G10",
+          "document_id": 14,
+          "pdf_page": 16,
+          "section": "T.T. Semester-VI > Guidelines for the Semester",
+          "evidence_role": "ISE duration",
+          "evidence_text": "Under IA, 20 marks of ISE (In-Semester Examination) shall be conducted for 1 hour",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G10-ESE",
+          "evidence_group_id": "Q04-G10",
+          "document_id": 14,
+          "pdf_page": 16,
+          "section": "T.T. Semester-VI > Guidelines for the Semester",
+          "evidence_role": "ESE duration",
+          "evidence_text": "ESE shall be conducted for 60 marks with duration of 2 hours",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G11-ISE",
+          "evidence_group_id": "Q04-G11",
+          "document_id": 14,
+          "pdf_page": 19,
+          "section": "B.T. Semester-VII > Guidelines for the Semester",
+          "evidence_role": "ISE duration",
+          "evidence_text": "Under IA, 20 marks of ISE (In-Semester Examination) shall be conducted for 1 hour",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G11-ESE",
+          "evidence_group_id": "Q04-G11",
+          "document_id": 14,
+          "pdf_page": 19,
+          "section": "B.T. Semester-VII > Guidelines for the Semester",
+          "evidence_role": "ESE duration",
+          "evidence_text": "ESE shall be conducted for 60 marks with duration of 2 hours",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G12-ISE",
+          "evidence_group_id": "Q04-G12",
+          "document_id": 14,
+          "pdf_page": 22,
+          "section": "B.T. Semester-VIII > Guidelines for the Semester",
+          "evidence_role": "ISE duration",
+          "evidence_text": "Under IA, 20 marks of ISE (In-Semester Examination) shall be conducted for 1 hour",
+          "filename": "course book.pdf"
+        },
+        {
+          "evidence_id": "Q04-G12-ESE",
+          "evidence_group_id": "Q04-G12",
+          "document_id": 14,
+          "pdf_page": 22,
+          "section": "B.T. Semester-VIII > Guidelines for the Semester",
+          "evidence_role": "ESE duration",
+          "evidence_text": "ESE shall be conducted for 60 marks with duration of 2 hours",
+          "filename": "course book.pdf"
         }
       ],
-      "evidence_scope_note": "Each evidence group contains both the ISE and ESE duration passages from one course section. Any one of the four groups independently supports the complete answer. The groups are equivalent alternatives, not competing interpretations.",
+      "evidence_scope_note": "Q04 has twelve alternative complete evidence groups: four from the original syllabus PDF and eight from the course book's Semester I-VIII guidelines. Each group contains both the ISE and ESE duration passages. Any one complete group independently supports the standard answer. Semester II separately specifies course-specific Engineering Graphics & Design durations of 1.5 hours for ISE and 3 hours for ESE; these exceptions are outside the standard-duration answer tested here.",
       "retrieval_expectation": {
-        "document_count": 1,
-        "valid_evidence_groups": 4,
+        "document_count": 2,
+        "valid_evidence_groups": 12,
         "minimum_sufficient_evidence_groups": 1,
         "chunk_count": "runtime_dependent"
       }
