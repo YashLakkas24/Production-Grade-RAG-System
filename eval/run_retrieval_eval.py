@@ -14,6 +14,7 @@ import argparse
 import json
 import re
 import sys
+import hashlib
 import unicodedata
 from collections import defaultdict
 from datetime import datetime, timezone
@@ -165,8 +166,10 @@ def load_questions_for_split(split: str) -> tuple[list[dict[str, Any]], dict[str
     if split not in VALID_SPLITS:
         raise ValueError(f"Unsupported split: {split}")
 
-    dataset = load_json(DATASET_PATH)
-    manifest = load_json(MANIFEST_PATH)
+    dataset_bytes = DATASET_PATH.read_bytes()
+    dataset = json.loads(dataset_bytes.decode("utf-8"))
+    dataset_sha256 = hashlib.sha256(dataset_bytes).hexdigest()
+    manifest = json.loads(MANIFEST_PATH)
 
     dataset_version = dataset.get("corpus_version")
     manifest_version = manifest.get("corpus_version")
@@ -185,6 +188,7 @@ def load_questions_for_split(split: str) -> tuple[list[dict[str, Any]], dict[str
         "dataset_id": dataset.get("dataset_id"),
         "schema_version": dataset.get("schema_version"),
         "corpus_version": dataset_version,
+        "golden_dataset_sha256": dataset_sha256,
         "split_config": dataset.get("split_config"),
         "total_questions": len(all_questions),
         "selected_questions": len(selected),
