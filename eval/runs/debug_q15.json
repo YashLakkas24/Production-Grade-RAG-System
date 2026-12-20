@@ -1,12 +1,12 @@
 {
-  "report_generated_at": "2026-12-20T03:03:01.585735+00:00",
+  "report_generated_at": "2026-12-20T04:18:36.239846+00:00",
   "evaluation_type": "retrieval_only",
   "split": "dev",
   "metadata": {
     "dataset_id": "tcet_sem_syllabus_eval_seed_33q",
     "schema_version": "1.16",
     "corpus_version": "corpus_v1",
-    "golden_dataset_sha256": "3c4e0f0a3884732706e1e296a6328a49b95a34e33ee03f445a4865f7434793e7",
+    "golden_dataset_sha256": "0e4ab70f8825906cbbd23fd85e3e710cff0405d71d1524bfe1c9e22115e38134",
     "split_config": {
       "strategy": "fixed_stratified_question_split",
       "version": "v1",
@@ -2392,32 +2392,6 @@
       "retrieved_chunks": [
         {
           "rank": 1,
-          "chunk_id": 242,
-          "document_id": 8,
-          "source": "sem VI Syllabus updated (1).pdf",
-          "page_numbers": [
-            3
-          ],
-          "start_offset": 4400,
-          "end_offset": 4900,
-          "cosine_distance": 0.21635096229058082,
-          "matched_evidence_ids_at_this_rank": []
-        },
-        {
-          "rank": 2,
-          "chunk_id": 678,
-          "document_id": 14,
-          "source": "course book.pdf",
-          "page_numbers": [
-            17
-          ],
-          "start_offset": 18000,
-          "end_offset": 18500,
-          "cosine_distance": 0.2413858441103287,
-          "matched_evidence_ids_at_this_rank": []
-        },
-        {
-          "rank": 3,
           "chunk_id": 657,
           "document_id": 14,
           "source": "course book.pdf",
@@ -2426,24 +2400,37 @@
           ],
           "start_offset": 9600,
           "end_offset": 10100,
-          "cosine_distance": 0.24424288539019834,
+          "cosine_distance": 0.3128441380520728,
           "matched_evidence_ids_at_this_rank": []
         },
         {
-          "rank": 4,
-          "chunk_id": 243,
+          "rank": 2,
+          "chunk_id": 242,
           "document_id": 8,
           "source": "sem VI Syllabus updated (1).pdf",
           "page_numbers": [
             3
           ],
-          "start_offset": 4800,
-          "end_offset": 5300,
-          "cosine_distance": 0.2718588466224,
+          "start_offset": 4400,
+          "end_offset": 4900,
+          "cosine_distance": 0.3243749423019091,
           "matched_evidence_ids_at_this_rank": []
         },
         {
-          "rank": 5,
+          "rank": 3,
+          "chunk_id": 678,
+          "document_id": 14,
+          "source": "course book.pdf",
+          "page_numbers": [
+            17
+          ],
+          "start_offset": 18000,
+          "end_offset": 18500,
+          "cosine_distance": 0.3564495251443929,
+          "matched_evidence_ids_at_this_rank": []
+        },
+        {
+          "rank": 4,
           "chunk_id": 664,
           "document_id": 14,
           "source": "course book.pdf",
@@ -2453,20 +2440,33 @@
           ],
           "start_offset": 12400,
           "end_offset": 12900,
-          "cosine_distance": 0.29603982249912475,
+          "cosine_distance": 0.3583251643499932,
+          "matched_evidence_ids_at_this_rank": []
+        },
+        {
+          "rank": 5,
+          "chunk_id": 243,
+          "document_id": 8,
+          "source": "sem VI Syllabus updated (1).pdf",
+          "page_numbers": [
+            3
+          ],
+          "start_offset": 4800,
+          "end_offset": 5300,
+          "cosine_distance": 0.3602697291451411,
           "matched_evidence_ids_at_this_rank": []
         },
         {
           "rank": 6,
-          "chunk_id": 652,
-          "document_id": 14,
-          "source": "course book.pdf",
+          "chunk_id": 556,
+          "document_id": 8,
+          "source": "sem VI Syllabus updated (1).pdf",
           "page_numbers": [
-            8
+            70
           ],
-          "start_offset": 7600,
-          "end_offset": 8100,
-          "cosine_distance": 0.3293493135670913,
+          "start_offset": 130000,
+          "end_offset": 130500,
+          "cosine_distance": 0.3732767943295736,
           "matched_evidence_ids_at_this_rank": []
         },
         {
@@ -2479,48 +2479,47 @@
           ],
           "start_offset": 2400,
           "end_offset": 2900,
-          "cosine_distance": 0.34042407781620665,
+          "cosine_distance": 0.3744531629469805,
           "matched_evidence_ids_at_this_rank": []
         },
         {
           "rank": 8,
-          "chunk_id": 677,
-          "document_id": 14,
-          "source": "course book.pdf",
+          "chunk_id": 280,
+          "document_id": 8,
+          "source": "sem VI Syllabus updated (1).pdf",
           "page_numbers": [
-            16,
-            17
+            10
           ],
-          "start_offset": 17600,
-          "end_offset": 18100,
-          "cosine_distance": 0.34253710756014055,
+          "start_offset": 19600,
+          "end_offset": 20100,
+          "cosine_distance": 0.37805388167936416,
           "matched_evidence_ids_at_this_rank": []
         },
         {
           "rank": 9,
-          "chunk_id": 670,
-          "document_id": 14,
-          "source": "course book.pdf",
+          "chunk_id": 529,
+          "document_id": 8,
+          "source": "sem VI Syllabus updated (1).pdf",
           "page_numbers": [
-            13,
-            14
+            63,
+            64
           ],
-          "start_offset": 14800,
-          "end_offset": 15300,
-          "cosine_distance": 0.3461895254853641,
+          "start_offset": 119200,
+          "end_offset": 119700,
+          "cosine_distance": 0.38067320910227975,
           "matched_evidence_ids_at_this_rank": []
         },
         {
           "rank": 10,
-          "chunk_id": 530,
+          "chunk_id": 450,
           "document_id": 8,
           "source": "sem VI Syllabus updated (1).pdf",
           "page_numbers": [
-            64
+            46
           ],
-          "start_offset": 119600,
-          "end_offset": 120100,
-          "cosine_distance": 0.362818297585768,
+          "start_offset": 87600,
+          "end_offset": 88100,
+          "cosine_distance": 0.38582059160591275,
           "matched_evidence_ids_at_this_rank": []
         }
       ]
