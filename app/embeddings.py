@@ -11,7 +11,6 @@ def generate_embeddings(chunks: list[dict]):
     embeddings = []
 
     for chunk in chunks:
-
         response = client.embeddings.create(
             input=chunk["text"], model="text-embedding-3-small"
         )

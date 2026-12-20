@@ -41,7 +41,7 @@ def generate_answer(question: str, relevant_chunks: list[dict]) -> str:
     """
 
     response = client.chat.completions.create(
-        model="gpt-4o-mini",
+        model=GENERATION_MODEL,
         temperature=GENERATION_TEMPERATURE,
         messages=[
             {

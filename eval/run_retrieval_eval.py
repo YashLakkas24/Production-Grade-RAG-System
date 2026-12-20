@@ -20,13 +20,13 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
-from app.pdf_processing import extract_pdf_text
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 PDF_STORAGE_DIR = ROOT_DIR / "storage" / "documents"
 
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
+from app.pdf_processing import extract_pdf_text
 
 from app.embeddings import generate_embeddings  # noqa: E402
 from app.vector_store import search_similar  # noqa: E402
