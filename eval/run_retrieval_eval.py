@@ -20,8 +20,11 @@ from collections import defaultdict
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
+from app.pdf_processing import extract_pdf_text
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
+PDF_STORAGE_DIR = ROOT_DIR / "storage" / "documents"
+
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
@@ -193,6 +196,8 @@ def load_questions_for_split(split: str) -> tuple[list[dict[str, Any]], dict[str
         "total_questions": len(all_questions),
         "selected_questions": len(selected),
         "manifest_document_count": len(manifest.get("documents", [])),
+        "chunk_size": manifest.get("chunk_size"),
+        "chunk_overlap": manifest.get("chunk_overlap"),
     }
 
 
@@ -238,6 +243,225 @@ def get_query_embedding(question: str, cache: dict[str, Any]) -> list[float]:
     cache["embeddings"][question] = embedding
     save_embedding_cache(cache)
     return embedding
+
+
+def locate_evidence_span(evidence_item, pdf_cache):
+    """
+    Locate an evidence passage in its original PDF text.
+    Return its global character offsets in the extracted document.
+    """
+    document_id = evidence_item.get("document_id")
+    page_number = evidence_item.get("pdf_page")
+    filename = evidence_item.get("filename", "")
+    evidence_text = evidence_item.get("evidence_text", "")
+
+    pdf_path = PDF_STORAGE_DIR / f"{document_id}.pdf"
+
+    if not pdf_path.is_file():
+        return None, f"PDF not found: {pdf_path}"
+
+    if document_id not in pdf_cache:
+        try:
+            full_text, page_boundaries, _ = extract_pdf_text(
+                pdf_path.read_bytes(),
+                filename,
+            )
+
+            pdf_cache[document_id] = {
+                "full_text": full_text,
+                "page_offsets": dict(page_boundaries),
+            }
+
+        except Exception as exc:
+            return None, f"PDF extraction failed: {exc}"
+
+    document = pdf_cache[document_id]
+    full_text = document["full_text"]
+    page_offsets = document["page_offsets"]
+
+    if page_number not in page_offsets:
+        return None, f"Page {page_number} has no extractable text."
+
+    page_start = page_offsets[page_number]
+
+    later_pages = [
+        offset for page, offset in page_offsets.items() if page > page_number
+    ]
+
+    page_end = min(later_pages) - 1 if later_pages else len(full_text)
+    page_text = full_text[page_start:page_end]
+
+    # First try an exact match.
+    match = re.search(
+        re.escape(evidence_text.strip()),
+        page_text,
+    )
+
+    # Fall back to whitespace-tolerant matching.
+    if match is None:
+        parts = re.split(r"(\s+)", evidence_text.strip())
+
+        pattern = "".join(
+            r"\s+" if part.isspace() else re.escape(part) for part in parts if part
+        )
+
+        match = re.search(pattern, page_text, flags=re.IGNORECASE)
+
+    if match is None:
+        return None, "Evidence text could not be located on its specified page."
+
+    return (
+        page_start + match.start(),
+        page_start + match.end(),
+    ), None
+
+
+def get_required_chunk_starts(start, end, chunk_size, stride):
+    """
+    Calculate the minimum consecutive chunk windows needed
+    to cover an evidence passage.
+    """
+    chunk_start = (start // stride) * stride
+    required = []
+
+    while True:
+        required.append(chunk_start)
+
+        if chunk_start + chunk_size >= end:
+            break
+
+        chunk_start += stride
+
+    return required
+
+
+def diagnose_adjacent_missing_evidence(
+    question,
+    retrieved_top10,
+    state_at_10,
+    chunk_size,
+    chunk_overlap,
+    pdf_cache,
+):
+    """
+    Check whether missing evidence requires a chunk immediately
+    adjacent to a chunk already retrieved in the top 10.
+    """
+    if (
+        not isinstance(chunk_size, int)
+        or not isinstance(chunk_overlap, int)
+        or chunk_size <= 0
+        or not 0 <= chunk_overlap < chunk_size
+    ):
+        return {
+            "error": "Invalid chunk configuration.",
+            "has_adjacent_missing_chunk": False,
+            "evidence_diagnostics": [],
+        }
+
+    stride = chunk_size - chunk_overlap
+
+    retrieved_by_document = defaultdict(dict)
+
+    for rank, chunk in enumerate(retrieved_top10, start=1):
+        document_id = chunk.get("document_id")
+        start_offset = chunk.get("start_offset")
+
+        if document_id is None or not isinstance(start_offset, int):
+            continue
+
+        retrieved_by_document[str(document_id)][start_offset] = {
+            "rank": rank,
+            "chunk_id": chunk.get("id"),
+        }
+
+    matched_ids = set(state_at_10["matched_evidence_ids"])
+
+    missing_evidence = [
+        item
+        for item in question.get("evidence", [])
+        if item.get("evidence_id") not in matched_ids
+    ]
+
+    diagnostics = []
+
+    for evidence in missing_evidence:
+        span, error = locate_evidence_span(evidence, pdf_cache)
+
+        if span is None:
+            diagnostics.append(
+                {
+                    "evidence_id": evidence.get("evidence_id"),
+                    "classification": "evidence_span_not_located",
+                    "error": error,
+                }
+            )
+            continue
+
+        start, end = span
+        document_id = str(evidence["document_id"])
+
+        required_starts = get_required_chunk_starts(
+            start,
+            end,
+            chunk_size,
+            stride,
+        )
+
+        retrieved_starts = retrieved_by_document.get(document_id, {})
+
+        missing_starts = [
+            offset for offset in required_starts if offset not in retrieved_starts
+        ]
+
+        adjacent_matches = []
+
+        for missing_start in missing_starts:
+            for neighbor_start in (
+                missing_start - stride,
+                missing_start + stride,
+            ):
+                neighbor = retrieved_starts.get(neighbor_start)
+
+                if neighbor is not None:
+                    adjacent_matches.append(
+                        {
+                            "missing_chunk_start": missing_start,
+                            "retrieved_neighbor_start": neighbor_start,
+                            "retrieved_neighbor_rank": neighbor["rank"],
+                            "retrieved_neighbor_chunk_id": neighbor["chunk_id"],
+                        }
+                    )
+
+        if adjacent_matches:
+            classification = "adjacent_missing_chunk"
+        elif missing_starts:
+            classification = "missing_chunk_not_adjacent"
+        else:
+            classification = "required_windows_retrieved_but_unmatched"
+
+        diagnostics.append(
+            {
+                "evidence_id": evidence.get("evidence_id"),
+                "document_id": evidence.get("document_id"),
+                "pdf_page": evidence.get("pdf_page"),
+                "evidence_span_offsets": [start, end],
+                "required_chunk_start_offsets": required_starts,
+                "missing_chunk_start_offsets": missing_starts,
+                "adjacent_retrieved_chunks": adjacent_matches,
+                "classification": classification,
+            }
+        )
+
+    return {
+        "chunk_stride": stride,
+        "matched_evidence_ids": sorted(matched_ids),
+        "missing_evidence_count": len(missing_evidence),
+        "has_adjacent_missing_chunk": any(
+            item["classification"] == "adjacent_missing_chunk" for item in diagnostics
+        ),
+        "evidence_diagnostics": diagnostics,
+    }
 
 
 def group_evidence(evidence: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
@@ -491,6 +715,9 @@ def evaluate(
     print(f"\nRunning {split} retrieval evaluation")
     print(f"Questions in split: {len(questions)} | Retrieval top-k: {retrieval_k}")
 
+    pdf_cache = {}
+    adjacency_diagnostics = []
+
     for index, question in enumerate(questions, start=1):
         question_id = question["question_id"]
         print(f"\n[{index}/{len(questions)}] {question_id}: {question['question']}")
@@ -498,7 +725,32 @@ def evaluate(
         embedding = get_query_embedding(question["question"], cache)
         retrieved = search_similar(embedding, k=retrieval_k)
 
-        # The prefix at rank k is evaluated cumulatively. A complete multi-part
+        mode = question.get("evidence_mode", "all")
+        adjacency_result = None
+
+        if (
+            retrieval_k >= 10
+            and question.get("answerable") is True
+            and mode != "ambiguity_requires_clarification"
+        ):
+            state_at_10 = assess_question_at_k(question, retrieved[:10])
+
+            if not state_at_10["complete"]:
+                adjacency_result = diagnose_adjacent_missing_evidence(
+                    question=question,
+                    retrieved_top10=retrieved[:10],
+                    state_at_10=state_at_10,
+                    chunk_size=metadata.get("chunk_size"),
+                    chunk_overlap=metadata.get("chunk_overlap"),
+                    pdf_cache=pdf_cache,
+                )
+                adjacency_diagnostics.append(
+                    {
+                        "question_id": question_id,
+                        **adjacency_result,
+                    }
+                )
+                # The prefix at rank k is evaluated cumulatively. A complete multi-part
         # answer is successful only when its required passage set is present.
         states_for_question: dict[int, dict[str, Any]] = {}
         for k in k_values:
@@ -546,7 +798,9 @@ def evaluate(
             "first_complete_evidence_rank": first_complete_rank,
             "metrics_at_k": {str(k): states_for_question[k] for k in k_values},
             "retrieved_chunks": result_rows,
+            "adjacent_chunk_diagnostic_at_10": adjacency_result,
         }
+
         question_reports.append(question_report)
 
         if question.get("answerable") is False:
@@ -671,6 +925,16 @@ def evaluate(
             "unanswerable_diagnostics": unanswerable_summary,
         },
         "question_results": question_reports,
+        "adjacent_chunk_diagnostics": {
+            "cutoff": 10,
+            "failed_primary_question_count": len(adjacency_diagnostics),
+            "questions_with_adjacent_missing_chunks": [
+                item["question_id"]
+                for item in adjacency_diagnostics
+                if item.get("has_adjacent_missing_chunk")
+            ],
+            "details": adjacency_diagnostics,
+        },
     }
 
 
