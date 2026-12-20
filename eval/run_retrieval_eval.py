@@ -29,7 +29,7 @@ if str(ROOT_DIR) not in sys.path:
 from app.pdf_processing import extract_pdf_text
 
 from app.embeddings import generate_embeddings  # noqa: E402
-from app.vector_store import search_similar  # noqa: E402
+from app.vector_store import get_connection, search_similar  # noqa: E402
 
 DATASET_PATH = ROOT_DIR / "eval" / "golden_dataset.json"
 MANIFEST_PATH = ROOT_DIR / "eval" / "corpus_v1" / "manifest.json"
@@ -464,6 +464,82 @@ def diagnose_adjacent_missing_evidence(
     }
 
 
+def fetch_adjacent_chunks(retrieved_chunks, stride):
+    """Fetch one-hop previous and next chunks for the retrieved chunks."""
+    existing = {(c["document_id"], c["start_offset"]) for c in retrieved_chunks}
+
+    targets = {}
+
+    for rank, chunk in enumerate(retrieved_chunks, start=1):
+        doc_id = chunk.get("document_id")
+        start = chunk.get("start_offset")
+
+        if doc_id is None or not isinstance(start, int):
+            continue
+
+        for direction, offset in (
+            ("previous", start - stride),
+            ("next", start + stride),
+        ):
+            key = (doc_id, offset)
+            if offset >= 0 and key not in existing:
+                targets.setdefault(
+                    key,
+                    {
+                        "neighbor_of_rank": rank,
+                        "direction": direction,
+                    },
+                )
+
+    if not targets:
+        return []
+
+    conditions = " OR ".join(
+        "(c.document_id = %s AND c.start_offset = %s)" for _ in targets
+    )
+    params = [value for key in targets for value in key]
+
+    with get_connection() as conn:
+        with conn.cursor() as cursor:
+            cursor.execute(
+                f"""
+                SELECT c.id, c.document_id, c.source, c.text,
+                       c.page_numbers, c.start_offset, c.end_offset
+                FROM chunks c
+                JOIN documents d ON d.id = c.document_id
+                WHERE d.status = 'active'
+                  AND ({conditions})
+                """,
+                params,
+            )
+            rows = cursor.fetchall()
+
+    found = {
+        (row[1], row[5]): {
+            "id": row[0],
+            "document_id": row[1],
+            "source": row[2],
+            "text": row[3],
+            "page_numbers": row[4],
+            "start_offset": row[5],
+            "end_offset": row[6],
+            "cosine_distance": None,
+        }
+        for row in rows
+    }
+
+    neighbors = []
+
+    for key, info in targets.items():
+        chunk = found.get(key)
+        if chunk:
+            chunk["neighbor_of_rank"] = info["neighbor_of_rank"]
+            chunk["neighbor_direction"] = info["direction"]
+            neighbors.append(chunk)
+
+    return neighbors
+
+
 def group_evidence(evidence: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
     groups: dict[str, list[dict[str, Any]]] = defaultdict(list)
     for index, item in enumerate(evidence):
@@ -717,6 +793,7 @@ def evaluate(
 
     pdf_cache = {}
     adjacency_diagnostics = []
+    neighbor_expansion_rows = []
 
     for index, question in enumerate(questions, start=1):
         question_id = question["question_id"]
@@ -750,192 +827,261 @@ def evaluate(
                         **adjacency_result,
                     }
                 )
-                # The prefix at rank k is evaluated cumulatively. A complete multi-part
-        # answer is successful only when its required passage set is present.
-        states_for_question: dict[int, dict[str, Any]] = {}
-        for k in k_values:
-            states_for_question[k] = assess_question_at_k(question, retrieved[:k])
+        neighbor_result = None
 
-        first_complete_rank = None
-        mode = question.get("evidence_mode", "all")
-        if (
-            question.get("answerable") is True
-            and mode != "ambiguity_requires_clarification"
-        ):
-            for rank in range(1, retrieval_k + 1):
-                state = assess_question_at_k(question, retrieved[:rank])
-                if state["complete"]:
-                    first_complete_rank = rank
-                    break
-            primary_states[question_id] = states_for_question
+        if retrieval_k >= 10 and question.get("answerable") is True:
+            if mode != "ambiguity_requires_clarification":
+                base_chunks = retrieved[:10]
+                base_state = assess_question_at_k(question, base_chunks)
 
-        result_rows = []
-        for rank, chunk in enumerate(retrieved, start=1):
-            matched = assess_question_at_k(question, retrieved[:rank])[
-                "matched_evidence_ids"
-            ]
-            result_rows.append(
-                {
-                    "rank": rank,
-                    "chunk_id": chunk.get("id"),
-                    "document_id": chunk.get("document_id"),
-                    "source": chunk.get("source"),
-                    "page_numbers": chunk.get("page_numbers"),
-                    "start_offset": chunk.get("start_offset"),
-                    "end_offset": chunk.get("end_offset"),
-                    "cosine_distance": chunk.get("cosine_distance"),
-                    "matched_evidence_ids_at_this_rank": matched,
+                stride = metadata["chunk_size"] - metadata["chunk_overlap"]
+                neighbors = fetch_adjacent_chunks(base_chunks, stride)
+
+                expanded_chunks = base_chunks + neighbors
+                expanded_state = assess_question_at_k(question, expanded_chunks)
+
+                neighbor_result = {
+                    "base_complete": base_state["complete"],
+                    "expanded_complete": expanded_state["complete"],
+                    "base_evidence_recall": base_state["evidence_recall"],
+                    "expanded_evidence_recall": expanded_state["evidence_recall"],
+                    "added_chunk_count": len(neighbors),
+                    "added_context_characters": sum(len(c["text"]) for c in neighbors),
                 }
+
+                neighbor_expansion_rows.append(
+                    {
+                        "question_id": question_id,
+                        **neighbor_result,
+                    }
+                )
+                # The prefix at rank k is evaluated cumulatively. A complete multi-part
+                # answer is successful only when its required passage set is present.
+                states_for_question: dict[int, dict[str, Any]] = {}
+                for k in k_values:
+                    states_for_question[k] = assess_question_at_k(
+                        question, retrieved[:k]
+                    )
+
+                first_complete_rank = None
+                mode = question.get("evidence_mode", "all")
+                if (
+                    question.get("answerable") is True
+                    and mode != "ambiguity_requires_clarification"
+                ):
+                    for rank in range(1, retrieval_k + 1):
+                        state = assess_question_at_k(question, retrieved[:rank])
+                        if state["complete"]:
+                            first_complete_rank = rank
+                            break
+                    primary_states[question_id] = states_for_question
+
+                result_rows = []
+                for rank, chunk in enumerate(retrieved, start=1):
+                    matched = assess_question_at_k(question, retrieved[:rank])[
+                        "matched_evidence_ids"
+                    ]
+                    result_rows.append(
+                        {
+                            "rank": rank,
+                            "chunk_id": chunk.get("id"),
+                            "document_id": chunk.get("document_id"),
+                            "source": chunk.get("source"),
+                            "page_numbers": chunk.get("page_numbers"),
+                            "start_offset": chunk.get("start_offset"),
+                            "end_offset": chunk.get("end_offset"),
+                            "cosine_distance": chunk.get("cosine_distance"),
+                            "matched_evidence_ids_at_this_rank": matched,
+                        }
+                    )
+
+                question_report: dict[str, Any] = {
+                    "question_id": question_id,
+                    "split": split,
+                    "category": question.get("category"),
+                    "evidence_mode": mode,
+                    "answerable": question.get("answerable"),
+                    "retrieved_count": len(retrieved),
+                    "first_complete_evidence_rank": first_complete_rank,
+                    "metrics_at_k": {str(k): states_for_question[k] for k in k_values},
+                    "retrieved_chunks": result_rows,
+                    "adjacent_chunk_diagnostic_at_10": adjacency_result,
+                    "neighbor_expansion_at_10": neighbor_result,
+                }
+
+                question_reports.append(question_report)
+
+                if question.get("answerable") is False:
+                    print(
+                        f"  Unanswerable diagnostic only: retrieved {len(retrieved)} chunks. "
+                        "This runner does not score abstention."
+                    )
+                elif mode == "ambiguity_requires_clarification":
+                    best_k = max(k_values)
+                    state = states_for_question[best_k]
+                    print(
+                        "  Ambiguity diagnostic: complete interpretation groups "
+                        f"{len(state['complete_evidence_groups'] or [])}/"
+                        f"{len(group_evidence(question['evidence']))}; "
+                        f"required={state['required_evidence_groups']}."
+                    )
+                elif first_complete_rank is None:
+                    print(f"  Complete evidence set not found in top-{retrieval_k}.")
+                else:
+                    print(
+                        f"  Complete evidence set first reached at rank {first_complete_rank}."
+                    )
+
+            metrics: dict[str, Any] = {}
+            denominator = len(primary_questions)
+
+            for k in k_values:
+                if denominator == 0:
+                    metrics[str(k)] = {
+                        "complete_hit_at_k": None,
+                        "mrr_complete": None,
+                        "mean_evidence_recall_at_k": None,
+                        "question_count": 0,
+                    }
+                    continue
+
+                complete_hits = 0
+                reciprocal_rank_sum = 0.0
+                evidence_recall_sum = 0.0
+
+                for question in primary_questions:
+                    question_id = question["question_id"]
+                    state = primary_states[question_id][k]
+                    if state["complete"]:
+                        complete_hits += 1
+                    evidence_recall_sum += state["evidence_recall"]
+
+                    first_rank = next(
+                        (
+                            report["first_complete_evidence_rank"]
+                            for report in question_reports
+                            if report["question_id"] == question_id
+                        ),
+                        None,
+                    )
+                    if first_rank is not None and first_rank <= k:
+                        reciprocal_rank_sum += 1.0 / first_rank
+
+                metrics[str(k)] = {
+                    "complete_hit_at_k": complete_hits / denominator,
+                    "complete_hits": complete_hits,
+                    "question_count": denominator,
+                    "mrr_complete": reciprocal_rank_sum / denominator,
+                    "mean_evidence_recall_at_k": evidence_recall_sum / denominator,
+                }
+
+            ambiguity_summary = []
+            for question in ambiguous_questions:
+                detail = next(
+                    item
+                    for item in question_reports
+                    if item["question_id"] == question["question_id"]
+                )
+                ambiguity_summary.append(
+                    {
+                        "question_id": question["question_id"],
+                        "minimum_groups_to_establish_ambiguity": detail["metrics_at_k"][
+                            str(retrieval_k)
+                        ]["required_evidence_groups"],
+                        "complete_groups_retrieved_at_top_k": detail["metrics_at_k"][
+                            str(retrieval_k)
+                        ]["complete_evidence_groups"],
+                        "ambiguity_threshold_met": detail["metrics_at_k"][
+                            str(retrieval_k)
+                        ]["complete"],
+                        "note": "Retrieval diagnostic only; clarification response generation is not evaluated.",
+                    }
+                )
+
+            unanswerable_summary = [
+                {
+                    "question_id": question["question_id"],
+                    "retrieved_candidate_count": next(
+                        item["retrieved_count"]
+                        for item in question_reports
+                        if item["question_id"] == question["question_id"]
+                    ),
+                    "note": "Abstention correctness is not evaluated by this retrieval-only runner.",
+                }
+                for question in unanswerable_questions
+            ]
+
+            neighbor_summary = None
+
+        if neighbor_expansion_rows:
+            count = len(neighbor_expansion_rows)
+
+            baseline_hits = sum(row["base_complete"] for row in neighbor_expansion_rows)
+            expanded_hits = sum(
+                row["expanded_complete"] for row in neighbor_expansion_rows
             )
 
-        question_report: dict[str, Any] = {
-            "question_id": question_id,
-            "split": split,
-            "category": question.get("category"),
-            "evidence_mode": mode,
-            "answerable": question.get("answerable"),
-            "retrieved_count": len(retrieved),
-            "first_complete_evidence_rank": first_complete_rank,
-            "metrics_at_k": {str(k): states_for_question[k] for k in k_values},
-            "retrieved_chunks": result_rows,
-            "adjacent_chunk_diagnostic_at_10": adjacency_result,
-        }
-
-        question_reports.append(question_report)
-
-        if question.get("answerable") is False:
-            print(
-                f"  Unanswerable diagnostic only: retrieved {len(retrieved)} chunks. "
-                "This runner does not score abstention."
-            )
-        elif mode == "ambiguity_requires_clarification":
-            best_k = max(k_values)
-            state = states_for_question[best_k]
-            print(
-                "  Ambiguity diagnostic: complete interpretation groups "
-                f"{len(state['complete_evidence_groups'] or [])}/"
-                f"{len(group_evidence(question['evidence']))}; "
-                f"required={state['required_evidence_groups']}."
-            )
-        elif first_complete_rank is None:
-            print(f"  Complete evidence set not found in top-{retrieval_k}.")
-        else:
-            print(
-                f"  Complete evidence set first reached at rank {first_complete_rank}."
-            )
-
-    metrics: dict[str, Any] = {}
-    denominator = len(primary_questions)
-
-    for k in k_values:
-        if denominator == 0:
-            metrics[str(k)] = {
-                "complete_hit_at_k": None,
-                "mrr_complete": None,
-                "mean_evidence_recall_at_k": None,
-                "question_count": 0,
-            }
-            continue
-
-        complete_hits = 0
-        reciprocal_rank_sum = 0.0
-        evidence_recall_sum = 0.0
-
-        for question in primary_questions:
-            question_id = question["question_id"]
-            state = primary_states[question_id][k]
-            if state["complete"]:
-                complete_hits += 1
-            evidence_recall_sum += state["evidence_recall"]
-
-            first_rank = next(
-                (
-                    report["first_complete_evidence_rank"]
-                    for report in question_reports
-                    if report["question_id"] == question_id
-                ),
-                None,
-            )
-            if first_rank is not None and first_rank <= k:
-                reciprocal_rank_sum += 1.0 / first_rank
-
-        metrics[str(k)] = {
-            "complete_hit_at_k": complete_hits / denominator,
-            "complete_hits": complete_hits,
-            "question_count": denominator,
-            "mrr_complete": reciprocal_rank_sum / denominator,
-            "mean_evidence_recall_at_k": evidence_recall_sum / denominator,
-        }
-
-    ambiguity_summary = []
-    for question in ambiguous_questions:
-        detail = next(
-            item
-            for item in question_reports
-            if item["question_id"] == question["question_id"]
-        )
-        ambiguity_summary.append(
-            {
-                "question_id": question["question_id"],
-                "minimum_groups_to_establish_ambiguity": detail["metrics_at_k"][
-                    str(retrieval_k)
-                ]["required_evidence_groups"],
-                "complete_groups_retrieved_at_top_k": detail["metrics_at_k"][
-                    str(retrieval_k)
-                ]["complete_evidence_groups"],
-                "ambiguity_threshold_met": detail["metrics_at_k"][str(retrieval_k)][
-                    "complete"
+            neighbor_summary = {
+                "base_cutoff": 10,
+                "question_count": count,
+                "baseline_complete_hits": baseline_hits,
+                "expanded_complete_hits": expanded_hits,
+                "baseline_hit_rate": baseline_hits / count,
+                "expanded_hit_rate": expanded_hits / count,
+                "baseline_mean_evidence_recall": sum(
+                    row["base_evidence_recall"] for row in neighbor_expansion_rows
+                )
+                / count,
+                "expanded_mean_evidence_recall": sum(
+                    row["expanded_evidence_recall"] for row in neighbor_expansion_rows
+                )
+                / count,
+                "newly_complete_questions": [
+                    row["question_id"]
+                    for row in neighbor_expansion_rows
+                    if not row["base_complete"] and row["expanded_complete"]
                 ],
-                "note": "Retrieval diagnostic only; clarification response generation is not evaluated.",
+                "mean_added_chunks_per_question": sum(
+                    row["added_chunk_count"] for row in neighbor_expansion_rows
+                )
+                / count,
+                "details": neighbor_expansion_rows,
             }
-        )
 
-    unanswerable_summary = [
-        {
-            "question_id": question["question_id"],
-            "retrieved_candidate_count": next(
-                item["retrieved_count"]
-                for item in question_reports
-                if item["question_id"] == question["question_id"]
-            ),
-            "note": "Abstention correctness is not evaluated by this retrieval-only runner.",
-        }
-        for question in unanswerable_questions
-    ]
-
-    return {
-        "report_generated_at": datetime.now(timezone.utc).isoformat(),
-        "evaluation_type": "retrieval_only",
-        "split": split,
-        "metadata": metadata,
-        "retrieval_config": {
-            "embedding_model": EMBEDDING_MODEL,
-            "top_k": retrieval_k,
-            "k_values": list(k_values),
-        },
-        "summary": {
-            "total_questions_in_split": len(questions),
-            "primary_retrieval_question_count": denominator,
-            "ambiguity_question_count": len(ambiguous_questions),
-            "unanswerable_question_count": len(unanswerable_questions),
-        },
-        "metrics": {
-            "primary_retrieval": metrics,
-            "ambiguity_diagnostics": ambiguity_summary,
-            "unanswerable_diagnostics": unanswerable_summary,
-        },
-        "question_results": question_reports,
-        "adjacent_chunk_diagnostics": {
-            "cutoff": 10,
-            "failed_primary_question_count": len(adjacency_diagnostics),
-            "questions_with_adjacent_missing_chunks": [
-                item["question_id"]
-                for item in adjacency_diagnostics
-                if item.get("has_adjacent_missing_chunk")
-            ],
-            "details": adjacency_diagnostics,
-        },
-    }
+            return {
+                "report_generated_at": datetime.now(timezone.utc).isoformat(),
+                "evaluation_type": "retrieval_only",
+                "split": split,
+                "metadata": metadata,
+                "retrieval_config": {
+                    "embedding_model": EMBEDDING_MODEL,
+                    "top_k": retrieval_k,
+                    "k_values": list(k_values),
+                },
+                "summary": {
+                    "total_questions_in_split": len(questions),
+                    "primary_retrieval_question_count": denominator,
+                    "ambiguity_question_count": len(ambiguous_questions),
+                    "unanswerable_question_count": len(unanswerable_questions),
+                },
+                "metrics": {
+                    "primary_retrieval": metrics,
+                    "ambiguity_diagnostics": ambiguity_summary,
+                    "unanswerable_diagnostics": unanswerable_summary,
+                },
+                "question_results": question_reports,
+                "adjacent_chunk_diagnostics": {
+                    "cutoff": 10,
+                    "failed_primary_question_count": len(adjacency_diagnostics),
+                    "questions_with_adjacent_missing_chunks": [
+                        item["question_id"]
+                        for item in adjacency_diagnostics
+                        if item.get("has_adjacent_missing_chunk")
+                    ],
+                    "details": adjacency_diagnostics,
+                },
+                "neighbor_expansion_experiment": neighbor_summary,
+            }
 
 
 def main() -> int:
