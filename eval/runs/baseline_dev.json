@@ -1,11 +1,12 @@
 {
-  "report_generated_at": "2026-12-17T10:54:54.094167+00:00",
+  "report_generated_at": "2026-12-20T03:00:02.220837+00:00",
   "evaluation_type": "retrieval_only",
   "split": "dev",
   "metadata": {
     "dataset_id": "tcet_sem_syllabus_eval_seed_33q",
-    "schema_version": "1.14",
+    "schema_version": "1.16",
     "corpus_version": "corpus_v1",
+    "golden_dataset_sha256": "3c4e0f0a3884732706e1e296a6328a49b95a34e33ee03f445a4865f7434793e7",
     "split_config": {
       "strategy": "fixed_stratified_question_split",
       "version": "v1",
@@ -43,32 +44,32 @@
   "metrics": {
     "primary_retrieval": {
       "1": {
-        "complete_hit_at_k": 0.14285714285714285,
-        "complete_hits": 3,
+        "complete_hit_at_k": 0.19047619047619047,
+        "complete_hits": 4,
         "question_count": 21,
-        "mrr_complete": 0.14285714285714285,
-        "mean_evidence_recall_at_k": 0.21746031746031744
+        "mrr_complete": 0.19047619047619047,
+        "mean_evidence_recall_at_k": 0.26507936507936514
       },
       "3": {
-        "complete_hit_at_k": 0.3333333333333333,
-        "complete_hits": 7,
+        "complete_hit_at_k": 0.42857142857142855,
+        "complete_hits": 9,
         "question_count": 21,
-        "mrr_complete": 0.23015873015873015,
-        "mean_evidence_recall_at_k": 0.38095238095238093
+        "mrr_complete": 0.3015873015873016,
+        "mean_evidence_recall_at_k": 0.47619047619047616
       },
       "5": {
-        "complete_hit_at_k": 0.47619047619047616,
-        "complete_hits": 10,
-        "question_count": 21,
-        "mrr_complete": 0.26587301587301587,
-        "mean_evidence_recall_at_k": 0.5158730158730158
-      },
-      "10": {
         "complete_hit_at_k": 0.5714285714285714,
         "complete_hits": 12,
         "question_count": 21,
-        "mrr_complete": 0.2771164021164021,
-        "mean_evidence_recall_at_k": 0.5952380952380952
+        "mrr_complete": 0.3373015873015873,
+        "mean_evidence_recall_at_k": 0.6111111111111112
+      },
+      "10": {
+        "complete_hit_at_k": 0.6666666666666666,
+        "complete_hits": 14,
+        "question_count": 21,
+        "mrr_complete": 0.34854497354497355,
+        "mean_evidence_recall_at_k": 0.6904761904761905
       }
     },
     "ambiguity_diagnostics": [
@@ -488,53 +489,93 @@
       "evidence_mode": "complete_any_one_evidence_group",
       "answerable": true,
       "retrieved_count": 10,
-      "first_complete_evidence_rank": null,
+      "first_complete_evidence_rank": 1,
       "metrics_at_k": {
         "1": {
-          "complete": false,
-          "evidence_recall": 0.0,
-          "matched_evidence_ids": [],
-          "complete_evidence_groups": [],
+          "complete": true,
+          "evidence_recall": 1.0,
+          "matched_evidence_ids": [
+            "Q04-G10-ESE",
+            "Q04-G10-ISE"
+          ],
+          "complete_evidence_groups": [
+            "Q04-G10"
+          ],
           "required_evidence_groups": 1
         },
         "3": {
-          "complete": false,
-          "evidence_recall": 0.0,
-          "matched_evidence_ids": [],
-          "complete_evidence_groups": [],
+          "complete": true,
+          "evidence_recall": 1.0,
+          "matched_evidence_ids": [
+            "Q04-G10-ESE",
+            "Q04-G10-ISE",
+            "Q04-G6-ESE",
+            "Q04-G6-ISE",
+            "Q04-G8-ESE",
+            "Q04-G8-ISE"
+          ],
+          "complete_evidence_groups": [
+            "Q04-G10",
+            "Q04-G6",
+            "Q04-G8"
+          ],
           "required_evidence_groups": 1
         },
         "5": {
-          "complete": false,
-          "evidence_recall": 0.0,
-          "matched_evidence_ids": [],
-          "complete_evidence_groups": [],
+          "complete": true,
+          "evidence_recall": 1.0,
+          "matched_evidence_ids": [
+            "Q04-G10-ESE",
+            "Q04-G10-ISE",
+            "Q04-G11-ESE",
+            "Q04-G11-ISE",
+            "Q04-G6-ESE",
+            "Q04-G6-ISE",
+            "Q04-G8-ESE",
+            "Q04-G8-ISE"
+          ],
+          "complete_evidence_groups": [
+            "Q04-G10",
+            "Q04-G11",
+            "Q04-G6",
+            "Q04-G8"
+          ],
           "required_evidence_groups": 1
         },
         "10": {
-          "complete": false,
-          "evidence_recall": 0.0,
-          "matched_evidence_ids": [],
-          "complete_evidence_groups": [],
+          "complete": true,
+          "evidence_recall": 1.0,
+          "matched_evidence_ids": [
+            "Q04-G10-ESE",
+            "Q04-G10-ISE",
+            "Q04-G11-ESE",
+            "Q04-G11-ISE",
+            "Q04-G5-ESE",
+            "Q04-G5-ISE",
+            "Q04-G6-ESE",
+            "Q04-G6-ISE",
+            "Q04-G7-ESE",
+            "Q04-G7-ISE",
+            "Q04-G8-ESE",
+            "Q04-G8-ISE",
+            "Q04-G9-ESE",
+            "Q04-G9-ISE"
+          ],
+          "complete_evidence_groups": [
+            "Q04-G10",
+            "Q04-G11",
+            "Q04-G5",
+            "Q04-G6",
+            "Q04-G7",
+            "Q04-G8",
+            "Q04-G9"
+          ],
           "required_evidence_groups": 1
         }
       },
       "retrieved_chunks": [
         {
           "rank": 1,
-          "chunk_id": 662,
-          "document_id": 14,
-          "source": "course book.pdf",
-          "page_numbers": [
-            11
-          ],
-          "start_offset": 11600,
-          "end_offset": 12100,
-          "cosine_distance": 0.24175697193870405,
-          "matched_evidence_ids_at_this_rank": []
-        },
-        {
-          "rank": 2,
           "chunk_id": 675,
           "document_id": 14,
           "source": "course book.pdf",
@@ -543,8 +584,29 @@
           ],
           "start_offset": 16800,
           "end_offset": 17300,
-          "cosine_distance": 0.24316048843355154,
-          "matched_evidence_ids_at_this_rank": []
+          "cosine_distance": 0.23943855348575327,
+          "matched_evidence_ids_at_this_rank": [
+            "Q04-G10-ESE",
+            "Q04-G10-ISE"
+          ]
+        },
+        {
+          "rank": 2,
+          "chunk_id": 662,
+          "document_id": 14,
+          "source": "course book.pdf",
+          "page_numbers": [
+            11
+          ],
+          "start_offset": 11600,
+          "end_offset": 12100,
+          "cosine_distance": 0.24372068079659215,
+          "matched_evidence_ids_at_this_rank": [
+            "Q04-G10-ESE",
+            "Q04-G10-ISE",
+            "Q04-G8-ESE",
+            "Q04-G8-ISE"
+          ]
         },
         {
           "rank": 3,
@@ -556,8 +618,15 @@
           ],
           "start_offset": 7200,
           "end_offset": 7700,
-          "cosine_distance": 0.2649315813054173,
-          "matched_evidence_ids_at_this_rank": []
+          "cosine_distance": 0.2669047736449037,
+          "matched_evidence_ids_at_this_rank": [
+            "Q04-G10-ESE",
+            "Q04-G10-ISE",
+            "Q04-G6-ESE",
+            "Q04-G6-ISE",
+            "Q04-G8-ESE",
+            "Q04-G8-ISE"
+          ]
         },
         {
           "rank": 4,
@@ -569,8 +638,17 @@
           ],
           "start_offset": 20000,
           "end_offset": 20500,
-          "cosine_distance": 0.2674172109048064,
-          "matched_evidence_ids_at_this_rank": []
+          "cosine_distance": 0.27672666323342365,
+          "matched_evidence_ids_at_this_rank": [
+            "Q04-G10-ESE",
+            "Q04-G10-ISE",
+            "Q04-G11-ESE",
+            "Q04-G11-ISE",
+            "Q04-G6-ESE",
+            "Q04-G6-ISE",
+            "Q04-G8-ESE",
+            "Q04-G8-ISE"
+          ]
         },
         {
           "rank": 5,
@@ -582,11 +660,43 @@
           ],
           "start_offset": 3600,
           "end_offset": 4100,
-          "cosine_distance": 0.27842468339352733,
-          "matched_evidence_ids_at_this_rank": []
+          "cosine_distance": 0.28055616021551766,
+          "matched_evidence_ids_at_this_rank": [
+            "Q04-G10-ESE",
+            "Q04-G10-ISE",
+            "Q04-G11-ESE",
+            "Q04-G11-ISE",
+            "Q04-G6-ESE",
+            "Q04-G6-ISE",
+            "Q04-G8-ESE",
+            "Q04-G8-ISE"
+          ]
         },
         {
           "rank": 6,
+          "chunk_id": 682,
+          "document_id": 14,
+          "source": "course book.pdf",
+          "page_numbers": [
+            18,
+            19
+          ],
+          "start_offset": 19600,
+          "end_offset": 20100,
+          "cosine_distance": 0.29660135634469187,
+          "matched_evidence_ids_at_this_rank": [
+            "Q04-G10-ESE",
+            "Q04-G10-ISE",
+            "Q04-G11-ESE",
+            "Q04-G11-ISE",
+            "Q04-G6-ESE",
+            "Q04-G6-ISE",
+            "Q04-G8-ESE",
+            "Q04-G8-ISE"
+          ]
+        },
+        {
+          "rank": 7,
           "chunk_id": 655,
           "document_id": 14,
           "source": "course book.pdf",
@@ -595,21 +705,19 @@
           ],
           "start_offset": 8800,
           "end_offset": 9300,
-          "cosine_distance": 0.3001626964334949,
-          "matched_evidence_ids_at_this_rank": []
-        },
-        {
-          "rank": 7,
-          "chunk_id": 645,
-          "document_id": 14,
-          "source": "course book.pdf",
-          "page_numbers": [
-            7
-          ],
-          "start_offset": 4800,
-          "end_offset": 5300,
-          "cosine_distance": 0.3025070134827341,
-          "matched_evidence_ids_at_this_rank": []
+          "cosine_distance": 0.2994249308940423,
+          "matched_evidence_ids_at_this_rank": [
+            "Q04-G10-ESE",
+            "Q04-G10-ISE",
+            "Q04-G11-ESE",
+            "Q04-G11-ISE",
+            "Q04-G6-ESE",
+            "Q04-G6-ISE",
+            "Q04-G7-ESE",
+            "Q04-G7-ISE",
+            "Q04-G8-ESE",
+            "Q04-G8-ISE"
+          ]
         },
         {
           "rank": 8,
@@ -621,35 +729,78 @@
           ],
           "start_offset": 14000,
           "end_offset": 14500,
-          "cosine_distance": 0.30287592761672233,
-          "matched_evidence_ids_at_this_rank": []
+          "cosine_distance": 0.30288782508586176,
+          "matched_evidence_ids_at_this_rank": [
+            "Q04-G10-ESE",
+            "Q04-G10-ISE",
+            "Q04-G11-ESE",
+            "Q04-G11-ISE",
+            "Q04-G6-ESE",
+            "Q04-G6-ISE",
+            "Q04-G7-ESE",
+            "Q04-G7-ISE",
+            "Q04-G8-ESE",
+            "Q04-G8-ISE",
+            "Q04-G9-ESE",
+            "Q04-G9-ISE"
+          ]
         },
         {
           "rank": 9,
-          "chunk_id": 322,
-          "document_id": 8,
-          "source": "sem VI Syllabus updated (1).pdf",
-          "page_numbers": [
-            19
-          ],
-          "start_offset": 36400,
-          "end_offset": 36900,
-          "cosine_distance": 0.3123061390778882,
-          "matched_evidence_ids_at_this_rank": []
-        },
-        {
-          "rank": 10,
-          "chunk_id": 682,
+          "chunk_id": 645,
           "document_id": 14,
           "source": "course book.pdf",
           "page_numbers": [
-            18,
-            19
+            7
           ],
-          "start_offset": 19600,
-          "end_offset": 20100,
-          "cosine_distance": 0.3270442320323502,
-          "matched_evidence_ids_at_this_rank": []
+          "start_offset": 4800,
+          "end_offset": 5300,
+          "cosine_distance": 0.30863269992393394,
+          "matched_evidence_ids_at_this_rank": [
+            "Q04-G10-ESE",
+            "Q04-G10-ISE",
+            "Q04-G11-ESE",
+            "Q04-G11-ISE",
+            "Q04-G5-ESE",
+            "Q04-G5-ISE",
+            "Q04-G6-ESE",
+            "Q04-G6-ISE",
+            "Q04-G7-ESE",
+            "Q04-G7-ISE",
+            "Q04-G8-ESE",
+            "Q04-G8-ISE",
+            "Q04-G9-ESE",
+            "Q04-G9-ISE"
+          ]
+        },
+        {
+          "rank": 10,
+          "chunk_id": 669,
+          "document_id": 14,
+          "source": "course book.pdf",
+          "page_numbers": [
+            13,
+            14
+          ],
+          "start_offset": 14400,
+          "end_offset": 14900,
+          "cosine_distance": 0.3092532928482986,
+          "matched_evidence_ids_at_this_rank": [
+            "Q04-G10-ESE",
+            "Q04-G10-ISE",
+            "Q04-G11-ESE",
+            "Q04-G11-ISE",
+            "Q04-G5-ESE",
+            "Q04-G5-ISE",
+            "Q04-G6-ESE",
+            "Q04-G6-ISE",
+            "Q04-G7-ESE",
+            "Q04-G7-ISE",
+            "Q04-G8-ESE",
+            "Q04-G8-ISE",
+            "Q04-G9-ESE",
+            "Q04-G9-ISE"
+          ]
         }
       ]
     },
@@ -1968,38 +2119,64 @@
       "question_id": "Q14",
       "split": "dev",
       "category": "single_passage_single_pdf",
-      "evidence_mode": "all",
+      "evidence_mode": "complete_any_one_evidence_group",
       "answerable": true,
       "retrieved_count": 10,
-      "first_complete_evidence_rank": null,
+      "first_complete_evidence_rank": 2,
       "metrics_at_k": {
         "1": {
           "complete": false,
           "evidence_recall": 0.0,
           "matched_evidence_ids": [],
-          "complete_evidence_groups": null,
-          "required_evidence_groups": null
+          "complete_evidence_groups": [],
+          "required_evidence_groups": 1
         },
         "3": {
-          "complete": false,
-          "evidence_recall": 0.0,
-          "matched_evidence_ids": [],
-          "complete_evidence_groups": null,
-          "required_evidence_groups": null
+          "complete": true,
+          "evidence_recall": 1.0,
+          "matched_evidence_ids": [
+            "Q14-G2-E1",
+            "Q14-G5-E1"
+          ],
+          "complete_evidence_groups": [
+            "Q14-G2",
+            "Q14-G5"
+          ],
+          "required_evidence_groups": 1
         },
         "5": {
-          "complete": false,
-          "evidence_recall": 0.0,
-          "matched_evidence_ids": [],
-          "complete_evidence_groups": null,
-          "required_evidence_groups": null
+          "complete": true,
+          "evidence_recall": 1.0,
+          "matched_evidence_ids": [
+            "Q14-G2-E1",
+            "Q14-G3-E1",
+            "Q14-G5-E1"
+          ],
+          "complete_evidence_groups": [
+            "Q14-G2",
+            "Q14-G3",
+            "Q14-G5"
+          ],
+          "required_evidence_groups": 1
         },
         "10": {
-          "complete": false,
-          "evidence_recall": 0.0,
-          "matched_evidence_ids": [],
-          "complete_evidence_groups": null,
-          "required_evidence_groups": null
+          "complete": true,
+          "evidence_recall": 1.0,
+          "matched_evidence_ids": [
+            "Q14-G2-E1",
+            "Q14-G3-E1",
+            "Q14-G4-E1",
+            "Q14-G5-E1",
+            "Q14-G6-E1"
+          ],
+          "complete_evidence_groups": [
+            "Q14-G2",
+            "Q14-G3",
+            "Q14-G4",
+            "Q14-G5",
+            "Q14-G6"
+          ],
+          "required_evidence_groups": 1
         }
       },
       "retrieved_chunks": [
@@ -2029,7 +2206,9 @@
           "start_offset": 16000,
           "end_offset": 16500,
           "cosine_distance": 0.24446497019703983,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q14-G5-E1"
+          ]
         },
         {
           "rank": 3,
@@ -2042,7 +2221,10 @@
           "start_offset": 5600,
           "end_offset": 6100,
           "cosine_distance": 0.2602224718711301,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q14-G2-E1",
+            "Q14-G5-E1"
+          ]
         },
         {
           "rank": 4,
@@ -2056,7 +2238,11 @@
           "start_offset": 10800,
           "end_offset": 11300,
           "cosine_distance": 0.26912489298551756,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q14-G2-E1",
+            "Q14-G3-E1",
+            "Q14-G5-E1"
+          ]
         },
         {
           "rank": 5,
@@ -2069,7 +2255,11 @@
           "start_offset": 8000,
           "end_offset": 8500,
           "cosine_distance": 0.29011610474418925,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q14-G2-E1",
+            "Q14-G3-E1",
+            "Q14-G5-E1"
+          ]
         },
         {
           "rank": 6,
@@ -2082,7 +2272,11 @@
           "start_offset": 3200,
           "end_offset": 3700,
           "cosine_distance": 0.30431889832796666,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q14-G2-E1",
+            "Q14-G3-E1",
+            "Q14-G5-E1"
+          ]
         },
         {
           "rank": 7,
@@ -2095,7 +2289,11 @@
           "start_offset": 18800,
           "end_offset": 19300,
           "cosine_distance": 0.3048083651520558,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q14-G2-E1",
+            "Q14-G3-E1",
+            "Q14-G5-E1"
+          ]
         },
         {
           "rank": 8,
@@ -2108,7 +2306,11 @@
           "start_offset": 3600,
           "end_offset": 4100,
           "cosine_distance": 0.31220452648167585,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q14-G2-E1",
+            "Q14-G3-E1",
+            "Q14-G5-E1"
+          ]
         },
         {
           "rank": 9,
@@ -2121,7 +2323,12 @@
           "start_offset": 20400,
           "end_offset": 20900,
           "cosine_distance": 0.3250182316663889,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q14-G2-E1",
+            "Q14-G3-E1",
+            "Q14-G5-E1",
+            "Q14-G6-E1"
+          ]
         },
         {
           "rank": 10,
@@ -2134,7 +2341,13 @@
           "start_offset": 13200,
           "end_offset": 13700,
           "cosine_distance": 0.3260506454780945,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q14-G2-E1",
+            "Q14-G3-E1",
+            "Q14-G4-E1",
+            "Q14-G5-E1",
+            "Q14-G6-E1"
+          ]
         }
       ]
     },
@@ -2179,19 +2392,6 @@
       "retrieved_chunks": [
         {
           "rank": 1,
-          "chunk_id": 657,
-          "document_id": 14,
-          "source": "course book.pdf",
-          "page_numbers": [
-            9
-          ],
-          "start_offset": 9600,
-          "end_offset": 10100,
-          "cosine_distance": 0.31888012548616984,
-          "matched_evidence_ids_at_this_rank": []
-        },
-        {
-          "rank": 2,
           "chunk_id": 242,
           "document_id": 8,
           "source": "sem VI Syllabus updated (1).pdf",
@@ -2200,11 +2400,50 @@
           ],
           "start_offset": 4400,
           "end_offset": 4900,
-          "cosine_distance": 0.32662349179198436,
+          "cosine_distance": 0.21635096229058082,
+          "matched_evidence_ids_at_this_rank": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": 678,
+          "document_id": 14,
+          "source": "course book.pdf",
+          "page_numbers": [
+            17
+          ],
+          "start_offset": 18000,
+          "end_offset": 18500,
+          "cosine_distance": 0.2413858441103287,
           "matched_evidence_ids_at_this_rank": []
         },
         {
           "rank": 3,
+          "chunk_id": 657,
+          "document_id": 14,
+          "source": "course book.pdf",
+          "page_numbers": [
+            9
+          ],
+          "start_offset": 9600,
+          "end_offset": 10100,
+          "cosine_distance": 0.24424288539019834,
+          "matched_evidence_ids_at_this_rank": []
+        },
+        {
+          "rank": 4,
+          "chunk_id": 243,
+          "document_id": 8,
+          "source": "sem VI Syllabus updated (1).pdf",
+          "page_numbers": [
+            3
+          ],
+          "start_offset": 4800,
+          "end_offset": 5300,
+          "cosine_distance": 0.2718588466224,
+          "matched_evidence_ids_at_this_rank": []
+        },
+        {
+          "rank": 5,
           "chunk_id": 664,
           "document_id": 14,
           "source": "course book.pdf",
@@ -2214,11 +2453,11 @@
           ],
           "start_offset": 12400,
           "end_offset": 12900,
-          "cosine_distance": 0.37059652944788213,
+          "cosine_distance": 0.29603982249912475,
           "matched_evidence_ids_at_this_rank": []
         },
         {
-          "rank": 4,
+          "rank": 6,
           "chunk_id": 652,
           "document_id": 14,
           "source": "course book.pdf",
@@ -2227,24 +2466,24 @@
           ],
           "start_offset": 7600,
           "end_offset": 8100,
-          "cosine_distance": 0.37673277895834767,
+          "cosine_distance": 0.3293493135670913,
           "matched_evidence_ids_at_this_rank": []
         },
         {
-          "rank": 5,
-          "chunk_id": 678,
-          "document_id": 14,
-          "source": "course book.pdf",
+          "rank": 7,
+          "chunk_id": 605,
+          "document_id": 12,
+          "source": "Sem 6 Scheme.pdf",
           "page_numbers": [
-            17
+            2
           ],
-          "start_offset": 18000,
-          "end_offset": 18500,
-          "cosine_distance": 0.378401004704775,
+          "start_offset": 2400,
+          "end_offset": 2900,
+          "cosine_distance": 0.34042407781620665,
           "matched_evidence_ids_at_this_rank": []
         },
         {
-          "rank": 6,
+          "rank": 8,
           "chunk_id": 677,
           "document_id": 14,
           "source": "course book.pdf",
@@ -2254,33 +2493,7 @@
           ],
           "start_offset": 17600,
           "end_offset": 18100,
-          "cosine_distance": 0.39298884775983733,
-          "matched_evidence_ids_at_this_rank": []
-        },
-        {
-          "rank": 7,
-          "chunk_id": 243,
-          "document_id": 8,
-          "source": "sem VI Syllabus updated (1).pdf",
-          "page_numbers": [
-            3
-          ],
-          "start_offset": 4800,
-          "end_offset": 5300,
-          "cosine_distance": 0.39698281831198734,
-          "matched_evidence_ids_at_this_rank": []
-        },
-        {
-          "rank": 8,
-          "chunk_id": 605,
-          "document_id": 12,
-          "source": "Sem 6 Scheme.pdf",
-          "page_numbers": [
-            2
-          ],
-          "start_offset": 2400,
-          "end_offset": 2900,
-          "cosine_distance": 0.40340443621769373,
+          "cosine_distance": 0.34253710756014055,
           "matched_evidence_ids_at_this_rank": []
         },
         {
@@ -2294,20 +2507,20 @@
           ],
           "start_offset": 14800,
           "end_offset": 15300,
-          "cosine_distance": 0.41051995236033845,
+          "cosine_distance": 0.3461895254853641,
           "matched_evidence_ids_at_this_rank": []
         },
         {
           "rank": 10,
-          "chunk_id": 663,
-          "document_id": 14,
-          "source": "course book.pdf",
+          "chunk_id": 530,
+          "document_id": 8,
+          "source": "sem VI Syllabus updated (1).pdf",
           "page_numbers": [
-            11
+            64
           ],
-          "start_offset": 12000,
-          "end_offset": 12500,
-          "cosine_distance": 0.4220642311137528,
+          "start_offset": 119600,
+          "end_offset": 120100,
+          "cosine_distance": 0.362818297585768,
           "matched_evidence_ids_at_this_rank": []
         }
       ]

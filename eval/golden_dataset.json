@@ -1,6 +1,6 @@
 {
   "dataset_id": "tcet_sem_syllabus_eval_seed_33q",
-  "schema_version": "1.15",
+  "schema_version": "1.16",
   "dataset_revision_note": "Version 1.15 expands Q04 relevance labels from four to twelve alternative complete evidence groups by adding the eight semester guideline groups from course book.pdf. Retrieval baseline metrics may change because the evidence labels have expanded.",
   "dataset_notes": [
     "Evidence passages are copied from pypdf-extracted page text.",
@@ -20,7 +20,7 @@
     "Q11 is an intentional ambiguity test combining the convocation correction cutoff in document_id 10 and the ESE (ATKT) hall-ticket collection window in document_id 9. The assistant must ask which notice or process is meant.",
     "Q12 and Q13 test ME/M.Tech dissertation eligibility and MBA Semester II to III progression, respectively, using document_id 11.",
     "Q14 is sourced from the AICTE activity-points rule in document_id 12.",
-    "Q15 is a two-passage same-PDF question: Summer Internship hours/credits in the scheme table and internship timing/credit award in the notes.",
+    "Q15 is intentionally scoped to Sem 6 Scheme.pdf (document_id 12). The Course Book (document_id 14) contains additional semester-specific Summer Internship provisions: 40 hours and 1 credit in the earlier-semester guidelines, and 80 hours and 2 credits in the Semester VI narrative guideline. Its Semester VI table on PDF page 15 visually lists 120 contact hours and 3 credits, which conflicts with the page 17 narrative guideline. The page 15 table is image-based and is not currently extractable by the pypdf validation pipeline. These provisions are not treated as interchangeable evidence groups for Q15.",
     "Document identity for Q14 and Q15: document_id 12, filename Sem 6 Scheme.pdf.",
     "Q16-Q18 were added from document_id 13, filename exactly as recorded in corpus_v1 manifest.",
     "The uploaded timetable PDF SHA-256 matched the manifest entry for document_id 13.",
@@ -715,20 +715,72 @@
       "question": "According to the scheme, how are AICTE activity points earned over the four-year engineering programme, and how many points can students earn after completing 48 activity hours?",
       "expected_answer": "Students must earn 100 AICTE activity points by participating in 400 hours of activities over four years. After completing 48 hours of activities, students can earn 12 points.",
       "answerable": true,
-      "evidence_mode": "all",
+      "evidence_mode": "complete_any_one_evidence_group",
       "evidence": [
         {
           "evidence_id": "Q14-E1",
+          "evidence_group_id": "Q14-G1",
           "document_id": 12,
           "filename": "Sem 6 Scheme.pdf",
           "pdf_page": 2,
           "section": "III. Holistic & Personality Development > AICTE Activity Points > Item 8",
           "evidence_text": "8.    # As per AICTE, Students has to earn 100 Points by participating in 400 Hrs. of activities during 4 years of Engineering. After Completing 48 hrs. of Activities, Students can earn 12 Points."
+        },
+        {
+          "evidence_id": "Q14-G2-E1",
+          "evidence_group_id": "Q14-G2",
+          "document_id": 14,
+          "filename": "course book.pdf",
+          "pdf_page": 7,
+          "section": "Scheme HME 2023 > Semester-I > Guidelines for the Semester",
+          "evidence_role": "AICTE activity-points rule",
+          "evidence_text": "As per AICTE, Student has to earn 100 Activity Points by participating in 400 Hrs. of activities\nduring 4 years of Engineering. After completing 48 hrs. of Activities, Students can earn 12 Points."
+        },
+        {
+          "evidence_id": "Q14-G3-E1",
+          "evidence_group_id": "Q14-G3",
+          "document_id": 14,
+          "filename": "course book.pdf",
+          "pdf_page": 10,
+          "section": "S.T. Semester-III > Guidelines for the Semester (continued)",
+          "evidence_role": "AICTE activity-points rule",
+          "evidence_text": "As per AICTE, Students have to earn 100 Points by participating in 400 Hrs. of activities during 4\nyears of Engineering. After Completing 48 hrs. of Activities, Students can earn 12 Points."
+        },
+        {
+          "evidence_id": "Q14-G4-E1",
+          "evidence_group_id": "Q14-G4",
+          "document_id": 14,
+          "filename": "course book.pdf",
+          "pdf_page": 12,
+          "section": "S.T. Semester-IV > Guidelines for the Semester (continued)",
+          "evidence_role": "AICTE activity-points rule",
+          "evidence_text": "As per AICTE, Students have to earn 100 Points by participating in 400 Hrs. of activities during 4 years\nof Engineering. After Completing 48 hrs. of Activities, Students can earn 12 Points."
+        },
+        {
+          "evidence_id": "Q14-G5-E1",
+          "evidence_group_id": "Q14-G5",
+          "document_id": 14,
+          "filename": "course book.pdf",
+          "pdf_page": 14,
+          "section": "T.T. Semester-V > Guidelines for this semester (continued)",
+          "evidence_role": "AICTE activity-points rule",
+          "evidence_text": "As per AICTE, Students have to earn 100 Points by participating in 400 Hrs. of\nactivities during 4 years of Engineering. After Completing 48 hrs. of Activities,\nStudents can earn 12 Points."
+        },
+        {
+          "evidence_id": "Q14-G6-E1",
+          "evidence_group_id": "Q14-G6",
+          "document_id": 14,
+          "filename": "course book.pdf",
+          "pdf_page": 19,
+          "section": "B.T. Semester-VII > Guidelines for the Semester",
+          "evidence_role": "AICTE activity-points rule",
+          "evidence_text": "As per AICTE, Students has to earn 100 Points by participating in 400 Hrs. of activities during 4 years\nof Engineering. After Completing 48 hrs. of Activities, Students can earn 12 Points."
         }
       ],
       "retrieval_expectation": {
-        "document_count": 1,
-        "passage_count": 1,
+        "document_count": 2,
+        "valid_evidence_groups": 6,
+        "minimum_sufficient_evidence_groups": 1,
         "chunk_count": "runtime_dependent"
       }
     },
@@ -737,7 +789,7 @@
       "split": "dev",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
-      "question": "What does the scheme specify about the Summer Internship’s allocated hours and credits, when it must be completed, and how its credits are awarded?",
+      "question": "For the Summer Internship in the Semester VI scheme, what are the allocated contact hours and credits, when must it be completed, and how are the credits awarded?",
       "expected_answer": "The scheme allocates 120 contact hours and 3 credits to the Summer Internship. The internship is mandatory for all students during the semester break and may be conducted in-house or outhouse. The accumulated internship credits are credited in the even semester.",
       "answerable": true,
       "evidence_mode": "all",
