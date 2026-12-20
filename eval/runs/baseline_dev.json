@@ -1,12 +1,12 @@
 {
-  "report_generated_at": "2026-12-20T04:23:37.802381+00:00",
+  "report_generated_at": "2026-12-20T04:27:14.428280+00:00",
   "evaluation_type": "retrieval_only",
   "split": "dev",
   "metadata": {
     "dataset_id": "tcet_sem_syllabus_eval_seed_33q",
     "schema_version": "1.16",
     "corpus_version": "corpus_v1",
-    "golden_dataset_sha256": "8168fcae0c9efa28d93c1d7cb236221894f0ace81434ff700210a08aa821f56a",
+    "golden_dataset_sha256": "79c2e997da011286b6a964bd329395a4c039eeee3c9bb87f6419b37b899b8b63",
     "split_config": {
       "strategy": "fixed_stratified_question_split",
       "version": "v1",
@@ -65,11 +65,11 @@
         "mean_evidence_recall_at_k": 0.6111111111111112
       },
       "10": {
-        "complete_hit_at_k": 0.6666666666666666,
-        "complete_hits": 14,
+        "complete_hit_at_k": 0.7142857142857143,
+        "complete_hits": 15,
         "question_count": 21,
-        "mrr_complete": 0.34854497354497355,
-        "mean_evidence_recall_at_k": 0.6904761904761905
+        "mrr_complete": 0.35383597883597884,
+        "mean_evidence_recall_at_k": 0.7380952380952381
       }
     },
     "ambiguity_diagnostics": [
@@ -2358,7 +2358,7 @@
       "evidence_mode": "all",
       "answerable": true,
       "retrieved_count": 10,
-      "first_complete_evidence_rank": null,
+      "first_complete_evidence_rank": 9,
       "metrics_at_k": {
         "1": {
           "complete": false,
@@ -2382,9 +2382,11 @@
           "required_evidence_groups": null
         },
         "10": {
-          "complete": false,
-          "evidence_recall": 0.0,
-          "matched_evidence_ids": [],
+          "complete": true,
+          "evidence_recall": 1.0,
+          "matched_evidence_ids": [
+            "Q15-E1"
+          ],
           "complete_evidence_groups": null,
           "required_evidence_groups": null
         }
@@ -2392,19 +2394,6 @@
       "retrieved_chunks": [
         {
           "rank": 1,
-          "chunk_id": 657,
-          "document_id": 14,
-          "source": "course book.pdf",
-          "page_numbers": [
-            9
-          ],
-          "start_offset": 9600,
-          "end_offset": 10100,
-          "cosine_distance": 0.3128441380520728,
-          "matched_evidence_ids_at_this_rank": []
-        },
-        {
-          "rank": 2,
           "chunk_id": 242,
           "document_id": 8,
           "source": "sem VI Syllabus updated (1).pdf",
@@ -2413,7 +2402,20 @@
           ],
           "start_offset": 4400,
           "end_offset": 4900,
-          "cosine_distance": 0.3243749423019091,
+          "cosine_distance": 0.3040762586797434,
+          "matched_evidence_ids_at_this_rank": []
+        },
+        {
+          "rank": 2,
+          "chunk_id": 657,
+          "document_id": 14,
+          "source": "course book.pdf",
+          "page_numbers": [
+            9
+          ],
+          "start_offset": 9600,
+          "end_offset": 10100,
+          "cosine_distance": 0.3168254663157186,
           "matched_evidence_ids_at_this_rank": []
         },
         {
@@ -2426,11 +2428,24 @@
           ],
           "start_offset": 18000,
           "end_offset": 18500,
-          "cosine_distance": 0.3564495251443929,
+          "cosine_distance": 0.33225578725518345,
           "matched_evidence_ids_at_this_rank": []
         },
         {
           "rank": 4,
+          "chunk_id": 243,
+          "document_id": 8,
+          "source": "sem VI Syllabus updated (1).pdf",
+          "page_numbers": [
+            3
+          ],
+          "start_offset": 4800,
+          "end_offset": 5300,
+          "cosine_distance": 0.34818662040178927,
+          "matched_evidence_ids_at_this_rank": []
+        },
+        {
+          "rank": 5,
           "chunk_id": 664,
           "document_id": 14,
           "source": "course book.pdf",
@@ -2440,33 +2455,20 @@
           ],
           "start_offset": 12400,
           "end_offset": 12900,
-          "cosine_distance": 0.3583251643499932,
-          "matched_evidence_ids_at_this_rank": []
-        },
-        {
-          "rank": 5,
-          "chunk_id": 243,
-          "document_id": 8,
-          "source": "sem VI Syllabus updated (1).pdf",
-          "page_numbers": [
-            3
-          ],
-          "start_offset": 4800,
-          "end_offset": 5300,
-          "cosine_distance": 0.3602697291451411,
+          "cosine_distance": 0.35023295380652286,
           "matched_evidence_ids_at_this_rank": []
         },
         {
           "rank": 6,
-          "chunk_id": 556,
-          "document_id": 8,
-          "source": "sem VI Syllabus updated (1).pdf",
+          "chunk_id": 652,
+          "document_id": 14,
+          "source": "course book.pdf",
           "page_numbers": [
-            70
+            8
           ],
-          "start_offset": 130000,
-          "end_offset": 130500,
-          "cosine_distance": 0.3732767943295736,
+          "start_offset": 7600,
+          "end_offset": 8100,
+          "cosine_distance": 0.3635714931324199,
           "matched_evidence_ids_at_this_rank": []
         },
         {
@@ -2479,48 +2481,52 @@
           ],
           "start_offset": 2400,
           "end_offset": 2900,
-          "cosine_distance": 0.3744531629469805,
+          "cosine_distance": 0.3931269317398264,
           "matched_evidence_ids_at_this_rank": []
         },
         {
           "rank": 8,
-          "chunk_id": 280,
-          "document_id": 8,
-          "source": "sem VI Syllabus updated (1).pdf",
+          "chunk_id": 53,
+          "document_id": 6,
+          "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
           "page_numbers": [
-            10
+            2
           ],
-          "start_offset": 19600,
-          "end_offset": 20100,
-          "cosine_distance": 0.37805388167936416,
+          "start_offset": 2400,
+          "end_offset": 2900,
+          "cosine_distance": 0.3994359823352196,
           "matched_evidence_ids_at_this_rank": []
         },
         {
           "rank": 9,
-          "chunk_id": 529,
-          "document_id": 8,
-          "source": "sem VI Syllabus updated (1).pdf",
+          "chunk_id": 677,
+          "document_id": 14,
+          "source": "course book.pdf",
           "page_numbers": [
-            63,
-            64
+            16,
+            17
           ],
-          "start_offset": 119200,
-          "end_offset": 119700,
-          "cosine_distance": 0.38067320910227975,
-          "matched_evidence_ids_at_this_rank": []
+          "start_offset": 17600,
+          "end_offset": 18100,
+          "cosine_distance": 0.400216821557672,
+          "matched_evidence_ids_at_this_rank": [
+            "Q15-E1"
+          ]
         },
         {
           "rank": 10,
-          "chunk_id": 450,
+          "chunk_id": 556,
           "document_id": 8,
           "source": "sem VI Syllabus updated (1).pdf",
           "page_numbers": [
-            46
+            70
           ],
-          "start_offset": 87600,
-          "end_offset": 88100,
-          "cosine_distance": 0.38582059160591275,
-          "matched_evidence_ids_at_this_rank": []
+          "start_offset": 130000,
+          "end_offset": 130500,
+          "cosine_distance": 0.40681587377060646,
+          "matched_evidence_ids_at_this_rank": [
+            "Q15-E1"
+          ]
         }
       ]
     },

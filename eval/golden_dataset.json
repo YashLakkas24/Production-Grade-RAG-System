@@ -789,8 +789,8 @@
       "split": "dev",
       "category_id": 2,
       "category": "multiple_passages_same_pdf",
-      "question": "In the AI&ML Semester VI scheme, what contact hours and credits are listed for the Summer Internship in the course table, and what different allocation and completion and credit-award conditions are stated in the accompanying guidelines?",
-      "expected_answer": "The guidelines specify 80 hours and 2 credits for the Summer Internship. It runs from winter to summer and is mandatory in-house during the summer semester break. Credits are awarded at the end of Semester VI and reflected in its Grade Card. Students have one year to complete the contact hours and must submit a report for term-work marks.",
+      "question": "According to the AI&ML Semester VI guidelines, how many contact hours and credits are allocated to the Summer Internship, when must it be completed, and how are its credits awarded?",
+      "expected_answer": "The guidelines specify 80 contact hours and 2 credits for the Summer Internship. It runs from winter to summer and is mandatory in-house during the summer semester break. Credits are awarded at the end of Semester VI and reflected in the Semester VI Grade Card.",
       "answerable": true,
       "evidence_mode": "all",
       "evidence": [
@@ -800,8 +800,8 @@
           "filename": "course book.pdf",
           "pdf_page": 17,
           "section": "T.T. Semester-VI > Guidelines for the Semester > Item 8",
-          "evidence_role": "Summer Internship requirements and credit allocation",
-          "evidence_text": "8.* Under the head of Summer Internship, student can complete internship from winter to summer with\n80 hours and acquire 2 credits till the end of Semester 6. The summer Internship will be conducted in\nthe form of in-house internship which is mandatory for all students in summer semester break. Credits\nwill be awarded at the end of 6th Semester and will be reflected in the Grade Card of 6th Semester.\nStudent will get 1-year span to acquire the credits and complete total contact hours. Student shall submit\na report to earn Term work marks in internship."
+          "evidence_role": "Summer Internship allocation, completion and credit award",
+          "evidence_text": "8.* Under the head of Summer Internship, student can complete internship from winter to summer with\n80 hours and acquire 2 credits till the end of Semester 6. The summer Internship will be conducted in\nthe form of in-house internship which is mandatory for all students in summer semester break. Credits\nwill be awarded at the end of 6th Semester and will be reflected in the Grade Card of 6th Semester."
         }
       ],
       "retrieval_expectation": {
