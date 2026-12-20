@@ -1,6 +1,6 @@
 {
   "dataset_id": "tcet_sem_syllabus_eval_seed_33q",
-  "schema_version": "1.16",
+  "schema_version": "1.17",
   "dataset_revision_note": "Version 1.15 expands Q04 relevance labels from four to twelve alternative complete evidence groups by adding the eight semester guideline groups from course book.pdf. Retrieval baseline metrics may change because the evidence labels have expanded.",
   "dataset_notes": [
     "Evidence passages are copied from pypdf-extracted page text.",
@@ -26,7 +26,7 @@
     "The uploaded timetable PDF SHA-256 matched the manifest entry for document_id 13.",
     "Q17 requires the five separate Civil Engineering timetable rows on page 5.",
     "Q18 is an intentionally unanswerable branch-subject mismatch: Big Data Analytics is listed under IT and IoT, but not Civil Engineering. The system must not transfer another branch schedule.",
-    "Q19 tests recall of all four Programme Specific Outcomes (PSOs) for the AI and ML department; its single evidence passage is on page 4 of course book.pdf (manifest document_id 14).",
+    "Q19 evidence was split into four individually evaluated passages, one for each Programme Specific Outcome (PSO), from page 4 of course book.pdf, document_id 14. All four passages are required for a complete answer.",
     "The uploaded course book PDF SHA-256 was checked against corpus_v1 manifest document_id 14 and matched.",
     "Q20 adds a student-style question about the 40-mark Internal Assessment structure under the CBCGS-HME 2020 autonomous scheme; evidence is in document_id 15.",
     "Q21 adds a student-style FDM question covering its definition, operation, advantages, and disadvantages using four evidence passages from document_id 16, 'Module 1 (Continue..).pdf'.",
@@ -938,8 +938,8 @@
     {
       "question_id": "Q19",
       "split": "dev",
-      "category_id": 1,
-      "category": "single_passage_single_pdf",
+      "category_id": 2,
+      "category": "multiple_passages_same_pdf",
       "question": "What are the four Programme Specific Outcomes (PSOs) defined for the Department of Artificial Intelligence and Machine Learning?",
       "expected_answer": "PSO 1: Ability to identify interdisciplinary problems related to various sectors in order to evolve novel and sustainable solutions using research techniques and concepts of Artificial Intelligence and Machine Learning. PSO 2: Ability to apply Artificial Intelligence and Machine Learning practices by appropriately selecting tools and technologies for different use cases to build new-age products and services for society. PSO 3: Ability to preprocess datasets to extract insights using various data preprocessing techniques. PSO 4: Ability to use Artificial Intelligence and Machine Learning models on data to enable better decision-making.",
       "answerable": true,
@@ -950,13 +950,37 @@
           "document_id": 14,
           "filename": "course book.pdf",
           "pdf_page": 4,
-          "section": "Department Vision, Mission, PEOs and PSOs > Programme Specific Outcomes (PSOs)",
-          "evidence_text": "PSO 1: Ability to identify interdisciplinary problems related to various sectors\nin order to evolve novel and Sustainable solutions by using research\ntechniques and concepts of Artificial Intelligence and Machine Learning\nPSO 2: Ability to apply practices of Artificial Intelligence and Machine\nLearning by appropriate selection of tools and technologies for different use\ncases to build new-age products and services for Society.\nPSO 3: Ability to pre-process data sets to extract insights by applying various\ndata pre-processing techniques\nPSO 4: Ability to use Artificial Intelligence and Machine Learning models on\ndata for enabling better decision making."
+          "section": "Department Vision, Mission, PEOs and PSOs > Programme Specific Outcomes",
+          "evidence_text": "PSO 1: Ability to identify interdisciplinary problems related to various sectors\nin order to evolve novel and Sustainable solutions by using research\ntechniques and concepts of Artificial Intelligence and Machine Learning"
+        },
+        {
+          "evidence_id": "Q19-E2",
+          "document_id": 14,
+          "filename": "course book.pdf",
+          "pdf_page": 4,
+          "section": "Department Vision, Mission, PEOs and PSOs > Programme Specific Outcomes",
+          "evidence_text": "PSO 2: Ability to apply practices of Artificial Intelligence and Machine\nLearning by appropriate selection of tools and technologies for different use\ncases to build new-age products and services for Society."
+        },
+        {
+          "evidence_id": "Q19-E3",
+          "document_id": 14,
+          "filename": "course book.pdf",
+          "pdf_page": 4,
+          "section": "Department Vision, Mission, PEOs and PSOs > Programme Specific Outcomes",
+          "evidence_text": "PSO 3: Ability to pre-process data sets to extract insights by applying various\ndata pre-processing techniques"
+        },
+        {
+          "evidence_id": "Q19-E4",
+          "document_id": 14,
+          "filename": "course book.pdf",
+          "pdf_page": 4,
+          "section": "Department Vision, Mission, PEOs and PSOs > Programme Specific Outcomes",
+          "evidence_text": "PSO 4: Ability to use Artificial Intelligence and Machine Learning models on\ndata for enabling better decision making."
         }
       ],
       "retrieval_expectation": {
         "document_count": 1,
-        "passage_count": 1,
+        "passage_count": 4,
         "chunk_count": "runtime_dependent"
       }
     },

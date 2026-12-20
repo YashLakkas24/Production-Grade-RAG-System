@@ -1,12 +1,12 @@
 {
-  "report_generated_at": "2026-12-20T04:27:14.428280+00:00",
+  "report_generated_at": "2026-12-20T05:10:38.742708+00:00",
   "evaluation_type": "retrieval_only",
   "split": "dev",
   "metadata": {
     "dataset_id": "tcet_sem_syllabus_eval_seed_33q",
-    "schema_version": "1.16",
+    "schema_version": "1.17",
     "corpus_version": "corpus_v1",
-    "golden_dataset_sha256": "79c2e997da011286b6a964bd329395a4c039eeee3c9bb87f6419b37b899b8b63",
+    "golden_dataset_sha256": "e141f22844d89a2723eeccedaa28f96f7777f877e3b80fedcee16df433fd60fa",
     "split_config": {
       "strategy": "fixed_stratified_question_split",
       "version": "v1",
@@ -48,28 +48,28 @@
         "complete_hits": 4,
         "question_count": 21,
         "mrr_complete": 0.19047619047619047,
-        "mean_evidence_recall_at_k": 0.26507936507936514
+        "mean_evidence_recall_at_k": 0.2888888888888889
       },
       "3": {
         "complete_hit_at_k": 0.42857142857142855,
         "complete_hits": 9,
         "question_count": 21,
         "mrr_complete": 0.3015873015873016,
-        "mean_evidence_recall_at_k": 0.47619047619047616
+        "mean_evidence_recall_at_k": 0.5119047619047619
       },
       "5": {
         "complete_hit_at_k": 0.5714285714285714,
         "complete_hits": 12,
         "question_count": 21,
         "mrr_complete": 0.3373015873015873,
-        "mean_evidence_recall_at_k": 0.6111111111111112
+        "mean_evidence_recall_at_k": 0.6468253968253969
       },
       "10": {
         "complete_hit_at_k": 0.7142857142857143,
         "complete_hits": 15,
         "question_count": 21,
         "mrr_complete": 0.35383597883597884,
-        "mean_evidence_recall_at_k": 0.7380952380952381
+        "mean_evidence_recall_at_k": 0.7738095238095238
       }
     },
     "ambiguity_diagnostics": [
@@ -2998,7 +2998,7 @@
     {
       "question_id": "Q19",
       "split": "dev",
-      "category": "single_passage_single_pdf",
+      "category": "multiple_passages_same_pdf",
       "evidence_mode": "all",
       "answerable": true,
       "retrieved_count": 10,
@@ -3006,29 +3006,44 @@
       "metrics_at_k": {
         "1": {
           "complete": false,
-          "evidence_recall": 0.0,
-          "matched_evidence_ids": [],
+          "evidence_recall": 0.5,
+          "matched_evidence_ids": [
+            "Q19-E2",
+            "Q19-E3"
+          ],
           "complete_evidence_groups": null,
           "required_evidence_groups": null
         },
         "3": {
           "complete": false,
-          "evidence_recall": 0.0,
-          "matched_evidence_ids": [],
+          "evidence_recall": 0.75,
+          "matched_evidence_ids": [
+            "Q19-E1",
+            "Q19-E2",
+            "Q19-E3"
+          ],
           "complete_evidence_groups": null,
           "required_evidence_groups": null
         },
         "5": {
           "complete": false,
-          "evidence_recall": 0.0,
-          "matched_evidence_ids": [],
+          "evidence_recall": 0.75,
+          "matched_evidence_ids": [
+            "Q19-E1",
+            "Q19-E2",
+            "Q19-E3"
+          ],
           "complete_evidence_groups": null,
           "required_evidence_groups": null
         },
         "10": {
           "complete": false,
-          "evidence_recall": 0.0,
-          "matched_evidence_ids": [],
+          "evidence_recall": 0.75,
+          "matched_evidence_ids": [
+            "Q19-E1",
+            "Q19-E2",
+            "Q19-E3"
+          ],
           "complete_evidence_groups": null,
           "required_evidence_groups": null
         }
@@ -3045,7 +3060,10 @@
           "start_offset": 1600,
           "end_offset": 2100,
           "cosine_distance": 0.384038689907078,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q19-E2",
+            "Q19-E3"
+          ]
         },
         {
           "rank": 2,
@@ -3058,7 +3076,11 @@
           "start_offset": 1200,
           "end_offset": 1700,
           "cosine_distance": 0.44898055997233766,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q19-E1",
+            "Q19-E2",
+            "Q19-E3"
+          ]
         },
         {
           "rank": 3,
@@ -3071,7 +3093,11 @@
           "start_offset": 131200,
           "end_offset": 131700,
           "cosine_distance": 0.46580843970864505,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q19-E1",
+            "Q19-E2",
+            "Q19-E3"
+          ]
         },
         {
           "rank": 4,
@@ -3085,7 +3111,11 @@
           "start_offset": 28000,
           "end_offset": 28500,
           "cosine_distance": 0.48438765633021297,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q19-E1",
+            "Q19-E2",
+            "Q19-E3"
+          ]
         },
         {
           "rank": 5,
@@ -3098,7 +3128,11 @@
           "start_offset": 32400,
           "end_offset": 32900,
           "cosine_distance": 0.4885802820257694,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q19-E1",
+            "Q19-E2",
+            "Q19-E3"
+          ]
         },
         {
           "rank": 6,
@@ -3112,7 +3146,11 @@
           "start_offset": 131600,
           "end_offset": 132100,
           "cosine_distance": 0.49376437799824535,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q19-E1",
+            "Q19-E2",
+            "Q19-E3"
+          ]
         },
         {
           "rank": 7,
@@ -3126,7 +3164,11 @@
           "start_offset": 400,
           "end_offset": 900,
           "cosine_distance": 0.5177937419867956,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q19-E1",
+            "Q19-E2",
+            "Q19-E3"
+          ]
         },
         {
           "rank": 8,
@@ -3139,7 +3181,11 @@
           "start_offset": 34800,
           "end_offset": 35300,
           "cosine_distance": 0.5189972393254684,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q19-E1",
+            "Q19-E2",
+            "Q19-E3"
+          ]
         },
         {
           "rank": 9,
@@ -3152,7 +3198,11 @@
           "start_offset": 50400,
           "end_offset": 50900,
           "cosine_distance": 0.5221561700677428,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q19-E1",
+            "Q19-E2",
+            "Q19-E3"
+          ]
         },
         {
           "rank": 10,
@@ -3167,7 +3217,11 @@
           "start_offset": 0,
           "end_offset": 500,
           "cosine_distance": 0.5247582995991891,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q19-E1",
+            "Q19-E2",
+            "Q19-E3"
+          ]
         }
       ]
     },
