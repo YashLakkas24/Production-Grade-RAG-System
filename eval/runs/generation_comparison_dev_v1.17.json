@@ -1,0 +1,1410 @@
+{
+  "generated_at": "2026-12-21T07:42:59.376599+00:00",
+  "split": "dev",
+  "metadata": {
+    "dataset_id": "tcet_sem_syllabus_eval_seed_33q",
+    "schema_version": "1.17",
+    "corpus_version": "corpus_v1",
+    "golden_dataset_sha256": "e141f22844d89a2723eeccedaa28f96f7777f877e3b80fedcee16df433fd60fa",
+    "split_config": {
+      "strategy": "fixed_stratified_question_split",
+      "version": "v1",
+      "held_out_question_ids": [
+        "Q02",
+        "Q08",
+        "Q13",
+        "Q18",
+        "Q22",
+        "Q28",
+        "Q29",
+        "Q33"
+      ]
+    },
+    "total_questions": 33,
+    "selected_questions": 25,
+    "manifest_document_count": 17,
+    "chunk_size": 500,
+    "chunk_overlap": 100
+  },
+  "seed_count": 3,
+  "neighbor_strategy": "forward_only",
+  "results": [
+    {
+      "question_id": "Q01",
+      "question": "Which evaluation metrics are listed for regression models in the Machine Learning syllabus?",
+      "expected_answer": "MSE, RMSE, MAE, R2, and adjusted R2.",
+      "baseline": {
+        "answer": "The evaluation metrics listed for regression models in the Machine Learning syllabus are:\n\n- Mean Squared Error (MSE)\n- Root Mean Squared Error (RMSE)\n- Mean Absolute Error (MAE)\n- R-squared (R2)\n- Adjusted R-squared (adjusted R2)\n\nThis information is found in Source 3, Filename: Syllabus Sem 5 A.Y. 26-27.pdf, page 20.",
+        "unique_context_characters": 1500,
+        "sources": [
+          {
+            "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+            "pages": [
+              19
+            ],
+            "chunk_ids": [
+              133
+            ]
+          },
+          {
+            "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+            "pages": [
+              19
+            ],
+            "chunk_ids": [
+              135
+            ]
+          },
+          {
+            "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+            "pages": [
+              20
+            ],
+            "chunk_ids": [
+              138
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "The evaluation metrics listed for regression models in the Machine Learning syllabus are:\n\n- Mean Squared Error (MSE)\n- Root Mean Squared Error (RMSE)\n- Mean Absolute Error (MAE)\n- R-squared (R2)\n- Adjusted R-squared (adjusted R2) \n\nThis information is found in Source 2, Filename: Syllabus Sem 5 A.Y. 26-27.pdf, page 21.",
+        "unique_context_characters": 2600,
+        "sources": [
+          {
+            "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+            "pages": [
+              19,
+              20
+            ],
+            "chunk_ids": [
+              133,
+              134,
+              135,
+              136
+            ]
+          },
+          {
+            "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+            "pages": [
+              20,
+              21
+            ],
+            "chunk_ids": [
+              138,
+              139
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q03",
+      "question": "Which optimization and search topics are listed in the Soft Computing syllabus in Semester V, and which search approaches are listed in the Problem Solving in AI module of the Semester VI AI and Data Science syllabus?",
+      "expected_answer": "The Semester V Soft Computing syllabus lists traditional optimization and search techniques, genetic algorithm and search space, genetic algorithms versus traditional algorithms, and GA topics including encoding, crossover, selection, and mutation. The Semester VI AI and Data Science syllabus lists uninformed search methods, informed search method, local search methods, and genetic algorithms under Problem Solving in AI.",
+      "baseline": {
+        "answer": "For the Semester V Soft Computing syllabus, the information regarding optimization and search topics is unavailable as the provided source does not specify these topics.\n\nIn the Semester VI AI and Data Science syllabus, the Problem Solving in AI module includes the following search approaches:\n- Various AI search algorithms (uninformed, informed)\n- Local and adversarial search algorithms to real-world problems (Source 2, Filename: sem VI Syllabus updated (1).pdf, Pages: 46, 47).",
+        "unique_context_characters": 1500,
+        "sources": [
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              26,
+              27
+            ],
+            "chunk_ids": [
+              365
+            ]
+          },
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              46,
+              47
+            ],
+            "chunk_ids": [
+              454
+            ]
+          },
+          {
+            "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+            "pages": [
+              16
+            ],
+            "chunk_ids": [
+              118
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "In the Semester V Soft Computing syllabus, the following optimization and search topics are mentioned:\n\n1. **Artificial Neural Networks** - This includes fundamental concepts and models of artificial neural systems, learning and adaptation, and neural network learning rules (Source 3, Filename: Syllabus Sem 5 A.Y. 26-27.pdf, Page 16).\n\nIn the Semester VI AI and Data Science syllabus, the Problem Solving in AI module includes the following search approaches:\n\n1. **Various AI search algorithms** - This encompasses uninformed search, informed search, local search, and adversarial search algorithms applied to real-world problems (Source 2, Filename: sem VI Syllabus updated (1).pdf, Pages 46, 47). \n\nThus, the optimization and search topics from both syllabi are clearly delineated.",
+        "unique_context_characters": 2700,
+        "sources": [
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              26,
+              27
+            ],
+            "chunk_ids": [
+              365,
+              366
+            ]
+          },
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              46,
+              47
+            ],
+            "chunk_ids": [
+              454,
+              455
+            ]
+          },
+          {
+            "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+            "pages": [
+              16
+            ],
+            "chunk_ids": [
+              118,
+              119
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q04",
+      "question": "What are the standard durations for the In-Semester Examination (ISE) and End Semester Examination (ESE) in the semester guidelines?",
+      "expected_answer": "The standard ISE duration is 1 hour, and the standard ESE duration is 2 hours.",
+      "baseline": {
+        "answer": "The standard durations for the examinations in the semester guidelines are as follows:\n\n- In-Semester Examination (ISE): 1 hour (20 marks) (Source 1, course book.pdf, page 8; Source 2, course book.pdf, page 11; Source 3, course book.pdf, page 16).\n- End Semester Examination (ESE): 2 hours (60 marks) (Source 1, course book.pdf, page 8; Source 2, course book.pdf, page 11; Source 3, course book.pdf, page 16).",
+        "unique_context_characters": 1500,
+        "sources": [
+          {
+            "source": "course book.pdf",
+            "pages": [
+              8
+            ],
+            "chunk_ids": [
+              651
+            ]
+          },
+          {
+            "source": "course book.pdf",
+            "pages": [
+              11
+            ],
+            "chunk_ids": [
+              662
+            ]
+          },
+          {
+            "source": "course book.pdf",
+            "pages": [
+              16
+            ],
+            "chunk_ids": [
+              675
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "The standard durations for the examinations are as follows:\n\n- In-Semester Examination (ISE) is conducted for 1 hour (Source 1, course book.pdf, page 8; Source 2, course book.pdf, page 11; Source 3, course book.pdf, page 16).\n- End Semester Examination (ESE) is conducted for 2 hours (Source 1, course book.pdf, page 8; Source 2, course book.pdf, page 11; Source 3, course book.pdf, page 16).",
+        "unique_context_characters": 2700,
+        "sources": [
+          {
+            "source": "course book.pdf",
+            "pages": [
+              8
+            ],
+            "chunk_ids": [
+              651,
+              652
+            ]
+          },
+          {
+            "source": "course book.pdf",
+            "pages": [
+              11
+            ],
+            "chunk_ids": [
+              662,
+              663
+            ]
+          },
+          {
+            "source": "course book.pdf",
+            "pages": [
+              16
+            ],
+            "chunk_ids": [
+              675,
+              676
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q06",
+      "question": "Which evaluation metrics are listed in Module 3 for supervised classification?",
+      "expected_answer": "False Positive, False Negative, Accuracy, Precision, Recall, F1 score, ROCAUC, and Cumulative accuracy Profile Curve.",
+      "baseline": {
+        "answer": "The evaluation metrics listed in Module 3 for supervised classification are:\n\n- False Positive\n- False Negative\n\nThis information is found in Source 2, Filename: Syllabus Sem 5 A.Y. 26-27.pdf, page 20.",
+        "unique_context_characters": 1500,
+        "sources": [
+          {
+            "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+            "pages": [
+              19
+            ],
+            "chunk_ids": [
+              135
+            ]
+          },
+          {
+            "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+            "pages": [
+              20
+            ],
+            "chunk_ids": [
+              138
+            ]
+          },
+          {
+            "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+            "pages": [
+              21
+            ],
+            "chunk_ids": [
+              141
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "The evaluation metrics listed in Module 3 for supervised classification are:\n\n1. False Positive\n2. False Negative\n3. Accuracy\n4. Precision\n5. Recall\n6. F1 score\n7. ROCAUC\n8. Cumulative accuracy Profile Curve\n\nThese metrics are mentioned in Source 2, Filename: Syllabus Sem 5 A.Y. 26-27.pdf, page 21.",
+        "unique_context_characters": 2700,
+        "sources": [
+          {
+            "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+            "pages": [
+              19,
+              20
+            ],
+            "chunk_ids": [
+              135,
+              136
+            ]
+          },
+          {
+            "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+            "pages": [
+              20,
+              21
+            ],
+            "chunk_ids": [
+              138,
+              139
+            ]
+          },
+          {
+            "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+            "pages": [
+              21
+            ],
+            "chunk_ids": [
+              141,
+              142
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q07",
+      "question": "According to the Semester VI scheme for B.Tech. Artificial Intelligence and Data Science, what are the listed academic subjects, including the available Professional Elective-I and Open Elective-I options?",
+      "expected_answer": "The five academic course entries are: HCMC-601 Work Place Mental Health; PCC-AIDS601 Software Engineering; PCC-AIDS602 Deep Learning; PEC-AIDS601X Professional Elective-I; and OEC-601X Open Elective-I. The Professional Elective-I options are Augmented & Virtual Reality, Conversational AI, Security in Data Science and AI, User Experience Design, and Reinforcement Learning. The Open Elective-I offerings listed are Basics of Social Network Analysis (SNA), Basics of Robotic Process Automation (RPA), Fundamentals of Communication Engineering, Introduction to Eco-design of Sustainable Electronic Products, Fundamentals of Development Engineering, Introduction to Industry 4.0, Introduction to Artificial Intelligence and Data Science, Introduction to IoT Applications, Introduction to Blockchain, Basics of Cyber Security and Laws, Introduction to Robotics, and English for Competitive Exams.",
+      "baseline": {
+        "answer": "The Semester VI scheme for B.Tech. Artificial Intelligence and Data Science includes the following Professional Elective-I options:\n\n1. **Conversational AI** - Course Code: PEC-AIDS6012 (Source 1, sem VI Syllabus updated (1).pdf, page 16)\n2. **Security in Data Science and AI** - Course Code: PEC-AIDS6013 (Source 2, sem VI Syllabus updated (1).pdf, pages 18-19)\n3. **Reinforcement Learning** - Course Code: PEC-AIDS6015 (Source 3, sem VI Syllabus updated (1).pdf, pages 24-25)\n\nInformation regarding Open Elective-I options is unavailable in the provided sources.",
+        "unique_context_characters": 1500,
+        "sources": [
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              16
+            ],
+            "chunk_ids": [
+              308
+            ]
+          },
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              18,
+              19
+            ],
+            "chunk_ids": [
+              320
+            ]
+          },
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              24,
+              25
+            ],
+            "chunk_ids": [
+              352
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "The Semester VI scheme for B.Tech. Artificial Intelligence and Data Science includes the following Professional Elective-I options:\n\n1. **Conversational AI**\n   - Course Code: PEC-AIDS6012 (Source 1, sem VI Syllabus updated (1).pdf, Page 16)\n\n2. **Security in Data Science and AI**\n   - Course Code: PEC-AIDS6013 (Source 2, sem VI Syllabus updated (1).pdf, Pages 18-19)\n\n3. **Reinforcement Learning**\n   - Course Code: PEC-AIDS6015 (Source 3, sem VI Syllabus updated (1).pdf, Pages 24-25)\n\nInformation regarding Open Elective-I options is unavailable in the provided sources.",
+        "unique_context_characters": 2700,
+        "sources": [
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              16
+            ],
+            "chunk_ids": [
+              308,
+              309
+            ]
+          },
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              18,
+              19
+            ],
+            "chunk_ids": [
+              320,
+              321
+            ]
+          },
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              24,
+              25
+            ],
+            "chunk_ids": [
+              352,
+              353
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q09",
+      "question": "According to Exam Notice No. 157/2026 on verification and final correction of convocation data, what should students do with their updated details, and how should they submit further corrections if needed?",
+      "expected_answer": "Students must verify their details carefully. Any further corrections, if required, must be communicated to the Examination Section by email at tcet.exam@thakureducation.org on or before 10 November 2026, by 4:00 p.m.",
+      "baseline": {
+        "answer": "According to Exam Notice No. 157/2026, students must verify the accuracy of all details appearing in the updated convocation data. If any discrepancies are found, they must be reported to the Examination Section via email at tcet.exam@thakureducation.org on or before 10 November 2026, by 4:00 p.m. No requests for corrections will be entertained after this deadline (Source 1, Verification and Final Correction of Convocation Data – May 2026, Page 1).",
+        "unique_context_characters": 1300,
+        "sources": [
+          {
+            "source": "Verification and Final Correction of Convocation Data – May 2026..pdf",
+            "pages": [
+              1
+            ],
+            "chunk_ids": [
+              579,
+              580,
+              581
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "According to Exam Notice No. 157/2026, students must verify the accuracy of all details appearing in the updated convocation data. If any discrepancies are found, they must be reported to the Examination Section via email at tcet.exam@thakureducation.org on or before 10 November 2026, by 4:00 p.m. No requests for corrections will be entertained after this deadline (Source 1, Verification and Final Correction of Convocation Data – May 2026, Page 1).",
+        "unique_context_characters": 1673,
+        "sources": [
+          {
+            "source": "Verification and Final Correction of Convocation Data – May 2026..pdf",
+            "pages": [
+              1
+            ],
+            "chunk_ids": [
+              579,
+              580,
+              581,
+              582
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q10",
+      "question": "Where can I check my updated convocation data?",
+      "expected_answer": "Visit the official college website at https://www.tcetmumbai.in and navigate to Examinations → Updated Convocation Data (May 2026).",
+      "baseline": {
+        "answer": "You can check your updated convocation data at the following location: https://www.tcetmumbai.in » Examinations » Updated Convocation Data (May 2026) (Source 1, Verification and Final Correction of Convocation Data – May 2026.pdf, Page 1).",
+        "unique_context_characters": 1300,
+        "sources": [
+          {
+            "source": "Verification and Final Correction of Convocation Data – May 2026..pdf",
+            "pages": [
+              1
+            ],
+            "chunk_ids": [
+              579,
+              580,
+              581
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "You can check your updated convocation data at the following location: https://www.tcetmumbai.in » Examinations » Updated Convocation Data (May 2026) (Source 1, Verification and Final Correction of Convocation Data – May 2026.pdf, Page 1).",
+        "unique_context_characters": 1673,
+        "sources": [
+          {
+            "source": "Verification and Final Correction of Convocation Data – May 2026..pdf",
+            "pages": [
+              1
+            ],
+            "chunk_ids": [
+              579,
+              580,
+              581,
+              582
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q12",
+      "question": "What are the eligibility requirements for an M.E./M.Tech learner to appear for the Dissertation and viva voce examination?",
+      "expected_answer": "The learner must have satisfactorily kept the terms for Semesters I, II, and III and must have passed fully in the examinations of Semesters I, II, and III.",
+      "baseline": {
+        "answer": "An M.E./M.Tech learner must have satisfactorily kept the terms for semesters I, II, and III and passed all required courses to be eligible to appear for the Dissertation and viva voce examination (Source 1, TCET - Thakur College Of Engineering and Technology.pdf, page 1).",
+        "unique_context_characters": 1400,
+        "sources": [
+          {
+            "source": "TCET - Thakur College Of Engineering and Technology.pdf",
+            "pages": [
+              1,
+              2
+            ],
+            "chunk_ids": [
+              587,
+              588
+            ]
+          },
+          {
+            "source": "TCET - Thakur College Of Engineering and Technology.pdf",
+            "pages": [
+              2
+            ],
+            "chunk_ids": [
+              591
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "An M.E./M.Tech learner must satisfactorily keep the terms for semesters I, II, and III and pass fully in the semester I, II, and III examinations to be eligible to appear for the Dissertation and viva voce examination (Source 1, TCET - Thakur College Of Engineering and Technology.pdf, page 1).",
+        "unique_context_characters": 2200,
+        "sources": [
+          {
+            "source": "TCET - Thakur College Of Engineering and Technology.pdf",
+            "pages": [
+              1,
+              2
+            ],
+            "chunk_ids": [
+              587,
+              588,
+              589
+            ]
+          },
+          {
+            "source": "TCET - Thakur College Of Engineering and Technology.pdf",
+            "pages": [
+              2
+            ],
+            "chunk_ids": [
+              591,
+              592
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q14",
+      "question": "According to the scheme, how are AICTE activity points earned over the four-year engineering programme, and how many points can students earn after completing 48 activity hours?",
+      "expected_answer": "Students must earn 100 AICTE activity points by participating in 400 hours of activities over four years. After completing 48 hours of activities, students can earn 12 points.",
+      "baseline": {
+        "answer": "According to the sources, students must earn 100 Activity Points by participating in 400 hours of activities during the four years of their engineering program. \n\n- Source 1 states that after completing 52 hours of activities, students can earn 13 points (Source 1, sem VI Syllabus updated (1).pdf, page 4).\n- Source 2 mentions that after completing 48 hours of activities, students can earn 12 points (Source 2, course book.pdf, page 7).\n- Source 3 also states that after completing 48 hours of activities, students can earn 12 points (Source 3, course book.pdf, pages 14-15).\n\nThus, there is a discrepancy regarding the number of points earned after completing 48 or 52 hours of activities.",
+        "unique_context_characters": 1500,
+        "sources": [
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              3,
+              4
+            ],
+            "chunk_ids": [
+              245
+            ]
+          },
+          {
+            "source": "course book.pdf",
+            "pages": [
+              7
+            ],
+            "chunk_ids": [
+              647
+            ]
+          },
+          {
+            "source": "course book.pdf",
+            "pages": [
+              14,
+              15
+            ],
+            "chunk_ids": [
+              673
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "According to the sources, students must earn 100 Activity Points by participating in 400 hours of activities during the four years of their engineering program. After completing 48 hours of activities, students can earn 12 points (Source 2, course book.pdf, page 7; Source 3, course book.pdf, pages 14-16). \n\nHowever, there is a discrepancy regarding the points earned after completing 52 hours of activities. One source states that students can earn 13 points after 52 hours (Source 1, sem VI Syllabus updated (1).pdf, page 4), while the other sources indicate that 12 points are earned after 48 hours (Source 2, course book.pdf, page 7; Source 3, course book.pdf, pages 14-16).",
+        "unique_context_characters": 2700,
+        "sources": [
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              3,
+              4
+            ],
+            "chunk_ids": [
+              245,
+              246
+            ]
+          },
+          {
+            "source": "course book.pdf",
+            "pages": [
+              7
+            ],
+            "chunk_ids": [
+              647,
+              648
+            ]
+          },
+          {
+            "source": "course book.pdf",
+            "pages": [
+              14,
+              15,
+              16
+            ],
+            "chunk_ids": [
+              673,
+              674
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q15",
+      "question": "According to the AI&ML Semester VI guidelines, how many contact hours and credits are allocated to the Summer Internship, when must it be completed, and how are its credits awarded?",
+      "expected_answer": "The guidelines specify 80 contact hours and 2 credits for the Summer Internship. It runs from winter to summer and is mandatory in-house during the summer semester break. Credits are awarded at the end of Semester VI and reflected in the Semester VI Grade Card.",
+      "baseline": {
+        "answer": "According to the sources, there are conflicting details regarding the Summer Internship for Semester VI:\n\n1. **Source 1** states that students can complete an internship from winter to summer with **80 hours** and acquire **2 credits** by the end of Semester 6. The internship is mandatory during the summer semester break, and credits will be awarded at the end of the 6th Semester, reflected in the Grade Card of Semester 6 (Source 1, sem VI Syllabus updated (1).pdf, page 3).\n\n2. **Source 2** mentions that students can complete an internship from winter to summer with **40 hours** and acquire **1 credit** by the end of Semester 2. This internship is also mandatory during the summer semester break (Source 2, course book.pdf, page 9).\n\n3. **Source 3** reiterates that the internship is mandatory during the summer semester break and that credits will be awarded at the end of the 6th Semester, but does not specify the number of contact hours or credits (Source 3, course book.pdf, page 17).\n\nIn summary:\n- **Source 1**: 80 hours, 2 credits, completed by the end of Semester 6.\n- **Source 2**: 40 hours, 1 credit, completed by the end of Semester 2.\n- **Source 3**: Confirms the mandatory nature and credit awarding at the end of Semester 6 but lacks specific details on hours and credits. \n\nThe information is conflicting, and it is unclear which source is the authoritative guideline for the Summer Internship in Semester VI.",
+        "unique_context_characters": 1500,
+        "sources": [
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              3
+            ],
+            "chunk_ids": [
+              242
+            ]
+          },
+          {
+            "source": "course book.pdf",
+            "pages": [
+              9
+            ],
+            "chunk_ids": [
+              657
+            ]
+          },
+          {
+            "source": "course book.pdf",
+            "pages": [
+              17
+            ],
+            "chunk_ids": [
+              678
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "According to the sources, the information regarding the Summer Internship in Semester VI is as follows:\n\n1. **Contact Hours and Credits**: \n   - Source 1 states that students can complete an internship with 80 hours and acquire 2 credits by the end of Semester 6 (Source 1, sem VI Syllabus updated (1).pdf, page 3).\n   - Source 3 also confirms that students will receive credits at the end of Semester 6, but does not specify the number of hours or credits (Source 3, course book.pdf, page 17).\n\n2. **Completion Timeline**: \n   - The internship must be completed during the summer semester break, which follows the 5th and 6th semesters (Source 1, sem VI Syllabus updated (1).pdf, page 3; Source 3, course book.pdf, page 17).\n\n3. **Credits Awarding**: \n   - Credits will be awarded at the end of the 6th Semester and will be reflected in the Grade Card of the 6th Semester. Students have a 1-year span to acquire the credits and complete the total contact hours (Source 1, sem VI Syllabus updated (1).pdf, page 3; Source 3, course book.pdf, page 17).\n\nIn summary, students in Semester VI must complete 80 contact hours for 2 credits during the summer semester break, with credits awarded at the end of the semester.",
+        "unique_context_characters": 2700,
+        "sources": [
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              3
+            ],
+            "chunk_ids": [
+              242,
+              243
+            ]
+          },
+          {
+            "source": "course book.pdf",
+            "pages": [
+              9,
+              10
+            ],
+            "chunk_ids": [
+              657,
+              658
+            ]
+          },
+          {
+            "source": "course book.pdf",
+            "pages": [
+              17
+            ],
+            "chunk_ids": [
+              678,
+              679
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q16",
+      "question": "According to the December 2026 Semester VII supplementary examination timetable, on what date and at what time is the Big Data Analytics exam scheduled for the Information Technology (IT) branch?",
+      "expected_answer": "The Big Data Analytics examination for the Information Technology (IT) branch is scheduled for Tuesday, 15 December 2026, from 10:00 a.m. to 12:00 p.m.",
+      "baseline": {
+        "answer": "The Big Data Analytics exam for the Information Technology (IT) branch is scheduled for 15/12/2026, from 10.00 am to 12.00 pm (Source 1, Filename: BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf, Page 2).",
+        "unique_context_characters": 1495,
+        "sources": [
+          {
+            "source": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+            "pages": [
+              2,
+              3
+            ],
+            "chunk_ids": [
+              617
+            ]
+          },
+          {
+            "source": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+            "pages": [
+              9,
+              10
+            ],
+            "chunk_ids": [
+              628
+            ]
+          },
+          {
+            "source": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+            "pages": [
+              11
+            ],
+            "chunk_ids": [
+              631
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "The Big Data Analytics exam for the Information Technology (IT) branch is scheduled for 15/12/2026 from 10:00 am to 12:00 pm (Source 1, Filename: BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf, Pages: 2).",
+        "unique_context_characters": 2295,
+        "sources": [
+          {
+            "source": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+            "pages": [
+              2,
+              3,
+              4
+            ],
+            "chunk_ids": [
+              617,
+              618
+            ]
+          },
+          {
+            "source": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+            "pages": [
+              9,
+              10
+            ],
+            "chunk_ids": [
+              628,
+              629
+            ]
+          },
+          {
+            "source": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+            "pages": [
+              11
+            ],
+            "chunk_ids": [
+              631,
+              632
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q17",
+      "question": "List the complete Semester VII Civil Engineering supplementary ESE timetable for December 2026, including the date, day, time, and paper for each scheduled examination.",
+      "expected_answer": "14 December 2026 (Monday), 10:00 a.m. to 12:00 p.m.: Quantity Surveying, Estimation and Costing. 15 December 2026 (Tuesday), 10:00 a.m. to 12:00 p.m.: Water Resource Engineering. 16 December 2026 (Wednesday), 10:00 a.m. to 12:00 p.m.: Professional Elective-II. 17 December 2026 (Thursday), 10:00 a.m. to 12:00 p.m.: Professional Elective-III. 18 December 2026 (Friday), 10:00 a.m. to 12:00 p.m.: Open Elective-II.",
+      "baseline": {
+        "answer": "The information regarding the Semester VII Civil Engineering supplementary ESE timetable for December 2026 is unavailable in the provided sources.",
+        "unique_context_characters": 1400,
+        "sources": [
+          {
+            "source": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+            "pages": [
+              1,
+              2
+            ],
+            "chunk_ids": [
+              615
+            ]
+          },
+          {
+            "source": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+            "pages": [
+              4,
+              5
+            ],
+            "chunk_ids": [
+              620,
+              621
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "The Semester VII Civil Engineering supplementary ESE timetable for December 2026 is as follows:\n\n- **Date:** 14/12/2026 (Monday)  \n  **Time:** 10.00 am to 12.00 pm  \n  **Paper:** Robotics and Computer Vision  \n\n- **Date:** 15/12/2026 (Tuesday)  \n  **Time:** 10.00 am to 12.00 pm  \n  **Paper:** Cloud Computing  \n\n- **Date:** 16/12/2026 (Wednesday)  \n  **Time:** 10.00 am to 12.00 pm  \n  **Paper:** Professional Elective-II  \n\n- **Date:** 17/12/2026 (Thursday)  \n  **Time:** 10.00 am to 12.00 pm  \n  **Paper:** Professional Elective-III  \n\n- **Date:** 18/12/2026 (Friday)  \n  **Time:** 10.00 am to 12.00 pm  \n  **Paper:** Open Elective-II  \n\n(Source: 2, BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf, pages 4-5)",
+        "unique_context_characters": 2200,
+        "sources": [
+          {
+            "source": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+            "pages": [
+              1,
+              2
+            ],
+            "chunk_ids": [
+              615,
+              616
+            ]
+          },
+          {
+            "source": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+            "pages": [
+              4,
+              5,
+              6
+            ],
+            "chunk_ids": [
+              620,
+              621,
+              622
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q19",
+      "question": "What are the four Programme Specific Outcomes (PSOs) defined for the Department of Artificial Intelligence and Machine Learning?",
+      "expected_answer": "PSO 1: Ability to identify interdisciplinary problems related to various sectors in order to evolve novel and sustainable solutions using research techniques and concepts of Artificial Intelligence and Machine Learning. PSO 2: Ability to apply Artificial Intelligence and Machine Learning practices by appropriately selecting tools and technologies for different use cases to build new-age products and services for society. PSO 3: Ability to preprocess datasets to extract insights using various data preprocessing techniques. PSO 4: Ability to use Artificial Intelligence and Machine Learning models on data to enable better decision-making.",
+      "baseline": {
+        "answer": "The four Programme Specific Outcomes (PSOs) defined for the Department of Artificial Intelligence and Machine Learning are:\n\n1. Ability to identify interdisciplinary problems related to various sectors in order to evolve novel and sustainable solutions by using research techniques and concepts of Artificial Intelligence and Machine Learning.\n2. Ability to apply practices of Artificial Intelligence and Machine Learning by appropriate selection of tools and technologies for different use cases to build new-age products and services for society.\n3. Ability to pre-process data sets to extract insights by applying various data pre-processing techniques.\n4. Ability to use Artificial Intelligence and Machine Learning models on data for enabling better decision-making (Source 1, course book.pdf, page 4).",
+        "unique_context_characters": 1400,
+        "sources": [
+          {
+            "source": "course book.pdf",
+            "pages": [
+              4
+            ],
+            "chunk_ids": [
+              636,
+              637
+            ]
+          },
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              70
+            ],
+            "chunk_ids": [
+              559
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "The four Programme Specific Outcomes (PSOs) defined for the Department of Artificial Intelligence and Machine Learning are:\n\n1. Ability to identify interdisciplinary problems related to various sectors in order to evolve novel and sustainable solutions by using research techniques and concepts of Artificial Intelligence and Machine Learning.\n2. Ability to apply practices of Artificial Intelligence and Machine Learning by appropriate selection of tools and technologies for different use cases to build new-age products and services for society.\n3. Ability to pre-process data sets to extract insights by applying various data pre-processing techniques.\n4. Ability to use Artificial Intelligence and Machine Learning models on data for enabling better decision making (Source 1, course book.pdf, pages 4-5).",
+        "unique_context_characters": 2200,
+        "sources": [
+          {
+            "source": "course book.pdf",
+            "pages": [
+              4,
+              5
+            ],
+            "chunk_ids": [
+              636,
+              637,
+              638
+            ]
+          },
+          {
+            "source": "sem VI Syllabus updated (1).pdf",
+            "pages": [
+              70,
+              71
+            ],
+            "chunk_ids": [
+              559,
+              560
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q20",
+      "question": "How are the internal assessment marks calculated under TCET’s autonomous CBCGS-HME 2020 scheme?",
+      "expected_answer": "The 40-mark Internal Assessment consists of three In-Semester Examinations (ISEs) worth 20 marks each, with the average of the best two out of three considered, and an Innovative Examination (IE) worth 20 marks. The End Semester Examination (ESE) is separate and carries 60 marks.",
+      "baseline": {
+        "answer": "The information regarding the calculation of internal assessment marks under TCET’s autonomous CBCGS-HME 2023 scheme is not explicitly detailed in the provided sources. The sources mention that continuous evaluation includes In-Semester Assessment (IA) and End Semester Examination (ESE), but do not specify how the internal assessment marks are calculated. Therefore, the information is unavailable.",
+        "unique_context_characters": 1500,
+        "sources": [
+          {
+            "source": "course book.pdf",
+            "pages": [
+              8,
+              9
+            ],
+            "chunk_ids": [
+              654
+            ]
+          },
+          {
+            "source": "course book.pdf",
+            "pages": [
+              15,
+              16
+            ],
+            "chunk_ids": [
+              674
+            ]
+          },
+          {
+            "source": "Sem 6 Scheme.pdf",
+            "pages": [
+              1
+            ],
+            "chunk_ids": [
+              599
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "Under TCET’s autonomous CBCGS-HME 2023 scheme, the internal assessment marks are calculated as follows:\n\n1. **In-Semester Assessment (IA)** consists of:\n   - 20 marks from the In-Semester Examination (ISE), which is conducted for 1 hour.\n   - 20 marks from the Innovative Examination (IE), also conducted under IA.\n\n2. **End Semester Examination (ESE)** is conducted for 60 marks with a duration of 2 hours.\n\n3. Three In-Semester Examinations (ISE) will be conducted during each semester, and the average of these three exams will be considered for the assessment (Source 1, course book.pdf, pages 8-9; Source 2, course book.pdf, pages 15-16).",
+        "unique_context_characters": 2700,
+        "sources": [
+          {
+            "source": "course book.pdf",
+            "pages": [
+              8,
+              9
+            ],
+            "chunk_ids": [
+              654,
+              655
+            ]
+          },
+          {
+            "source": "course book.pdf",
+            "pages": [
+              15,
+              16
+            ],
+            "chunk_ids": [
+              674,
+              675
+            ]
+          },
+          {
+            "source": "Sem 6 Scheme.pdf",
+            "pages": [
+              1
+            ],
+            "chunk_ids": [
+              599,
+              600
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q21",
+      "question": "Explain Frequency Division Multiplexing (FDM) in detail, including how it works, its advantages, and its disadvantages.",
+      "expected_answer": "Frequency Division Multiplexing (FDM) is a technique in which the available bandwidth of a single transmission medium is subdivided into several frequency channels. Each frequency channel is assigned to a different device. The input signals are translated into frequency bands using modulation techniques, and a multiplexer combines them to form a composite signal. FDM is mainly used in radio broadcasts and TV networks. Advantages: It is used for analog signals; the process is simple and modulation is easy; a large number of signals can be transmitted simultaneously; and synchronization between sender and receiver is not required. Disadvantages: It is used only when low-speed channels are required; it suffers from crosstalk; a large number of modulators are required; and it requires a high-bandwidth channel.",
+      "baseline": {
+        "answer": "Frequency Division Multiplexing (FDM) is a technique used to transmit multiple signals simultaneously over a single communication medium by assigning each signal a different frequency within the overall bandwidth. \n\n**How it Works:**\nFDM involves the use of a multiplexer at the sender's end to combine multiple signals into a composite signal, which is then transmitted over the medium. At the receiving end, a demultiplexer separates the composite signal back into its original individual signals. This process allows for the efficient use of the available bandwidth.\n\n**Advantages of FDM:**\n1. FDM is simple and easy to modulate (Source 1, NWT chp 4 (1).pdf, p. 2; Source 2, Module 1 (Continue..).pdf, p. 29).\n2. It allows a large number of signals to be sent simultaneously (Source 2, Module 1 (Continue..).pdf, p. 29).\n3. It does not require synchronization between the sender and receiver (Source 2, Module 1 (Continue..).pdf, p. 29).\n4. It is primarily used for analog signals (Source 2, Module 1 (Continue..).pdf, p. 29).\n\n**Disadvantages of FDM:**\n1. FDM cannot utilize the full capacity of the cable (Source 1, NWT chp 4 (1).pdf, p. 2).\n2. It is only suitable for low-speed channels (Source 2, Module 1 (Continue..).pdf, p. 31).\n3. It suffers from crosstalk, which can interfere with the signals (Source 2, Module 1 (Continue..).pdf, p. 31).\n4. A large number of modulators are required (Source 2, Module 1 (Continue..).pdf, p. 31).\n5. It requires a high bandwidth channel (Source 2, Module 1 (Continue..).pdf, p. 31). \n\nIn summary, FDM is a widely used technique in radio broadcasts and TV networks, leveraging frequency allocation to enable multiple transmissions but facing limitations in bandwidth utilization and potential interference.",
+        "unique_context_characters": 1400,
+        "sources": [
+          {
+            "source": "NWT chp 4 (1).pdf",
+            "pages": [
+              2
+            ],
+            "chunk_ids": [
+              962
+            ]
+          },
+          {
+            "source": "Module 1 (Continue..).pdf",
+            "pages": [
+              29,
+              31,
+              32,
+              33
+            ],
+            "chunk_ids": [
+              710,
+              711
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "Frequency Division Multiplexing (FDM) is a technique used to transmit multiple signals simultaneously over a single communication medium by allocating a unique frequency band to each signal. \n\n**How it Works:**\nFDM operates by dividing the available bandwidth of the communication medium into distinct frequency bands, each assigned to a different signal. A multiplexer combines these signals into a composite signal for transmission, and at the receiving end, a demultiplexer separates the signals back into their original forms. This method is commonly used in radio broadcasts and TV networks (Source 2, Filename: Module 1 (Continue..).pdf, Page 29).\n\n**Advantages of FDM:**\n1. The process is simple and easy to modulate (Source 1, Filename: NWT chp 4 (1).pdf, Page 2).\n2. It allows a large number of signals to be sent simultaneously (Source 2, Filename: Module 1 (Continue..).pdf, Page 29).\n3. FDM does not require synchronization between the sender and receiver (Source 2, Filename: Module 1 (Continue..).pdf, Page 29).\n4. It is primarily used for analog signals (Source 2, Filename: Module 1 (Continue..).pdf, Page 29).\n\n**Disadvantages of FDM:**\n1. FDM cannot utilize the full capacity of the cable (Source 1, Filename: NWT chp 4 (1).pdf, Page 2).\n2. There must be a considerable gap between frequency bands to prevent overlap and crosstalk (Source 1, Filename: NWT chp 4 (1).pdf, Page 2; Source 2, Filename: Module 1 (Continue..).pdf, Page 29).\n3. It requires a high bandwidth channel (Source 2, Filename: Module 1 (Continue..).pdf, Page 29).\n4. A large number of modulators are needed (Source 2, Filename: Module 1 (Continue..).pdf, Page 29).\n5. FDM is typically used only when low-speed channels are required (Source 2, Filename: Module 1 (Continue..).pdf, Page 29).\n\nIn summary, FDM is a widely used multiplexing technique that allows for the simultaneous transmission of multiple signals by dividing the available bandwidth into separate frequency bands, each with its own advantages and disadvantages.",
+        "unique_context_characters": 2200,
+        "sources": [
+          {
+            "source": "NWT chp 4 (1).pdf",
+            "pages": [
+              2
+            ],
+            "chunk_ids": [
+              962,
+              963
+            ]
+          },
+          {
+            "source": "Module 1 (Continue..).pdf",
+            "pages": [
+              29,
+              31,
+              32,
+              33
+            ],
+            "chunk_ids": [
+              710,
+              711,
+              712
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q24",
+      "question": "I am confused about flow control in the Data Link Layer. Why is it needed, and how does it stop the sender from overwhelming the receiver?",
+      "expected_answer": "Flow control is a set of procedures that tells the sender how much data it can transmit before overwhelming the receiver. Because the receiving device has limited speed and memory, it must be able to tell the sender to pause transmission temporarily before those limits are reached. A buffer stores the information until it is processed.",
+      "baseline": {
+        "answer": "Flow control in the Data Link Layer is needed to prevent the sender from overwhelming the receiver, which can lead to the receiver's buffer overflowing and frames getting lost. It regulates the amount of data that a sender can transmit before needing to wait for an acknowledgment from the receiver. This ensures that a fast sender does not send data at a rate that exceeds the processing capability of a slower receiver (Source 2, Module 2 (1) (1).pdf, pages 13-14).\n\nThe flow control mechanism can be broadly classified into two categories, which help manage the flow of frames between the sender and receiver (Source 2, Module 2 (1) (1).pdf, pages 13-14).",
+        "unique_context_characters": 1500,
+        "sources": [
+          {
+            "source": "Module 2 (1) (1).pdf",
+            "pages": [
+              5,
+              6
+            ],
+            "chunk_ids": [
+              1101
+            ]
+          },
+          {
+            "source": "Module 2 (1) (1).pdf",
+            "pages": [
+              13,
+              14
+            ],
+            "chunk_ids": [
+              1108
+            ]
+          },
+          {
+            "source": "Module 2 (2).pdf",
+            "pages": [
+              4,
+              5
+            ],
+            "chunk_ids": [
+              799
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "Flow control in the Data Link Layer is needed to prevent the sender from overwhelming the receiver, which can lead to the receiver's buffer overflowing and frames getting lost. It regulates the amount of data that a sender can transmit before waiting for an acknowledgment from the receiver (Source 2, Module 2 (1) (1).pdf, pages 13-14).\n\nThere are two main approaches to flow control:\n\n1. **Feedback-based Flow Control**: In this method, the sender sends frames only after receiving acknowledgments from the receiver. This ensures that the sender does not send more data than the receiver can handle (Source 2, Module 2 (1) (1).pdf, page 13).\n\n2. **Rate-based Flow Control**: This approach restricts the rate of data transmission without requiring acknowledgments from the receiver. It is typically used in higher layers like the network and transport layers (Source 2, Module 2 (1) (1).pdf, page 14).\n\nOverall, flow control mechanisms are essential for maintaining efficient communication between nodes in a network.",
+        "unique_context_characters": 2700,
+        "sources": [
+          {
+            "source": "Module 2 (1) (1).pdf",
+            "pages": [
+              5,
+              6,
+              7
+            ],
+            "chunk_ids": [
+              1101,
+              1102
+            ]
+          },
+          {
+            "source": "Module 2 (1) (1).pdf",
+            "pages": [
+              13,
+              14,
+              16,
+              17
+            ],
+            "chunk_ids": [
+              1108,
+              1109
+            ]
+          },
+          {
+            "source": "Module 2 (2).pdf",
+            "pages": [
+              4,
+              5,
+              6
+            ],
+            "chunk_ids": [
+              799,
+              800
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q25",
+      "question": "Can you explain how the Sliding Window method works? In particular, how does the sender window change as frames are sent and acknowledgements arrive, and what happens when the window size is 7, frames 0 through 4 are sent, and ACK 4 arrives?",
+      "expected_answer": "Sliding Window is a flow-control method that allows the sender to transmit several frames before receiving an acknowledgement. The sender and receiver maintain windows that set the upper limit on the number of frames that can be sent before acknowledgement, and one ACK can acknowledge multiple frames. Frames are numbered modulo n, and an ACK identifies the next frame the receiver expects. As the sender transmits frames, the left boundary of its window moves inward and the window shrinks. When an ACK arrives, the sender window expands by the number of acknowledged frames. In the example, after frames 0 through 4 have been sent with no acknowledgement, a window of size 7 contains frames 5 and 6. When ACK 4 arrives, it indicates that frames 0 through 3 were received undamaged; the sender window then expands to contain six frames: 5, 6, 7, 0, 1, and 2.",
+      "baseline": {
+        "answer": "The Sliding Window method is a flow control technique that allows a sender to transmit multiple frames before receiving an acknowledgment (ACK). Here’s how it works:\n\n1. **Sender Window Changes**: The sender can send several frames (up to the window size) without waiting for an acknowledgment. The sender window holds the frames that have been sent but not yet acknowledged. For example, if the window size is \\( w \\) and three frames are sent, the number of frames left in the sender window is \\( w - 3 \\) (Source 2, Module 2 (2).pdf, page 32).\n\n2. **Acknowledgment and Window Expansion**: Once an ACK is received, the sender window expands to include the number of frames acknowledged. For instance, if the window size is 7 and frames 0 through 4 are sent, the sender window initially contains frames 5 and 6 (since 0-4 are sent). When ACK 4 arrives, indicating that frames 0 through 3 have been received successfully, the sender window expands to include the next four frames. Thus, the sender window will now contain frames 5, 6, 7, 0, and 1, effectively allowing the sender to continue transmitting (Source 2, Module 2 (2).pdf, pages 32-33). \n\nIn summary, the Sliding Window method allows efficient use of the communication channel by enabling multiple frames to be sent before waiting for acknowledgments, and the sender window adjusts based on the frames sent and the acknowledgments received.",
+        "unique_context_characters": 1400,
+        "sources": [
+          {
+            "source": "Module 2 (2).pdf",
+            "pages": [
+              22
+            ],
+            "chunk_ids": [
+              816
+            ]
+          },
+          {
+            "source": "Module 2 (2).pdf",
+            "pages": [
+              32,
+              33,
+              34
+            ],
+            "chunk_ids": [
+              820,
+              821
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "The Sliding Window method is a flow control technique that allows a sender to transmit multiple frames before receiving an acknowledgment (ACK). Here’s how it works:\n\n1. **Sender Window**: The sender can send several frames (up to the window size) without waiting for an acknowledgment. The window size is denoted as 'w', and frames are numbered in a modulo-n fashion (from 0 to n-1).\n\n2. **Sending Frames**: If the size of the window is 'w' and three frames are sent, the number of frames left in the sender window is calculated as \\( w - 3 \\).\n\n3. **Receiving ACKs**: Once an ACK arrives, the sender window expands to include the number of frames acknowledged. For example, if the window size is 7 and frames 0 through 4 have been sent without receiving an acknowledgment, the sender window will contain frames 5 and 6 (i.e., \\( w - 3 = 7 - 3 = 4 \\) frames sent, leaving 2 frames in the window).\n\n4. **Example with ACK 4**: When ACK 4 arrives, it indicates that frames 0 through 3 have been received successfully. The sender window then expands to include the next four frames. Therefore, the sender window will now contain frames 5, 6, 7, and wrap around to include frames 0 and 1 (i.e., the sender window will contain frames 5, 6, 7, 0, 1) (Source 2, Module 2 (2).pdf, pages 32-33). \n\nIn summary, the sender window changes dynamically based on the frames sent and the acknowledgments received, allowing for efficient utilization of the communication channel.",
+        "unique_context_characters": 2200,
+        "sources": [
+          {
+            "source": "Module 2 (2).pdf",
+            "pages": [
+              22,
+              23,
+              31
+            ],
+            "chunk_ids": [
+              816,
+              817
+            ]
+          },
+          {
+            "source": "Module 2 (2).pdf",
+            "pages": [
+              32,
+              33,
+              34,
+              35
+            ],
+            "chunk_ids": [
+              820,
+              821,
+              822
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q26",
+      "question": "I'm revising session tracking in Java Servlets. What are the advantages and disadvantages of using URL rewriting?",
+      "expected_answer": "URL rewriting is a session-tracking technique in which the session ID is appended to the URL as a query parameter, allowing the server to identify the client session. Advantages: it works even when cookies are disabled, is simple to implement, does not require JavaScript, and can be useful for bookmarking or sharing links. Disadvantages: it exposes data in the URL and is therefore less secure, is limited to small amounts of data, makes URLs longer and less readable, and requires parameters to be appended manually to every link.",
+      "baseline": {
+        "answer": "The advantages and disadvantages of using URL rewriting in Java Servlets are as follows:\n\n**Advantages:**\n1. Works even when cookies are disabled.\n2. Simple to implement.\n3. Doesn’t require JavaScript.\n4. Useful for bookmarking or sharing links.\n\n**Disadvantages:**\n1. Exposes data in the URL, making it less secure.\n2. Limited to small data only.\n3. URLs become long and less readable.\n4. Requires manual effort to append parameters to every link.\n\n(Source: NWT chp 6 (1).pdf, pages 11-12)",
+        "unique_context_characters": 1400,
+        "sources": [
+          {
+            "source": "NWT chp 6 (1).pdf",
+            "pages": [
+              11
+            ],
+            "chunk_ids": [
+              938,
+              939
+            ]
+          },
+          {
+            "source": "NWT chp 6 (1).pdf",
+            "pages": [
+              11,
+              12
+            ],
+            "chunk_ids": [
+              942
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "The advantages and disadvantages of using URL rewriting in Java Servlets are as follows:\n\n**Advantages:**\n1. Works even when cookies are disabled.\n2. Simple to implement.\n3. Doesn’t require JavaScript.\n4. Useful for bookmarking or sharing links (Source 2, NWT chp 6 (1).pdf, page 12).\n\n**Disadvantages:**\n1. Exposes data in the URL, making it less secure.\n2. Limited to small data only.\n3. URLs can become long and less readable.\n4. Requires manual effort to append parameters to every link (Source 2, NWT chp 6 (1).pdf, page 12).",
+        "unique_context_characters": 2200,
+        "sources": [
+          {
+            "source": "NWT chp 6 (1).pdf",
+            "pages": [
+              11
+            ],
+            "chunk_ids": [
+              938,
+              939,
+              940
+            ]
+          },
+          {
+            "source": "NWT chp 6 (1).pdf",
+            "pages": [
+              11,
+              12
+            ],
+            "chunk_ids": [
+              942,
+              943
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q27",
+      "question": "I'm trying to understand what happens when I use Telnet to access another computer. Can you walk me through how it works, from the client connecting and sending my typed commands to the remote application receiving them, and explain what NVT does?",
+      "expected_answer": "Telnet works on a client-server model. The Telnet client first sends a connection request to the Telnet server. After the connection is established, the client can send commands and the server processes them and responds. When the user types on the local computer, the local operating system accepts the characters. The Telnet client converts them into Network Virtual Terminal (NVT) characters and sends them through the local TCP/IP stack to the remote computer. The remote Telnet server converts the NVT characters into a format understood by the remote computer. The remote operating system receives the characters through a pseudo-terminal driver and passes them to the appropriate application. NVT provides a common terminal representation shared by different types of real terminals, enabling communication compatibility across terminals with different operating systems.",
+      "baseline": {
+        "answer": "When you use Telnet to access another computer, the process involves several steps:\n\n1. **Client-Server Interaction**: The Telnet client on your local computer initiates the connection to the remote computer, which acts as the Telnet server.\n\n2. **Character Input**: As you type commands on your local computer, the Telnet client transforms these characters into a universal character set known as Network Virtual Terminal (NVT) characters.\n\n3. **Transmission**: These NVT characters are sent through the Internet using the local TCP/IP protocol stack to the remote computer.\n\n4. **Character Conversion**: Upon receiving the NVT characters, the remote Telnet server converts them into a format that the remote computer can understand.\n\n5. **Application Interaction**: The remote operating system receives these characters from a pseudo-terminal driver and passes them to the appropriate application program for processing (Source 1, NWT chp 4 (1).pdf, p. 19; Source 2, NWT chp 4 (1).pdf, p. 20).\n\n**Network Virtual Terminal (NVT)**: NVT serves as a virtual terminal in Telnet that provides a common structure shared by different types of real terminals. It ensures communication compatibility between various terminals that may be running different operating systems (Source 2, NWT chp 4 (1).pdf, p. 20).",
+        "unique_context_characters": 1400,
+        "sources": [
+          {
+            "source": "NWT chp 4 (1).pdf",
+            "pages": [
+              19
+            ],
+            "chunk_ids": [
+              1064
+            ]
+          },
+          {
+            "source": "NWT chp 4 (1).pdf",
+            "pages": [
+              19,
+              20
+            ],
+            "chunk_ids": [
+              1066,
+              1067
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "When you use Telnet to access another computer, the process involves several steps:\n\n1. **Client-Server Interaction**: The Telnet client on your local computer initiates the connection by sending requests to the Telnet server on the remote computer. Once the connection is established, you can send commands to the server.\n\n2. **Character Flow**:\n   - When you type on your local computer, the local operating system accepts the characters.\n   - The Telnet client then transforms these characters into a universal character set known as Network Virtual Terminal (NVT) characters.\n   - These NVT characters travel through the Internet to the remote computer via the local TCP/IP protocol stack.\n   - The remote Telnet server converts these characters into a format that the remote computer can understand.\n   - Finally, the remote operating system receives the characters from a pseudo-terminal driver and passes them to the appropriate application program (NWT chp 4 (1).pdf, pages 19-20).\n\n3. **Role of NVT**: The Network Virtual Terminal (NVT) acts as a virtual terminal in Telnet, providing a common structure that ensures communication compatibility between different types of real terminals with various operating systems (NWT chp 4 (1).pdf, pages 19-20).\n\nThis process allows you to interact with the remote computer as if you were directly using it, despite potential differences in operating systems.",
+        "unique_context_characters": 2100,
+        "sources": [
+          {
+            "source": "NWT chp 4 (1).pdf",
+            "pages": [
+              19,
+              20
+            ],
+            "chunk_ids": [
+              1064,
+              1065,
+              1066,
+              1067,
+              1068
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q30",
+      "question": "I keep mixing up the two types of services offered by the Network Layer. Based on whether a connection is established, what are the two service types?",
+      "expected_answer": "The two types are connectionless service and connection-oriented service.",
+      "baseline": {
+        "answer": "The two types of services offered by the Network Layer based on whether a connection is established are:\n\n1. Connectionless service\n2. Connection-oriented service\n\nThis information is sourced from Unit 3 Network_Layer.pdf, page 4 (SOURCE 1).",
+        "unique_context_characters": 1400,
+        "sources": [
+          {
+            "source": "Unit 3 Network_Layer.pdf",
+            "pages": [
+              4,
+              5,
+              6
+            ],
+            "chunk_ids": [
+              1136,
+              1137
+            ]
+          },
+          {
+            "source": "Unit 3 Network_Layer.pdf",
+            "pages": [
+              40,
+              41
+            ],
+            "chunk_ids": [
+              1158
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "The two types of services offered by the Network Layer based on whether a connection is established are:\n\n1. Connectionless service\n2. Connection-oriented service\n\n(Source: Unit 3 Network_Layer.pdf, Page 4)",
+        "unique_context_characters": 2200,
+        "sources": [
+          {
+            "source": "Unit 3 Network_Layer.pdf",
+            "pages": [
+              4,
+              5,
+              6,
+              7
+            ],
+            "chunk_ids": [
+              1136,
+              1137,
+              1138
+            ]
+          },
+          {
+            "source": "Unit 3 Network_Layer.pdf",
+            "pages": [
+              40,
+              41,
+              42
+            ],
+            "chunk_ids": [
+              1158,
+              1159
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "question_id": "Q32",
+      "question": "I'm revising network topologies for my exam. What are the advantages and disadvantages of Tree Topology?",
+      "expected_answer": "Advantages: Tree topology supports broadband transmission over long distances; it is easy to expand by adding devices; it is easy to manage because the network is divided into manageable star-network segments; error detection and correction are easy; failure of one station does not affect the entire network; and individual segments use point-to-point wiring. Disadvantages: The devices required for broadband transmission are costly, and the topology depends on the main bus cable, so failure of that cable can damage the overall network.",
+      "baseline": {
+        "answer": "**Advantages of Tree Topology:**\n1. Support for broadband transmission: Tree topology is mainly used to provide broadband transmission, allowing signals to be sent over long distances without significant attenuation.\n2. Easily expandable: New devices can be added to the existing network, making tree topology easily expandable.\n3. Easily manageable: The network is divided into segments known as star networks, which can be easily managed and maintained.\n4. Error detection: Error detection and correction are straightforward in a tree topology (Source 1, NWT_01.pdf, pages 56-57).\n\n**Disadvantages of Tree Topology:**\nThe information regarding the disadvantages of tree topology is unavailable in the provided source.",
+        "unique_context_characters": 1300,
+        "sources": [
+          {
+            "source": "NWT_01.pdf",
+            "pages": [
+              56,
+              57,
+              59
+            ],
+            "chunk_ids": [
+              1228,
+              1229,
+              1230
+            ]
+          }
+        ]
+      },
+      "expanded": {
+        "answer": "The advantages and disadvantages of Tree Topology are as follows:\n\n**Advantages:**\n1. Support for broadband transmission: Tree topology is mainly used to provide broadband transmission, allowing signals to be sent over long distances without being attenuated.\n2. Easily expandable: New devices can be added to the existing network, making tree topology easily expandable.\n3. Easily manageable: The network is divided into segments known as star networks, which can be easily managed and maintained.\n4. Error detection: Error detection and correction are straightforward in a tree topology.\n5. Limited failure: A breakdown in one station does not affect the entire network.\n6. Point-to-point wiring: It has point-to-point wiring for individual segments.\n\n**Disadvantages:**\n1. High cost: Devices required for broadband transmission are very costly.\n2. Failure: The topology mainly relies on a main bus cable, and failure in this cable can damage the overall network (Source 1, NWT_01.pdf, pages 56-57).",
+        "unique_context_characters": 1700,
+        "sources": [
+          {
+            "source": "NWT_01.pdf",
+            "pages": [
+              56,
+              57,
+              59,
+              60,
+              61
+            ],
+            "chunk_ids": [
+              1228,
+              1229,
+              1230,
+              1231
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}
