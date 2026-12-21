@@ -79,6 +79,22 @@ def fetch_neighbor_candidates(top_chunks):
 
     found = {}
 
+    for row in rows:
+        key = (row[1], row[5])
+
+        found[key] = {
+            "id": row[0],
+            "document_id": row[1],
+            "source": row[2],
+            "text": row[3],
+            "page_numbers": row[4],
+            "start_offset": row[5],
+            "end_offset": row[6],
+            "neighbor_links": targets[key],
+        }
+
+    return found
+
 
 def select_neighbors(base_chunks, candidates, seed_count, mode):
     """Select symmetric or forward-only neighbors for the chosen seeds."""
@@ -116,26 +132,25 @@ def select_neighbors(base_chunks, candidates, seed_count, mode):
 
 
 def matched_budget_control(ranked_chunks, target_characters):
+    """Select the largest plain top-k prefix within the character budget."""
+    best_k = 0
+    best_chunks = []
+    best_characters = 0
 
     for k in range(1, len(ranked_chunks) + 1):
         prefix = ranked_chunks[:k]
         characters = unique_characters(prefix)
 
-        candidate = (
-            abs(characters - target_characters),
-            characters > target_characters,
-            k,
-            prefix,
-            characters,
-        )
+        if characters <= target_characters:
+            best_k = k
+            best_chunks = prefix
+            best_characters = characters
 
-        if best is None or candidate[:3] < best[:3]:
-            best = candidate
+    available_characters = unique_characters(ranked_chunks)
 
-    if best is None:
-        return 0, [], 0
+    budget_unreachable = available_characters < target_characters
 
-    return best[2], best[3], best[4]
+    return best_k, best_chunks, best_characters, budget_unreachable
 
 
 def chunk_inspection_data(chunks):
@@ -238,9 +253,8 @@ def main():
             base_chars = unique_characters(base_chunks)
             expanded_chars = unique_characters(expanded_chunks)
 
-            control_k, control_chunks, control_chars = matched_budget_control(
-                ranked_chunks,
-                expanded_chars,
+            control_k, control_chunks, control_chars, budget_unreachable = (
+                matched_budget_control(ranked_chunks, expanded_chars)
             )
 
             control_state = assess_question_at_k(question, control_chunks)
@@ -260,6 +274,8 @@ def main():
                 "matched_control_unique_characters": control_chars,
                 "control_budget_difference": control_chars - expanded_chars,
                 "added_chunk_count": len(neighbors),
+                "control_budget_unreachable": budget_unreachable,
+                "control_budget_shortfall": max(0, expanded_chars - control_chars),
             }
 
             # Preserve supporting evidence and neighbor text for manual inspection.
@@ -382,8 +398,11 @@ def main():
     for label, summary in sweep_summary.items():
         print(
             f"{label}: "
-            f"expanded={summary['expanded_complete_hits']}/{count}, "
-            f"matched-budget plain={summary['matched_budget_plain_complete_hits']}/{count}, "
+            f"expanded={summary['expanded_complete_hits']}/"
+            f"{summary['question_count']}, "
+            f"matched-budget plain="
+            f"{summary['matched_budget_plain_complete_hits']}/"
+            f"{summary['question_count']}, "
             f"mean added unique chars="
             f"{summary['mean_added_unique_characters']:.0f}"
         )
