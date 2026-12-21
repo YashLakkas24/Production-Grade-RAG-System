@@ -401,17 +401,18 @@ def print_manifest_summary(manifest: dict) -> None:
 
 
 def main():
-
-    # def parse_args():
     parser = argparse.ArgumentParser(
         description="Generate or verify the corpus manifest."
     )
+
     modes = parser.add_mutually_exclusive_group()
+
     modes.add_argument(
         "--check",
         action="store_true",
         help="Verify current corpus against existing manifest",
     )
+
     modes.add_argument(
         "--force",
         action="store_true",
@@ -419,6 +420,8 @@ def main():
     )
 
     args = parser.parse_args()
+
+    # CHECK MODE: never writes or modifies the manifest.
     if args.check:
         try:
             existing = load_existing_manifest()
@@ -437,7 +440,6 @@ def main():
                     print(f"- {difference}")
 
                 print("\nThe frozen manifest was NOT modified.")
-
                 return 1
 
             print("\n[PASS] Corpus matches the frozen manifest.")
@@ -453,43 +455,13 @@ def main():
             )
             return 1
 
-    manifest = generate_manifest()
-
-    MANIFEST_PATH.parent.mkdir(
-        parents=True,
-        exist_ok=True,
-    )
-
-    with open(MANIFEST_PATH, "w", encoding="utf-8") as file:
-        json.dump(
-            manifest,
-            file,
-            indent=2,
-            ensure_ascii=False,
-        )
-        file.write("\n")
-
-    total_chunks = sum(document["chunk_count"] for document in manifest["documents"])
-
-    print("\nManifest generated successfully.")
-    print(f"Output: {MANIFEST_PATH}")
-    print(f"Corpus version: {manifest['corpus_version']}")
-    print(f"Documents: {len(manifest['documents'])}")
-    print(f"Total chunks: {total_chunks}")
-    print(f"Freeze date: {manifest['freeze_date']}")
-    print(
-        "Git working tree dirty:",
-        manifest["git_working_tree_dirty"],
-    )
-
-    # GENERATION MODE
-    # ----------------------------------------------
-
+    # SAFETY CHECK: reject accidental overwrite BEFORE generation.
     if MANIFEST_PATH.exists() and not args.force:
         print("[REFUSED] Manifest already exists.")
         print("Use --check to validate or --force to regenerate.")
         return 1
 
+    # GENERATION MODE.
     try:
         manifest = generate_manifest()
 
@@ -501,12 +473,10 @@ def main():
         return 0
 
     except Exception as exc:
-
         print(
             f"\n[ERROR] Manifest generation failed: {exc}",
             file=sys.stderr,
         )
-
         return 1
 
 
