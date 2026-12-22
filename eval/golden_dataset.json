@@ -504,26 +504,26 @@
         {
           "evidence_id": "Q07-E1",
           "document_id": 8,
+          "filename": "sem VI Syllabus updated (1).pdf",
           "pdf_page": 1,
           "section": "Semester VI > Academic and Research > Course Description table",
-          "evidence_text": "1 HCMC-601 Work Place Mental Health 2 - - 2 2 10 10 30 - 25 75 \n2 PCC-AIDS601 Software Engineering 3 - 2 5 4 20 20 60 25 25 150 \n3 PCC-AIDS602 Deep Learning 3 - 2 5 4 20 20 60 25 25 150 \n4 PEC- AIDS601X Professional Elective-I 3 - - 3 3 20 20 60 - 25 125 \n5 OEC-601X Open Elective-I 3 - - 3 3 20 20 60 - 25        125",
-          "filename": "sem VI Syllabus updated (1).pdf"
+          "evidence_text": "1 HCMC-601 Work Place Mental Health 2 - - 2 2 10 10 30 - 25 75 \n2 PCC-AIDS601 Software Engineering 3 - 2 5 4 20 20 60 25 25 150 \n3 PCC-AIDS602 Deep Learning 3 - 2 5 4 20 20 60 25 25 150 \n4 PEC- AIDS601X Professional Elective-I 3 - - 3 3 20 20 60 - 25 125 \n5 OEC-601X Open Elective-I"
         },
         {
           "evidence_id": "Q07-E2",
           "document_id": 8,
+          "filename": "sem VI Syllabus updated (1).pdf",
           "pdf_page": 2,
           "section": "Semester VI > Open Elective-I > Interdisciplinary Offerings",
-          "evidence_text": "List of Courses- Open Electives-I (Interdisciplinary Offerings) \n SEM-VI  Emerging Technologies \n OPEN ELECTIVE I To be conducted by dept. for other dept. students (e.g. Not for COMP/IT background students if completed as a core or PE course) \nSr.No Course Code- OEC601X \n(Dept. Name) \nCourse name \n1 COMP Basics of Social Network Analysis (SNA) \n2 IT Basics of Robotic Process Automation (RPA) \n3 EXTC Fundamentals of Communication Engineering \n4 E&CS    Introduction to Eco-design of Sustainable Electronic Products \n5 CIVIL Fundamentals of Development Engineering \n6 MECH Introduction to Industry 4.0 \n7 AI&DS Introduction to Artificial Intelligence and Data Science  \n8 IOT Introduction to IoT Applications \n9 AIML Introduction to Blockchain \n10 CS&E Basics of Cyber Security and Laws \n11 MME Introduction to Robotics \n12 EH&S English for Competitive Exams",
-          "filename": "sem VI Syllabus updated (1).pdf"
+          "evidence_text": "List of Courses- Open Electives-I (Interdisciplinary Offerings) \n SEM-VI  Emerging Technologies \n OPEN ELECTIVE I To be conducted by dept. for other dept. students (e.g. Not for COMP/IT background students if completed as a core or PE course) \nSr.No Course Code- OEC601X \n(Dept. Name) \nCourse name \n1 COMP Basics of Social Network Analysis (SNA) \n2 IT Basics of Robotic Process Automation (RPA) \n3 EXTC Fundamentals of Communication Engineering \n4 E&CS    Introduction to Eco-design of Sustainable Electronic Products \n5 CIVIL Fundamentals of Development Engineering \n6 MECH Introduction to Industry 4.0 \n7 AI&DS Introduction to Artificial Intelligence and Data Science  \n8 IOT Introduction to IoT Applications \n9 AIML Introduction to Blockchain \n10 CS&E Basics of Cyber Security and Laws \n11 MME Introduction to Robotics \n12 EH&S English for Competitive Exams"
         },
         {
           "evidence_id": "Q07-E3",
           "document_id": 8,
+          "filename": "sem VI Syllabus updated (1).pdf",
           "pdf_page": 2,
           "section": "Semester VI > Professional Elective-I",
-          "evidence_text": "PROFESSIONAL ELECTIVE I \nCourse Code Course name Sector \nPEC-AIDS6011 Augmented & Virtual Reality 1 \nPEC-AIDS6012   Conversational AI 2 \nPEC-AIDS6013 Security in Data Science and AI  3 \nPEC-AIDS6014 User Experience Design 4 \nPEC-AIDS6015 Reinforcement Learning 5",
-          "filename": "sem VI Syllabus updated (1).pdf"
+          "evidence_text": "PROFESSIONAL ELECTIVE I \nCourse Code Course name Sector \nPEC-AIDS6011 Augmented & Virtual Reality 1 \nPEC-AIDS6012   Conversational AI 2 \nPEC-AIDS6013 Security in Data Science and AI  3 \nPEC-AIDS6014 User Experience Design  4 \nPEC-AIDS6015 Reinforcement Learning  5"
         }
       ],
       "retrieval_expectation": {
@@ -1012,54 +1012,89 @@
     {
       "question_id": "Q21",
       "split": "dev",
-      "category_id": 2,
-      "category": "multiple_passages_same_pdf",
+      "category_id": 3,
+      "category": "passages_across_multiple_pdfs",
       "question": "Explain Frequency Division Multiplexing (FDM) in detail, including how it works, its advantages, and its disadvantages.",
-      "expected_answer": "Frequency Division Multiplexing (FDM) is a technique in which the available bandwidth of a single transmission medium is subdivided into several frequency channels. Each frequency channel is assigned to a different device. The input signals are translated into frequency bands using modulation techniques, and a multiplexer combines them to form a composite signal. FDM is mainly used in radio broadcasts and TV networks. Advantages: It is used for analog signals; the process is simple and modulation is easy; a large number of signals can be transmitted simultaneously; and synchronization between sender and receiver is not required. Disadvantages: It is used only when low-speed channels are required; it suffers from crosstalk; a large number of modulators are required; and it requires a high-bandwidth channel.",
+      "expected_answer": "Frequency Division Multiplexing (FDM) is a technique in which the available bandwidth of a single transmission medium is subdivided into several frequency channels. Each frequency channel is assigned to a different device or user, and each user has exclusive access to that channel. The input signals are translated into frequency bands using modulation techniques. Each signal is modulated onto a different carrier frequency, and the carrier frequencies are separated by guard bands. A multiplexer combines the signals to form a composite signal for transmission over the shared medium, while a demultiplexer separates the multiplexed signals at the receiving end. All signals are transmitted simultaneously, each using a different frequency. FDM is mainly used in radio broadcasts and TV networks, and can carry multiple video channels on a single cable. Advantages: FDM is used for analog signals; its process is simple and modulation is easy; a large number of signals can be transmitted simultaneously; synchronization between sender and receiver is not required; and a corresponding multiplexer or demultiplexer separates the multiplexed signals. Disadvantages: FDM requires a high-bandwidth channel and a large number of modulators; the notes describe it as suitable only when low-speed channels are required; it can suffer from crosstalk; it cannot utilize the full capacity of the cable; and frequency bands must not overlap. A considerable gap must be maintained between frequency bands to prevent signals from one band affecting signals in another. The notes also state that analog signaling is more susceptible to noise.",
       "answerable": true,
-      "evidence_mode": "all",
+      "evidence_mode": "complete_any_one_evidence_group",
       "evidence": [
         {
           "evidence_id": "Q21-E1",
+          "evidence_group_id": "Q21-G-MODULE1",
           "document_id": 16,
           "filename": "Module 1 (Continue..).pdf",
           "pdf_page": 28,
           "section": "Physical Layer > Frequency-division Multiplexing (FDM) > Definition",
+          "evidence_role": "FDM definition",
           "evidence_text": "Frequency-division Multiplexing (FDM)\n Frequency Division Multiplexing is a technique in which the available bandwidth of a single \ntransmission medium is subdivided into several channels."
         },
         {
           "evidence_id": "Q21-E2",
+          "evidence_group_id": "Q21-G-MODULE1",
           "document_id": 16,
           "filename": "Module 1 (Continue..).pdf",
           "pdf_page": 29,
           "section": "Physical Layer > Frequency-division Multiplexing (FDM) > Channel allocation and operation",
+          "evidence_role": "Channel allocation and working of FDM",
           "evidence_text": "•In the above diagram, a single transmission medium is subdivided into several frequency \nchannels, and each frequency channel is given to different devices. \n•Device 1 has a frequency channel of range from 1 to 5.\n•The input signals are translated into frequency bands by using modulation techniques, and they \nare combined by a multiplexer to form a composite signal.\n•FDM is mainly used in radio broadcasts and TV networks."
         },
         {
           "evidence_id": "Q21-E3",
+          "evidence_group_id": "Q21-G-MODULE1",
           "document_id": 16,
           "filename": "Module 1 (Continue..).pdf",
           "pdf_page": 31,
           "section": "Physical Layer > Frequency-division Multiplexing (FDM) > Advantages",
+          "evidence_role": "Advantages of FDM",
           "evidence_text": "Advantages Of FDM:\n•FDM is used for analog signals.\n•FDM process is very simple and easy modulation.\n•A Large number of signals can be sent through an FDM simultaneously.\n•It does not require any synchronization between sender and receiver."
         },
         {
           "evidence_id": "Q21-E4",
+          "evidence_group_id": "Q21-G-MODULE1",
           "document_id": 16,
           "filename": "Module 1 (Continue..).pdf",
           "pdf_page": 32,
           "section": "Physical Layer > Frequency-division Multiplexing (FDM) > Disadvantages",
+          "evidence_role": "Disadvantages of FDM",
           "evidence_text": "Disadvantages Of FDM:\n•FDM technique is used only when low-speed channels are required.\n•It suffers the problem of crosstalk.\n•A Large number of modulators are required.\n•It requires a high bandwidth channel."
+        },
+        {
+          "evidence_id": "Q21-E5",
+          "evidence_group_id": "Q21-G-NWT-CHP4",
+          "document_id": 21,
+          "filename": "NWT chp 4 (1).pdf",
+          "pdf_page": 2,
+          "section": "Module 4 > Multiplexing > Frequency Division Multiplexing (FDM) > Working and channel allocation",
+          "evidence_role": "Frequency allocation, carrier frequencies, guard bands and simultaneous transmission",
+          "evidence_text": "The frequency spectrum is divided among the logical channels and each user has exclusive access to his channel. It sends signals in several distinct frequency ranges and carries multiple video channels on a single cable. Each signal is modulated onto a different carrier frequency and carrier frequencies are separated by guard bands. The bandwidth of the transmission medium exceeds the required bandwidth of all the signals. Usually, for frequency division multiplexing analog signalling is used in order to transmit the signals, i.e. more susceptible to noise. Assignment of non-overlapping frequency ranges to each user or signal on a medium. Thus, all signals are transmitted at the same time, each using different frequencies.\n\nThe multiplexer is attached to the high-speed communication line. The frequency spectrum is divided up among the logical channels where each user hangs onto a particular frequency. The radio spectrum is an example of the media and the mechanism for extracting information from the medium."
+        },
+        {
+          "evidence_id": "Q21-E6",
+          "evidence_group_id": "Q21-G-NWT-CHP4",
+          "document_id": 21,
+          "filename": "NWT chp 4 (1).pdf",
+          "pdf_page": 2,
+          "section": "Module 4 > Multiplexing > Frequency Division Multiplexing (FDM) > Advantages",
+          "evidence_role": "Advantages of FDM",
+          "evidence_text": "Advantages of FDM\n        • The process is simple and easy to modulate.\n        • A corresponding multiplexer or de-multiplexer is on the end of the high-speed line and\n             separates the multiplexed signals.\n        • For frequency division multiplexing analog signaling is used in order to transmit the signals."
+        },
+        {
+          "evidence_id": "Q21-E7",
+          "evidence_group_id": "Q21-G-NWT-CHP4",
+          "document_id": 21,
+          "filename": "NWT chp 4 (1).pdf",
+          "pdf_page": 2,
+          "section": "Module 4 > Multiplexing > Frequency Division Multiplexing (FDM) > Disadvantages",
+          "evidence_role": "Disadvantages of FDM",
+          "evidence_text": "Disadvantages of FDM\n        • One problem with FDM is that it cannot utilize the full capacity of the cable. •\n        It is important that the frequency bands do not overlap.\n        • There must be a considerable gap between the frequency bands in order to ensure that signals\n             from one band do not affect signals in another band."
         }
       ],
       "retrieval_expectation": {
-        "document_count": 1,
-        "passage_count": 4,
-        "required_passage_groups": [
-          "definition_and_operation",
-          "advantages",
-          "disadvantages"
-        ],
+        "document_count": 2,
+        "passage_count": 7,
+        "valid_evidence_groups": 2,
+        "minimum_sufficient_evidence_groups": 1,
         "chunk_count": "runtime_dependent"
       }
     },
@@ -1256,10 +1291,10 @@
     {
       "question_id": "Q24",
       "split": "dev",
-      "category_id": 1,
-      "category": "single_passage_single_pdf",
+      "category_id": null,
+      "category": "multi_passage_multi_pdf",
       "question": "I am confused about flow control in the Data Link Layer. Why is it needed, and how does it stop the sender from overwhelming the receiver?",
-      "expected_answer": "Flow control is a set of procedures that tells the sender how much data it can transmit before overwhelming the receiver. Because the receiving device has limited speed and memory, it must be able to tell the sender to pause transmission temporarily before those limits are reached. A buffer stores the information until it is processed.",
+      "expected_answer": "Flow control regulates how much data a sender can transmit so that a fast sender does not overwhelm a slower receiver. Without flow control, the receiver may receive frames faster than it can process them, causing its buffer to overflow and frames to be lost. Because the receiving device has limited speed and memory, it must be able to inform the sender to pause transmission temporarily before those limits are reached. At the Data Link Layer, the sender also restricts how many frames it sends before waiting for an acknowledgement. A buffer stores information until it is processed.",
       "answerable": true,
       "evidence_mode": "all",
       "evidence": [
@@ -1269,14 +1304,31 @@
           "filename": "Module 2 (2).pdf",
           "pdf_page": 19,
           "section": "Module 2: Data Link Control > Flow Control",
-          "evidence_text": "Flow Control\n•It is a set of procedures that tells the sender how much data it can transmit before the data \noverwhelms the receiver.\n•The receiving device has limited speed and limited memory to store the data. \n•Therefore, the receiving device must be able to inform the sending device to stop the transmission \ntemporarily before the limits are reached.\n•It requires a buffer, a block of memory for storing the information until they are processed."
+          "evidence_text": "Flow Control\n•It is a set of procedures that tells the sender how much data it can transmit before the data\n overwhelms the receiver.\n•The receiving device has limited speed and limited memory to store the data.\n•Therefore, the receiving device must be able to inform the sending device to stop the transmission\n temporarily before the limits are reached.\n•It requires a buffer, a block of memory for storing the information until they are processed."
+        },
+        {
+          "evidence_id": "Q24-E2",
+          "document_id": 19,
+          "filename": "Module 2 (2).pdf",
+          "pdf_page": 4,
+          "section": "Module 2: Data Link Control > Services of Data Link Layer > Flow Control",
+          "evidence_text": "Flow control: A receiving node can receive the frames at a faster rate than it can process the frame. Without flow control, the receiver's buffer can overflow, and frames can get lost. To overcome this problem, the data link layer uses flow control to prevent the sending node on one side of the link from overwhelming the receiving node on another side of the link."
+        },
+        {
+          "evidence_id": "Q24-E3",
+          "document_id": 22,
+          "filename": "Module 2 (1) (1).pdf",
+          "pdf_page": 13,
+          "section": "Data Link Layer > Flow Control",
+          "evidence_text": "Flow Control\n• Flow control is a technique that allows two stations working at\n  different speeds to communicate with each other.\n• It is a set of measures taken to regulate the amount of data that a\n  sender sends so that a fast sender does not overwhelm a slow receiver.\n• In data link layer, flow control restricts the number of frames the\n  sender can send before it waits for an acknowledgment from the\n  receiver."
         }
       ],
       "retrieval_expectation": {
-        "document_count": 1,
-        "passage_count": 1,
+        "document_count": 2,
+        "passage_count": 3,
         "required_passage_groups": [
-          "flow_control_purpose_and_buffer"
+          "flow_control_purpose_and_buffer",
+          "sender_frame_limiting_and_acknowledgement"
         ],
         "chunk_count": "runtime_dependent"
       }
@@ -1376,10 +1428,10 @@
     {
       "question_id": "Q27",
       "split": "dev",
-      "category_id": 2,
-      "category": "multiple_passages_same_pdf",
+      "category_id": 3,
+      "category": "passages_across_multiple_pdfs",
       "question": "I'm trying to understand what happens when I use Telnet to access another computer. Can you walk me through how it works, from the client connecting and sending my typed commands to the remote application receiving them, and explain what NVT does?",
-      "expected_answer": "Telnet works on a client-server model. The Telnet client first sends a connection request to the Telnet server. After the connection is established, the client can send commands and the server processes them and responds. When the user types on the local computer, the local operating system accepts the characters. The Telnet client converts them into Network Virtual Terminal (NVT) characters and sends them through the local TCP/IP stack to the remote computer. The remote Telnet server converts the NVT characters into a format understood by the remote computer. The remote operating system receives the characters through a pseudo-terminal driver and passes them to the appropriate application. NVT provides a common terminal representation shared by different types of real terminals, enabling communication compatibility across terminals with different operating systems.",
+      "expected_answer": "Telnet (Terminal Network) is a standard TCP/IP protocol used for virtual terminal service. It establishes a connection between a local computer and a remote computer, making the local terminal appear as a terminal at the remote system. The computer that starts the connection is called the local computer, while the computer that accepts the connection is called the remote computer. Telnet operates on a client-server principle. First, the Telnet client initiates the connection by sending a request to the Telnet server. Once the connection is established, the client can send commands to the server, which processes them and responds accordingly. When the user types on the local computer, the local operating system accepts the characters. The Telnet client transforms these characters into a universal character set called Network Virtual Terminal (NVT) characters. These NVT characters travel through the Internet to the remote computer via the local TCP/IP protocol stack. The remote Telnet server converts the characters into a format understandable by the remote computer. The remote operating system receives the characters from a pseudo-terminal driver and passes them to the appropriate application program. NVT is a virtual terminal in Telnet that provides a common structure shared by different types of real terminals. It ensures communication compatibility between terminals with different operating systems. NWT_01 also identifies port 23 as the commonly used port number for Telnet.",
       "answerable": true,
       "evidence_mode": "all",
       "evidence": [
@@ -1388,24 +1440,50 @@
           "document_id": 21,
           "filename": "NWT chp 4 (1).pdf",
           "pdf_page": 19,
-          "section": "Networking > TELNET > How TELNET Works > Client-server interaction and character flow",
-          "evidence_text": "• Client-Server Interaction \no The Telnet client initiates the connection by sending requests to the Telnet server. \no Once the connection is established, the client can send commands to the server. o The server processes these commands and responds accordingly. \n• Character Flow \no When the user types on the local computer, the local operating system accepts the characters. \no The Telnet client transforms these characters into a universal character set called \nNetwork Virtual Terminal (NVT) characters. \no These NVT characters travel through the Internet to the remote computer via the local \nTCP/IP protocol stack. \no The remote Telnet server converts these characters into a format understandable by the \nremote computer. \no The remote operating system receives the characters from a pseudo-terminal driver"
+          "section": "Networking > TELNET > Definition and local/remote computer roles",
+          "evidence_text": "TELNET\nTELNET is a type of protocol that enables one computer to connect to the local computer. It is used as a standard TCP/IP protocol for virtual terminal service which is provided by ISO. The computer which starts the connection is known as the local computer. The computer which is being connected to i.e. which accepts the connection known as the remote computer. During telnet operation, whatever is being performed on the remote computer will be displayed by the local computer. Telnet operates on a client/server principle."
         },
         {
           "evidence_id": "Q27-E2",
           "document_id": 21,
           "filename": "NWT chp 4 (1).pdf",
+          "pdf_page": 19,
+          "section": "Networking > TELNET > How TELNET Works > Client-server interaction and character flow",
+          "evidence_text": "• Client-Server Interaction \no The Telnet client initiates the connection by sending requests to the Telnet server. \no Once the connection is established, the client can send commands to the server. o The server processes these commands and responds accordingly. \n• Character Flow \no When the user types on the local computer, the local operating system accepts the characters. \no The Telnet client transforms these characters into a universal character set called \nNetwork Virtual Terminal (NVT) characters. \no These NVT characters travel through the Internet to the remote computer via the local \nTCP/IP protocol stack. \no The remote Telnet server converts these characters into a format understandable by the \nremote computer. \no The remote operating system receives the characters from a pseudo-terminal driver"
+        },
+        {
+          "evidence_id": "Q27-E3",
+          "document_id": 21,
+          "filename": "NWT chp 4 (1).pdf",
           "pdf_page": 20,
           "section": "Networking > TELNET > Character flow completion and Network Virtual Terminal (NVT)",
           "evidence_text": "and passes them to the appropriate application program3. • Network Virtual Terminal (NVT) o NVT is a virtual terminal in Telnet that provides a common structure shared by different types of real terminals. o It ensures communication compatibility between various terminals with different operating systems."
+        },
+        {
+          "evidence_id": "Q27-E4",
+          "document_id": 28,
+          "filename": "NWT_01.pdf",
+          "pdf_page": 154,
+          "section": "Application Layer > Application Layer Protocols > TELNET",
+          "evidence_text": "•TELNET: It is an abbreviation for Terminal Network. It establishes the connection between the local computer and the remote computer in such a way that the local terminal appears to be a terminal at the remote system."
+        },
+        {
+          "evidence_id": "Q27-E5",
+          "document_id": 28,
+          "filename": "NWT_01.pdf",
+          "pdf_page": 170,
+          "section": "Application Layer > Port Address > Common Internet/network service port numbers",
+          "evidence_text": "Port numbers are mainly used in TCP and UDP-based networks, with an \navailable range of 65,535 for assigning port numbers. \n Although an application can change its port number, some commonly used \nInternet/network services are allocated with global port numbers such as \nPort Number 80 for HTTP, 23 for Telnet, and 25 for SMTP."
         }
       ],
       "retrieval_expectation": {
-        "document_count": 1,
-        "passage_count": 2,
+        "document_count": 2,
+        "passage_count": 5,
         "required_passage_groups": [
-          "telnet_client_server_connection_and_commands",
-          "nvt_character_conversion_and_remote_application_delivery"
+          "telnet_definition_and_local_remote_terminal_roles",
+          "telnet_client_server_connection_and_character_flow",
+          "nvt_character_conversion_and_remote_application_delivery",
+          "telnet_port_number"
         ],
         "chunk_count": "runtime_dependent"
       }

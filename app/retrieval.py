@@ -3,7 +3,8 @@ from collections import defaultdict
 from app.embeddings import generate_embeddings
 from app.vector_store import get_connection, search_similar
 
-# Matches corpus_v1 manifest: 500 chunk size, 100 overlap.
+# Matches corpus_v1 manifest:
+# chunk_size = 500, chunk_overlap = 100.
 CHUNK_STRIDE = 400
 
 
@@ -13,8 +14,11 @@ def retrieve_chunks(question: str, k: int = 3):
     return search_similar(question_embedding, k=k)
 
 
-def fetch_forward_neighbors(seed_chunks: list[dict]) -> list[dict]:
-    """Fetch the immediate next chunk for each semantic seed."""
+def fetch_adjacent_neighbors(seed_chunks: list[dict]) -> list[dict]:
+    """
+    Fetch the immediate previous and next chunks
+    for every semantic retrieval seed.
+    """
     existing = {(chunk["document_id"], chunk["start_offset"]) for chunk in seed_chunks}
 
     targets = {}
@@ -26,10 +30,26 @@ def fetch_forward_neighbors(seed_chunks: list[dict]) -> list[dict]:
         if document_id is None or not isinstance(start, int):
             continue
 
-        key = (document_id, start + CHUNK_STRIDE)
+        for direction, offset in (
+            ("previous", start - CHUNK_STRIDE),
+            ("next", start + CHUNK_STRIDE),
+        ):
+            if offset < 0:
+                continue
 
-        if key not in existing:
-            targets.setdefault(key, []).append(rank)
+            key = (document_id, offset)
+
+            # Avoid retrieving chunks already in semantic results.
+            if key in existing:
+                continue
+
+            # Deduplicate neighbors shared by multiple seeds.
+            targets.setdefault(key, []).append(
+                {
+                    "seed_rank": rank,
+                    "direction": direction,
+                }
+            )
 
     if not targets:
         return []
@@ -37,14 +57,21 @@ def fetch_forward_neighbors(seed_chunks: list[dict]) -> list[dict]:
     conditions = " OR ".join(
         "(c.document_id = %s AND c.start_offset = %s)" for _ in targets
     )
+
     params = [value for key in targets for value in key]
 
     with get_connection() as conn:
         with conn.cursor() as cursor:
             cursor.execute(
                 f"""
-                SELECT c.id, c.document_id, c.source, c.text,
-                       c.page_numbers, c.start_offset, c.end_offset
+                SELECT
+                    c.id,
+                    c.document_id,
+                    c.source,
+                    c.text,
+                    c.page_numbers,
+                    c.start_offset,
+                    c.end_offset
                 FROM chunks c
                 JOIN documents d ON d.id = c.document_id
                 WHERE d.status = 'active'
@@ -52,6 +79,7 @@ def fetch_forward_neighbors(seed_chunks: list[dict]) -> list[dict]:
                 """,
                 params,
             )
+
             rows = cursor.fetchall()
 
     found = {
@@ -65,7 +93,7 @@ def fetch_forward_neighbors(seed_chunks: list[dict]) -> list[dict]:
             "end_offset": row[6],
             "cosine_distance": None,
             "is_neighbor": True,
-            "neighbor_of_ranks": targets[(row[1], row[5])],
+            "neighbor_links": targets[(row[1], row[5])],
         }
         for row in rows
     }
@@ -142,8 +170,10 @@ def merge_chunks_by_offsets(chunks: list[dict]) -> list[dict]:
                 current["neighbor_chunk_ids"].append(chunk["id"])
 
             distance = chunk.get("cosine_distance")
+
             if distance is not None:
                 current_distance = current["cosine_distance"]
+
                 if current_distance is None or distance < current_distance:
                     current["cosine_distance"] = distance
 
@@ -152,18 +182,23 @@ def merge_chunks_by_offsets(chunks: list[dict]) -> list[dict]:
     return segments + standalone
 
 
-def expand_forward_neighbors(seed_chunks: list[dict]) -> list[dict]:
-    """Experimental top-k plus forward-only expansion."""
-    neighbors = fetch_forward_neighbors(seed_chunks)
+def expand_symmetric_neighbors(
+    seed_chunks: list[dict],
+) -> list[dict]:
+    """Expand semantic seeds using previous and next neighbors."""
+    neighbors = fetch_adjacent_neighbors(seed_chunks)
 
     return merge_chunks_by_offsets(seed_chunks + neighbors)
 
 
-def retrieve_chunks_with_forward_neighbors(
+def retrieve_chunks_with_symmetric_neighbors(
     question: str,
-    k: int = 3,
-):
-    """Experimental retrieval option. Does not replace the baseline."""
+    k: int = 10,
+) -> list[dict]:
+    """
+    Retrieve top-k semantic chunks and expand them
+    using symmetric one-hop adjacency.
+    """
     seed_chunks = retrieve_chunks(question, k=k)
 
-    return expand_forward_neighbors(seed_chunks)
+    return expand_symmetric_neighbors(seed_chunks)
