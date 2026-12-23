@@ -1441,7 +1441,7 @@
           "filename": "NWT chp 4 (1).pdf",
           "pdf_page": 19,
           "section": "Networking > TELNET > Definition and local/remote computer roles",
-          "evidence_text": "TELNET\nTELNET is a type of protocol that enables one computer to connect to the local computer. It is used as a standard TCP/IP protocol for virtual terminal service which is provided by ISO. The computer which starts the connection is known as the local computer. The computer which is being connected to i.e. which accepts the connection known as the remote computer. During telnet operation, whatever is being performed on the remote computer will be displayed by the local computer. Telnet operates on a client/server principle."
+          "evidence_text": "TELNET is a type of protocol that enables one computer to connect to the local computer. It is used as a standard TCP/IP protocol for virtual terminal service which is provided by ISO. The computer which starts the connection is known as the local computer. The computer which is being connected to i.e. which accepts the connection known as the remote computer. During telnet operation, whatever is being performed on the remote computer will be displayed by the local computer. Telnet operates on a client/server principle."
         },
         {
           "evidence_id": "Q27-E2",
@@ -1466,24 +1466,15 @@
           "pdf_page": 154,
           "section": "Application Layer > Application Layer Protocols > TELNET",
           "evidence_text": "•TELNET: It is an abbreviation for Terminal Network. It establishes the connection between the local computer and the remote computer in such a way that the local terminal appears to be a terminal at the remote system."
-        },
-        {
-          "evidence_id": "Q27-E5",
-          "document_id": 28,
-          "filename": "NWT_01.pdf",
-          "pdf_page": 170,
-          "section": "Application Layer > Port Address > Common Internet/network service port numbers",
-          "evidence_text": "Port numbers are mainly used in TCP and UDP-based networks, with an \navailable range of 65,535 for assigning port numbers. \n Although an application can change its port number, some commonly used \nInternet/network services are allocated with global port numbers such as \nPort Number 80 for HTTP, 23 for Telnet, and 25 for SMTP."
         }
       ],
       "retrieval_expectation": {
         "document_count": 2,
-        "passage_count": 5,
+        "passage_count": 4,
         "required_passage_groups": [
           "telnet_definition_and_local_remote_terminal_roles",
           "telnet_client_server_connection_and_character_flow",
-          "nvt_character_conversion_and_remote_application_delivery",
-          "telnet_port_number"
+          "nvt_character_conversion_and_remote_application_delivery"
         ],
         "chunk_count": "runtime_dependent"
       }

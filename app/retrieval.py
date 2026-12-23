@@ -14,11 +14,97 @@ def retrieve_chunks(question: str, k: int = 3):
     return search_similar(question_embedding, k=k)
 
 
-def fetch_adjacent_neighbors(seed_chunks: list[dict]) -> list[dict]:
-    """
-    Fetch the immediate previous and next chunks
-    for every semantic retrieval seed.
-    """
+# def fetch_adjacent_neighbors(seed_chunks: list[dict]) -> list[dict]:
+#     """
+#     Fetch the immediate previous and next chunks
+#     for every semantic retrieval seed.
+#     """
+#     existing = {(chunk["document_id"], chunk["start_offset"]) for chunk in seed_chunks}
+
+#     targets = {}
+
+#     for rank, chunk in enumerate(seed_chunks, start=1):
+#         document_id = chunk.get("document_id")
+#         start = chunk.get("start_offset")
+
+#         if document_id is None or not isinstance(start, int):
+#             continue
+
+#         for direction, offset in (
+#             ("previous", start - CHUNK_STRIDE),
+#             ("next", start + CHUNK_STRIDE),
+#         ):
+#             if offset < 0:
+#                 continue
+
+#             key = (document_id, offset)
+
+#             # Avoid retrieving chunks already in semantic results.
+#             if key in existing:
+#                 continue
+
+#             # Deduplicate neighbors shared by multiple seeds.
+#             targets.setdefault(key, []).append(
+#                 {
+#                     "seed_rank": rank,
+#                     "direction": direction,
+#                 }
+#             )
+
+#     if not targets:
+#         return []
+
+#     conditions = " OR ".join(
+#         "(c.document_id = %s AND c.start_offset = %s)" for _ in targets
+#     )
+
+#     params = [value for key in targets for value in key]
+
+#     with get_connection() as conn:
+#         with conn.cursor() as cursor:
+#             cursor.execute(
+#                 f"""
+#                 SELECT
+#                     c.id,
+#                     c.document_id,
+#                     c.source,
+#                     c.text,
+#                     c.page_numbers,
+#                     c.start_offset,
+#                     c.end_offset
+#                 FROM chunks c
+#                 JOIN documents d ON d.id = c.document_id
+#                 WHERE d.status = 'active'
+#                   AND ({conditions})
+#                 """,
+#                 params,
+#             )
+
+#             rows = cursor.fetchall()
+
+#     found = {
+#         (row[1], row[5]): {
+#             "id": row[0],
+#             "document_id": row[1],
+#             "source": row[2],
+#             "text": row[3],
+#             "page_numbers": row[4],
+#             "start_offset": row[5],
+#             "end_offset": row[6],
+#             "cosine_distance": None,
+#             "is_neighbor": True,
+#             "neighbor_links": targets[(row[1], row[5])],
+#         }
+#         for row in rows
+#     }
+
+#     return [found[key] for key in targets if key in found]
+
+
+def _fetch_neighbors(
+    seed_chunks: list[dict],
+    directions: tuple[tuple[str, int], ...],
+) -> list[dict]:
     existing = {(chunk["document_id"], chunk["start_offset"]) for chunk in seed_chunks}
 
     targets = {}
@@ -30,20 +116,17 @@ def fetch_adjacent_neighbors(seed_chunks: list[dict]) -> list[dict]:
         if document_id is None or not isinstance(start, int):
             continue
 
-        for direction, offset in (
-            ("previous", start - CHUNK_STRIDE),
-            ("next", start + CHUNK_STRIDE),
-        ):
+        for direction, delta in directions:
+            offset = start + delta
+
             if offset < 0:
                 continue
 
             key = (document_id, offset)
 
-            # Avoid retrieving chunks already in semantic results.
             if key in existing:
                 continue
 
-            # Deduplicate neighbors shared by multiple seeds.
             targets.setdefault(key, []).append(
                 {
                     "seed_rank": rank,
@@ -99,6 +182,25 @@ def fetch_adjacent_neighbors(seed_chunks: list[dict]) -> list[dict]:
     }
 
     return [found[key] for key in targets if key in found]
+
+
+def fetch_adjacent_neighbors(seed_chunks: list[dict]) -> list[dict]:
+    """Fetch previous and next chunks. Retained for symmetric experiments."""
+    return _fetch_neighbors(
+        seed_chunks,
+        (
+            ("previous", -CHUNK_STRIDE),
+            ("next", CHUNK_STRIDE),
+        ),
+    )
+
+
+def fetch_forward_neighbors(seed_chunks: list[dict]) -> list[dict]:
+    """Fetch only the immediate next chunk for each semantic seed."""
+    return _fetch_neighbors(
+        seed_chunks,
+        (("next", CHUNK_STRIDE),),
+    )
 
 
 def merge_chunks_by_offsets(chunks: list[dict]) -> list[dict]:
@@ -189,6 +291,25 @@ def expand_symmetric_neighbors(
     neighbors = fetch_adjacent_neighbors(seed_chunks)
 
     return merge_chunks_by_offsets(seed_chunks + neighbors)
+
+
+def expand_forward_neighbors(
+    seed_chunks: list[dict],
+) -> list[dict]:
+    """Expand semantic seeds using only their next neighbors."""
+    neighbors = fetch_forward_neighbors(seed_chunks)
+
+    return merge_chunks_by_offsets(seed_chunks + neighbors)
+
+
+def retrieve_chunks_with_forward_neighbors(
+    question: str,
+    k: int = 3,
+) -> list[dict]:
+    """Retrieve top-3 semantic chunks and expand forward by one chunk."""
+    seed_chunks = retrieve_chunks(question, k=k)
+
+    return expand_forward_neighbors(seed_chunks)
 
 
 def retrieve_chunks_with_symmetric_neighbors(

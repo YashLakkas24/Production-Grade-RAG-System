@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-21T06:30:38.806463+00:00",
+  "generated_at": "2026-12-23T06:11:54.468128+00:00",
   "split": "dev",
   "metadata": {
     "dataset_id": "tcet_sem_syllabus_eval_seed_33q",
     "schema_version": "1.17",
     "corpus_version": "corpus_v1",
-    "golden_dataset_sha256": "e141f22844d89a2723eeccedaa28f96f7777f877e3b80fedcee16df433fd60fa",
+    "golden_dataset_sha256": "7796087eb9fe974a8b58f17d31aedb2e1dd3c790ebf412777307b75108793fd6",
     "split_config": {
       "strategy": "fixed_stratified_question_split",
       "version": "v1",
@@ -513,9 +513,9 @@
           "seed_complete": false,
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.25,
+          "seed_evidence_recall": 0.3333333333333333,
+          "expanded_evidence_recall": 0.6666666666666666,
+          "control_evidence_recall": 0.3333333333333333,
           "base_unique_characters": 500,
           "expanded_unique_characters": 1300,
           "added_unique_characters": 800,
@@ -532,7 +532,7 @@
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
           "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.3333333333333333,
           "control_evidence_recall": 0.0,
           "base_unique_characters": 500,
           "expanded_unique_characters": 1300,
@@ -585,9 +585,9 @@
           "seed_complete": false,
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.5,
-          "expanded_evidence_recall": 0.5,
-          "control_evidence_recall": 0.5,
+          "seed_evidence_recall": 0.25,
+          "expanded_evidence_recall": 0.25,
+          "control_evidence_recall": 0.25,
           "base_unique_characters": 500,
           "expanded_unique_characters": 1300,
           "added_unique_characters": 800,
@@ -984,9 +984,9 @@
           "seed_complete": false,
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.0,
+          "seed_evidence_recall": 0.3333333333333333,
+          "expanded_evidence_recall": 0.6666666666666666,
+          "control_evidence_recall": 0.3333333333333333,
           "base_unique_characters": 500,
           "expanded_unique_characters": 900,
           "added_unique_characters": 400,
@@ -1056,9 +1056,9 @@
           "seed_complete": false,
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.5,
-          "expanded_evidence_recall": 0.5,
-          "control_evidence_recall": 0.5,
+          "seed_evidence_recall": 0.25,
+          "expanded_evidence_recall": 0.25,
+          "control_evidence_recall": 0.25,
           "base_unique_characters": 500,
           "expanded_unique_characters": 900,
           "added_unique_characters": 400,
@@ -1113,14 +1113,13 @@
       "reference_only": false,
       "question_count": 21,
       "seed_complete_hits": 8,
-      "expanded_complete_hits": 13,
-      "matched_budget_plain_complete_hits": 12,
+      "expanded_complete_hits": 12,
+      "matched_budget_plain_complete_hits": 11,
       "recovered_vs_seed": [
         "Q06",
         "Q09",
         "Q12",
-        "Q19",
-        "Q27"
+        "Q19"
       ],
       "regressions_vs_seed": [],
       "expanded_wins_vs_control": [
@@ -1615,9 +1614,9 @@
           "seed_complete": false,
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.25,
+          "seed_evidence_recall": 0.3333333333333333,
           "expanded_evidence_recall": 0.75,
-          "control_evidence_recall": 0.5,
+          "control_evidence_recall": 0.6666666666666666,
           "base_unique_characters": 1000,
           "expanded_unique_characters": 2600,
           "added_unique_characters": 1600,
@@ -1634,7 +1633,7 @@
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
           "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.6666666666666666,
           "control_evidence_recall": 0.0,
           "base_unique_characters": 1000,
           "expanded_unique_characters": 2600,
@@ -1685,11 +1684,11 @@
         {
           "question_id": "Q27",
           "seed_complete": false,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 0.5,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.25,
+          "expanded_evidence_recall": 0.5,
+          "control_evidence_recall": 0.5,
           "base_unique_characters": 900,
           "expanded_unique_characters": 1700,
           "added_unique_characters": 800,
@@ -1698,51 +1697,7 @@
           "control_budget_difference": 0,
           "added_chunk_count": 2,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0,
-          "manual_inspection": {
-            "newly_matched_evidence": [
-              {
-                "evidence_id": "Q27-E1",
-                "evidence_text": "• Client-Server Interaction \no The Telnet client initiates the connection by sending requests to the Telnet server. \no Once the connection is established, the client can send commands to the server. o The server processes these commands and responds accordingly. \n• Character Flow \no When the user types on the local computer, the local operating system accepts the characters. \no The Telnet client transforms these characters into a universal character set called \nNetwork Virtual Terminal (NVT) characters. \no These NVT characters travel through the Internet to the remote computer via the local \nTCP/IP protocol stack. \no The remote Telnet server converts these characters into a format understandable by the \nremote computer. \no The remote operating system receives the characters from a pseudo-terminal driver"
-              }
-            ],
-            "added_neighbor_chunks": [
-              {
-                "chunk_id": 1068,
-                "document_id": 21,
-                "source": "NWT chp 4 (1).pdf",
-                "page_numbers": [
-                  20
-                ],
-                "start_offset": 45200,
-                "end_offset": 45700,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 1,
-                    "direction": "next"
-                  }
-                ],
-                "text": "of TELNET \n• Remote Administration and Management \n• Network Diagnostics \n• Understanding Command-Line Interfaces \n• Accessing Bulletin Board Systems (BBS) \n• Automation and Scripting \nAdvantages of TELNET \n• It provides remote access to someone's computer system. \n• Telnet allows the user for more access with fewer problems in data transmission. • \nTelnet saves a lot of time. \n• The oldest system can be connected to a newer system with telnet having different operating  \nsystems. \nDisadvantages"
-              },
-              {
-                "chunk_id": 1065,
-                "document_id": 21,
-                "source": "NWT chp 4 (1).pdf",
-                "page_numbers": [
-                  19
-                ],
-                "start_offset": 44000,
-                "end_offset": 44500,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 2,
-                    "direction": "previous"
-                  }
-                ],
-                "text": "operates on a \nclient/server principle. \nHow TELNET Works? \n• Client-Server Interaction \no The Telnet client initiates the connection by sending requests to the Telnet server. \no Once the connection is established, the client can send commands to the server. o \nThe server processes these commands and responds accordingly. \n• Character Flow \no When the user types on the local computer, the local operating system accepts the  \ncharacters. \no The Telnet client transforms these characters into a uni"
-              }
-            ]
-          }
+          "control_budget_shortfall": 0
         },
         {
           "question_id": "Q30",
@@ -2216,8 +2171,8 @@
           "seed_complete": false,
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.25,
-          "expanded_evidence_recall": 0.5,
+          "seed_evidence_recall": 0.3333333333333333,
+          "expanded_evidence_recall": 0.6666666666666666,
           "control_evidence_recall": 0.5,
           "base_unique_characters": 1000,
           "expanded_unique_characters": 1800,
@@ -2288,9 +2243,9 @@
           "seed_complete": false,
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.5,
-          "expanded_evidence_recall": 0.5,
-          "control_evidence_recall": 0.5,
+          "seed_evidence_recall": 0.25,
+          "expanded_evidence_recall": 0.25,
+          "control_evidence_recall": 0.25,
           "base_unique_characters": 900,
           "expanded_unique_characters": 1300,
           "added_unique_characters": 400,
@@ -2345,14 +2300,13 @@
       "reference_only": false,
       "question_count": 21,
       "seed_complete_hits": 9,
-      "expanded_complete_hits": 15,
-      "matched_budget_plain_complete_hits": 12,
+      "expanded_complete_hits": 14,
+      "matched_budget_plain_complete_hits": 11,
       "recovered_vs_seed": [
         "Q06",
         "Q12",
         "Q15",
         "Q19",
-        "Q27",
         "Q32"
       ],
       "regressions_vs_seed": [],
@@ -3018,7 +2972,7 @@
           "matched_budget_plain_complete": false,
           "seed_evidence_recall": 0.5,
           "expanded_evidence_recall": 0.75,
-          "control_evidence_recall": 0.5,
+          "control_evidence_recall": 0.6666666666666666,
           "base_unique_characters": 1400,
           "expanded_unique_characters": 3000,
           "added_unique_characters": 1600,
@@ -3035,8 +2989,8 @@
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
           "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.6666666666666666,
+          "control_evidence_recall": 0.6666666666666666,
           "base_unique_characters": 1500,
           "expanded_unique_characters": 3900,
           "added_unique_characters": 2400,
@@ -3086,11 +3040,11 @@
         {
           "question_id": "Q27",
           "seed_complete": false,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 0.5,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.25,
+          "expanded_evidence_recall": 0.75,
+          "control_evidence_recall": 0.5,
           "base_unique_characters": 1400,
           "expanded_unique_characters": 2500,
           "added_unique_characters": 1100,
@@ -3099,72 +3053,7 @@
           "control_budget_difference": 0,
           "added_chunk_count": 3,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0,
-          "manual_inspection": {
-            "newly_matched_evidence": [
-              {
-                "evidence_id": "Q27-E1",
-                "evidence_text": "• Client-Server Interaction \no The Telnet client initiates the connection by sending requests to the Telnet server. \no Once the connection is established, the client can send commands to the server. o The server processes these commands and responds accordingly. \n• Character Flow \no When the user types on the local computer, the local operating system accepts the characters. \no The Telnet client transforms these characters into a universal character set called \nNetwork Virtual Terminal (NVT) characters. \no These NVT characters travel through the Internet to the remote computer via the local \nTCP/IP protocol stack. \no The remote Telnet server converts these characters into a format understandable by the \nremote computer. \no The remote operating system receives the characters from a pseudo-terminal driver"
-              }
-            ],
-            "added_neighbor_chunks": [
-              {
-                "chunk_id": 1068,
-                "document_id": 21,
-                "source": "NWT chp 4 (1).pdf",
-                "page_numbers": [
-                  20
-                ],
-                "start_offset": 45200,
-                "end_offset": 45700,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 1,
-                    "direction": "next"
-                  }
-                ],
-                "text": "of TELNET \n• Remote Administration and Management \n• Network Diagnostics \n• Understanding Command-Line Interfaces \n• Accessing Bulletin Board Systems (BBS) \n• Automation and Scripting \nAdvantages of TELNET \n• It provides remote access to someone's computer system. \n• Telnet allows the user for more access with fewer problems in data transmission. • \nTelnet saves a lot of time. \n• The oldest system can be connected to a newer system with telnet having different operating  \nsystems. \nDisadvantages"
-              },
-              {
-                "chunk_id": 1065,
-                "document_id": 21,
-                "source": "NWT chp 4 (1).pdf",
-                "page_numbers": [
-                  19
-                ],
-                "start_offset": 44000,
-                "end_offset": 44500,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 2,
-                    "direction": "previous"
-                  },
-                  {
-                    "seed_rank": 3,
-                    "direction": "next"
-                  }
-                ],
-                "text": "operates on a \nclient/server principle. \nHow TELNET Works? \n• Client-Server Interaction \no The Telnet client initiates the connection by sending requests to the Telnet server. \no Once the connection is established, the client can send commands to the server. o \nThe server processes these commands and responds accordingly. \n• Character Flow \no When the user types on the local computer, the local operating system accepts the  \ncharacters. \no The Telnet client transforms these characters into a uni"
-              },
-              {
-                "chunk_id": 1063,
-                "document_id": 21,
-                "source": "NWT chp 4 (1).pdf",
-                "page_numbers": [
-                  19
-                ],
-                "start_offset": 43200,
-                "end_offset": 43700,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 3,
-                    "direction": "previous"
-                  }
-                ],
-                "text": " drawback of FTP only 2 GB size files can be transferred. • \nMore then one receivers are not supported by FTP. \n• FTP does not encrypt the data this is one of the biggest drawbacks of FTP. \n• FTP is unsecured we use login IDs and passwords making it secure but they can be attacked  \nby hackers. \nTELNET \nTELNET is a type of protocol that enables one computer to connect to the local computer. It is used as a  \nstandard TCP/IP protocol for virtual terminal service which is provided by ISO. The comp"
-              }
-            ]
-          }
+          "control_budget_shortfall": 0
         },
         {
           "question_id": "Q30",
@@ -3262,13 +3151,12 @@
       "reference_only": false,
       "question_count": 21,
       "seed_complete_hits": 9,
-      "expanded_complete_hits": 14,
-      "matched_budget_plain_complete_hits": 12,
+      "expanded_complete_hits": 13,
+      "matched_budget_plain_complete_hits": 11,
       "recovered_vs_seed": [
         "Q06",
         "Q12",
         "Q19",
-        "Q27",
         "Q32"
       ],
       "regressions_vs_seed": [],
@@ -3699,8 +3587,8 @@
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
           "seed_evidence_recall": 0.5,
-          "expanded_evidence_recall": 0.5,
-          "control_evidence_recall": 0.5,
+          "expanded_evidence_recall": 0.6666666666666666,
+          "control_evidence_recall": 0.6666666666666666,
           "base_unique_characters": 1400,
           "expanded_unique_characters": 2200,
           "added_unique_characters": 800,
@@ -3768,11 +3656,11 @@
         {
           "question_id": "Q27",
           "seed_complete": false,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 0.5,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.25,
+          "expanded_evidence_recall": 0.5,
+          "control_evidence_recall": 0.5,
           "base_unique_characters": 1400,
           "expanded_unique_characters": 2100,
           "added_unique_characters": 700,
@@ -3781,51 +3669,7 @@
           "control_budget_difference": 0,
           "added_chunk_count": 2,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0,
-          "manual_inspection": {
-            "newly_matched_evidence": [
-              {
-                "evidence_id": "Q27-E1",
-                "evidence_text": "• Client-Server Interaction \no The Telnet client initiates the connection by sending requests to the Telnet server. \no Once the connection is established, the client can send commands to the server. o The server processes these commands and responds accordingly. \n• Character Flow \no When the user types on the local computer, the local operating system accepts the characters. \no The Telnet client transforms these characters into a universal character set called \nNetwork Virtual Terminal (NVT) characters. \no These NVT characters travel through the Internet to the remote computer via the local \nTCP/IP protocol stack. \no The remote Telnet server converts these characters into a format understandable by the \nremote computer. \no The remote operating system receives the characters from a pseudo-terminal driver"
-              }
-            ],
-            "added_neighbor_chunks": [
-              {
-                "chunk_id": 1068,
-                "document_id": 21,
-                "source": "NWT chp 4 (1).pdf",
-                "page_numbers": [
-                  20
-                ],
-                "start_offset": 45200,
-                "end_offset": 45700,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 1,
-                    "direction": "next"
-                  }
-                ],
-                "text": "of TELNET \n• Remote Administration and Management \n• Network Diagnostics \n• Understanding Command-Line Interfaces \n• Accessing Bulletin Board Systems (BBS) \n• Automation and Scripting \nAdvantages of TELNET \n• It provides remote access to someone's computer system. \n• Telnet allows the user for more access with fewer problems in data transmission. • \nTelnet saves a lot of time. \n• The oldest system can be connected to a newer system with telnet having different operating  \nsystems. \nDisadvantages"
-              },
-              {
-                "chunk_id": 1065,
-                "document_id": 21,
-                "source": "NWT chp 4 (1).pdf",
-                "page_numbers": [
-                  19
-                ],
-                "start_offset": 44000,
-                "end_offset": 44500,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 3,
-                    "direction": "next"
-                  }
-                ],
-                "text": "operates on a \nclient/server principle. \nHow TELNET Works? \n• Client-Server Interaction \no The Telnet client initiates the connection by sending requests to the Telnet server. \no Once the connection is established, the client can send commands to the server. o \nThe server processes these commands and responds accordingly. \n• Character Flow \no When the user types on the local computer, the local operating system accepts the  \ncharacters. \no The Telnet client transforms these characters into a uni"
-              }
-            ]
-          }
+          "control_budget_shortfall": 0
         },
         {
           "question_id": "Q30",
@@ -3903,9 +3747,9 @@
       "neighbor_mode": "symmetric",
       "reference_only": false,
       "question_count": 21,
-      "seed_complete_hits": 12,
-      "expanded_complete_hits": 16,
-      "matched_budget_plain_complete_hits": 16,
+      "seed_complete_hits": 11,
+      "expanded_complete_hits": 15,
+      "matched_budget_plain_complete_hits": 15,
       "recovered_vs_seed": [
         "Q12",
         "Q15",
@@ -4611,9 +4455,9 @@
           "seed_complete": false,
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.5,
+          "seed_evidence_recall": 0.6666666666666666,
           "expanded_evidence_recall": 0.75,
-          "control_evidence_recall": 0.5,
+          "control_evidence_recall": 0.6666666666666666,
           "base_unique_characters": 2200,
           "expanded_unique_characters": 3800,
           "added_unique_characters": 1600,
@@ -4630,7 +4474,7 @@
           "expanded_complete": false,
           "matched_budget_plain_complete": true,
           "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.6666666666666666,
           "control_evidence_recall": 1.0,
           "base_unique_characters": 2500,
           "expanded_unique_characters": 6400,
@@ -4789,12 +4633,12 @@
         },
         {
           "question_id": "Q27",
-          "seed_complete": true,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 1.0,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.5,
+          "expanded_evidence_recall": 0.75,
+          "control_evidence_recall": 0.5,
           "base_unique_characters": 2100,
           "expanded_unique_characters": 2900,
           "added_unique_characters": 800,
@@ -4848,9 +4692,9 @@
       "neighbor_mode": "forward_only",
       "reference_only": false,
       "question_count": 21,
-      "seed_complete_hits": 12,
-      "expanded_complete_hits": 14,
-      "matched_budget_plain_complete_hits": 14,
+      "seed_complete_hits": 11,
+      "expanded_complete_hits": 13,
+      "matched_budget_plain_complete_hits": 13,
       "recovered_vs_seed": [
         "Q12",
         "Q19"
@@ -5287,9 +5131,9 @@
           "seed_complete": false,
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.5,
-          "expanded_evidence_recall": 0.5,
-          "control_evidence_recall": 0.5,
+          "seed_evidence_recall": 0.6666666666666666,
+          "expanded_evidence_recall": 0.6666666666666666,
+          "control_evidence_recall": 0.6666666666666666,
           "base_unique_characters": 2200,
           "expanded_unique_characters": 3000,
           "added_unique_characters": 800,
@@ -5307,7 +5151,7 @@
           "matched_budget_plain_complete": false,
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.0,
+          "control_evidence_recall": 0.6666666666666666,
           "base_unique_characters": 2500,
           "expanded_unique_characters": 4500,
           "added_unique_characters": 2000,
@@ -5356,12 +5200,12 @@
         },
         {
           "question_id": "Q27",
-          "seed_complete": true,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 1.0,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.5,
+          "expanded_evidence_recall": 0.5,
+          "control_evidence_recall": 0.5,
           "base_unique_characters": 2100,
           "expanded_unique_characters": 2500,
           "added_unique_characters": 400,
@@ -5416,15 +5260,18 @@
       "reference_only": true,
       "question_count": 21,
       "seed_complete_hits": 15,
-      "expanded_complete_hits": 18,
+      "expanded_complete_hits": 19,
       "matched_budget_plain_complete_hits": 18,
       "recovered_vs_seed": [
         "Q12",
         "Q19",
+        "Q21",
         "Q24"
       ],
       "regressions_vs_seed": [],
-      "expanded_wins_vs_control": [],
+      "expanded_wins_vs_control": [
+        "Q21"
+      ],
       "control_wins_vs_expansion": [],
       "mean_base_unique_characters": 4626.190476190476,
       "mean_expanded_unique_characters": 9027.952380952382,
@@ -6211,11 +6058,11 @@
         {
           "question_id": "Q21",
           "seed_complete": false,
-          "expanded_complete": false,
+          "expanded_complete": true,
           "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.5,
-          "expanded_evidence_recall": 0.75,
-          "control_evidence_recall": 0.5,
+          "seed_evidence_recall": 0.6666666666666666,
+          "expanded_evidence_recall": 1.0,
+          "control_evidence_recall": 0.6666666666666666,
           "base_unique_characters": 4600,
           "expanded_unique_characters": 8400,
           "added_unique_characters": 3800,
@@ -6224,14 +6071,210 @@
           "control_budget_difference": -200,
           "added_chunk_count": 10,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "control_budget_shortfall": 200,
+          "manual_inspection": {
+            "newly_matched_evidence": [
+              {
+                "evidence_id": "Q21-E2",
+                "evidence_text": "•In the above diagram, a single transmission medium is subdivided into several frequency \nchannels, and each frequency channel is given to different devices. \n•Device 1 has a frequency channel of range from 1 to 5.\n•The input signals are translated into frequency bands by using modulation techniques, and they \nare combined by a multiplexer to form a composite signal.\n•FDM is mainly used in radio broadcasts and TV networks."
+              },
+              {
+                "evidence_id": "Q21-E5",
+                "evidence_text": "The frequency spectrum is divided among the logical channels and each user has exclusive access to his channel. It sends signals in several distinct frequency ranges and carries multiple video channels on a single cable. Each signal is modulated onto a different carrier frequency and carrier frequencies are separated by guard bands. The bandwidth of the transmission medium exceeds the required bandwidth of all the signals. Usually, for frequency division multiplexing analog signalling is used in order to transmit the signals, i.e. more susceptible to noise. Assignment of non-overlapping frequency ranges to each user or signal on a medium. Thus, all signals are transmitted at the same time, each using different frequencies.\n\nThe multiplexer is attached to the high-speed communication line. The frequency spectrum is divided up among the logical channels where each user hangs onto a particular frequency. The radio spectrum is an example of the media and the mechanism for extracting information from the medium."
+              }
+            ],
+            "added_neighbor_chunks": [
+              {
+                "chunk_id": 709,
+                "document_id": 16,
+                "source": "Module 1 (Continue..).pdf",
+                "page_numbers": [
+                  28,
+                  29
+                ],
+                "start_offset": 1600,
+                "end_offset": 2100,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 2,
+                    "direction": "previous"
+                  }
+                ],
+                "text": "exing  is a technique in which the available bandwidth of a single \ntransmission medium is subdivided into several channels.\n•In the above diagram, a single transmission medium is subdivided into several frequency \nchannels, and each frequency channel is given to different devices. \n•Device 1 has a frequency channel of range from 1 to 5.\n•The input signals are translated into frequency bands by using modulation techniques, and they \nare combined by a multiplexer to form a composite signal.\n•FDM "
+              },
+              {
+                "chunk_id": 712,
+                "document_id": 16,
+                "source": "Module 1 (Continue..).pdf",
+                "page_numbers": [
+                  33
+                ],
+                "start_offset": 2800,
+                "end_offset": 3300,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 3,
+                    "direction": "next"
+                  }
+                ],
+                "text": "to increase the capacity of a single fiber.\n•It is used to utilize the high data rate capability of fiber optic cable.\n•Optical signals from different source are combined to form a wider band of light with the help of multiplexer.\n•At the receiving end, demultiplexer separates the signals to transmit them to their respective destinations.\n•Multiplexing and Demultiplexing can be achieved by using a prism.\n•Prism can perform a role of multiplexer by combining the various optical signals to form a "
+              },
+              {
+                "chunk_id": 960,
+                "document_id": 21,
+                "source": "NWT chp 4 (1).pdf",
+                "page_numbers": [
+                  2
+                ],
+                "start_offset": 2000,
+                "end_offset": 2500,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 4,
+                    "direction": "previous"
+                  },
+                  {
+                    "seed_rank": 7,
+                    "direction": "next"
+                  }
+                ],
+                "text": "carries multiple video channels on a \nsingle  cable. Each signal is modulated onto a different carrier frequency and carrier frequencies are \nseparated by  guard bands. The bandwidth of the transmission medium exceeds the required bandwidth of \nall the signals.  Usually, for frequency division multiplexing analog signalling is used in order to transmit \nthe signals, i.e.  more susceptible to noise. Assignment of non-overlapping frequency ranges to each user \nor signal on a  medium. Thus, all sig"
+              },
+              {
+                "chunk_id": 964,
+                "document_id": 21,
+                "source": "NWT chp 4 (1).pdf",
+                "page_numbers": [
+                  2
+                ],
+                "start_offset": 3600,
+                "end_offset": 4100,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 5,
+                    "direction": "next"
+                  }
+                ],
+                "text": "channel is dedicated \nto  one user but only for a short period of time. It is very extensively used in computer communication  \nand telecommunication. Sharing of the channel is accomplished by dividing available transmission time \non  a medium among users. It exclusively uses Digital Signaling instead of dividing the cable into \nfrequency  bands. TDM splits cable usage into time slots. The data rate of transmission media exceeds the \ndata rate of  signals. Uses a frame and one slot for each slic"
+              },
+              {
+                "chunk_id": 968,
+                "document_id": 21,
+                "source": "NWT chp 4 (1).pdf",
+                "page_numbers": [
+                  3
+                ],
+                "start_offset": 5200,
+                "end_offset": 5700,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 6,
+                    "direction": "previous"
+                  }
+                ],
+                "text": "asis and packets from different sources interleaved on the link. It \nallows  the connection of more nodes to the circuit than the capacity of the circuit. Works on the premise \nthat not  all the nodes will transmit at full capacity at all times. It must transmit a terminal identification i.e  \ndestination id no. and may require storage. A statistical multiplexer transmits only the data from active  \nworkstations. If a workstation is not active, no space is wasted on the multiplexed stream. It ac"
+              },
+              {
+                "chunk_id": 970,
+                "document_id": 21,
+                "source": "NWT chp 4 (1).pdf",
+                "page_numbers": [
+                  3,
+                  4
+                ],
+                "start_offset": 6000,
+                "end_offset": 6500,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 6,
+                    "direction": "next"
+                  },
+                  {
+                    "seed_rank": 9,
+                    "direction": "previous"
+                  }
+                ],
+                "text": ". There's great potential for fibers since the bandwidth is\nso huge. Fibers with different energy bands are passed through a diffraction grating prism. Combined on  \nthe long-distance link and then split at the destination. It has got high reliability and very high capacity. \nIt multiplexes multiple data streams onto a single fiber optic line. Different wavelength lasers(called  \nlambdas) transmit multiple signals. Each signal carried on the fiber can be transmitted at a different rate  \nfrom th"
+              },
+              {
+                "chunk_id": 958,
+                "document_id": 21,
+                "source": "NWT chp 4 (1).pdf",
+                "page_numbers": [
+                  1
+                ],
+                "start_offset": 1200,
+                "end_offset": 1700,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 7,
+                    "direction": "previous"
+                  }
+                ],
+                "text": " \nlines to generate a single output line. On the other hand, there is a device called DEMUX(Demultiplexer)  \nthat takes a single input line and generates 'n' output lines. \nThe 'n' input lines shown above are transmitted via a multiplexer and it combines the signals to form a  \ncomposite signal. Now, these signals are passed through DEMUX and it transfers those signals to their  \nrespective destinations. \nTypes of Multiplexing \nMultiplexing can be classified as: \n• Frequency Division Multiplexin"
+              },
+              {
+                "chunk_id": 855,
+                "document_id": 19,
+                "source": "Module 2 (2).pdf",
+                "page_numbers": [
+                  70,
+                  72
+                ],
+                "start_offset": 23200,
+                "end_offset": 23700,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 8,
+                    "direction": "next"
+                  }
+                ],
+                "text": "l by dividing the signal into various time slots to \ntransmit it. However, TDMA has an overhead of synchronization that \nspecifies each station's time slot by adding synchronization bits to \neach slot.\nCDMA\n The code division multiple access (CDMA) is a channel access method. In CDMA, \nall stations can simultaneously send the data over the same channel. It means \nthat it allows each station to transmit the data frames with full frequency on the \nshared channel at all times. It does not require t"
+              },
+              {
+                "chunk_id": 972,
+                "document_id": 21,
+                "source": "NWT chp 4 (1).pdf",
+                "page_numbers": [
+                  4
+                ],
+                "start_offset": 6800,
+                "end_offset": 7300,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 9,
+                    "direction": "next"
+                  }
+                ],
+                "text": "dely spaced and are a cheaper version of DWDM. \nAdvantages of Multiplexing \n• Efficient Use of Bandwidth: You can send more than one signal over a single channel. This  \nway, you can use the channel's capacity more efficiently. \n• Increased Data Transmission: Multiplexing can significantly boost the amount of data that  \ncan be sent over a network simultaneously, enhancing overall transmission capacity. • \nScalability: Multiplexing allows networks to easily expand and accommodate more data  \nstr"
+              },
+              {
+                "chunk_id": 852,
+                "document_id": 19,
+                "source": "Module 2 (2).pdf",
+                "page_numbers": [
+                  66,
+                  67
+                ],
+                "start_offset": 22000,
+                "end_offset": 22500,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 10,
+                    "direction": "previous"
+                  }
+                ],
+                "text": "a data frame by a particular \nstation approved by all other stations. It means that a single \nstation cannot send the data frames unless all other \nstations are not approved. It has three types of controlled \naccess: Reservation, Polling, and Token Passing.\nChannelization Protocols\n Following are the various methods to access the channel based on their time, \ndistance and codes:\n FDMA (Frequency Division Multiple Access)\n TDMA (Time Division Multiple Access)\n CDMA (Code Division Multiple Access)"
+              }
+            ]
+          }
         },
         {
           "question_id": "Q24",
           "seed_complete": false,
           "expanded_complete": true,
           "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 0.0,
+          "seed_evidence_recall": 0.6666666666666666,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
           "base_unique_characters": 4600,
@@ -6247,7 +6290,7 @@
             "newly_matched_evidence": [
               {
                 "evidence_id": "Q24-E1",
-                "evidence_text": "Flow Control\n•It is a set of procedures that tells the sender how much data it can transmit before the data \noverwhelms the receiver.\n•The receiving device has limited speed and limited memory to store the data. \n•Therefore, the receiving device must be able to inform the sending device to stop the transmission \ntemporarily before the limits are reached.\n•It requires a buffer, a block of memory for storing the information until they are processed."
+                "evidence_text": "Flow Control\n•It is a set of procedures that tells the sender how much data it can transmit before the data\n overwhelms the receiver.\n•The receiving device has limited speed and limited memory to store the data.\n•Therefore, the receiving device must be able to inform the sending device to stop the transmission\n temporarily before the limits are reached.\n•It requires a buffer, a block of memory for storing the information until they are processed."
               }
             ],
             "added_neighbor_chunks": [
