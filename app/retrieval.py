@@ -184,15 +184,15 @@ def _fetch_neighbors(
     return [found[key] for key in targets if key in found]
 
 
-def fetch_adjacent_neighbors(seed_chunks: list[dict]) -> list[dict]:
-    """Fetch previous and next chunks. Retained for symmetric experiments."""
-    return _fetch_neighbors(
-        seed_chunks,
-        (
-            ("previous", -CHUNK_STRIDE),
-            ("next", CHUNK_STRIDE),
-        ),
-    )
+NEIGHBOR_MODES = {
+    "forward_only": (("next", 1),),
+    "symmetric": (("previous", -1), ("next", 1)),
+}
+
+
+def fetch_neighbors(seed_chunks, mode, stride=CHUNK_STRIDE):
+    directions = tuple((name, sign * stride) for name, sign in NEIGHBOR_MODES[mode])
+    return _fetch_neighbors(seed_chunks, directions)
 
 
 def fetch_forward_neighbors(seed_chunks: list[dict]) -> list[dict]:
