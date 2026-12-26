@@ -7,3 +7,10 @@ __pycache__/
 
 # Uploaded source PDFs are stored locally and should not be committed.
 storage/documents/
+
+# Local query embedding caches; the active cache lives outside the repository.
+tests/.query_embedding_cache.json
+tests/query_embedding_cache.json
+
+# Local IDE configuration.
+.vscode/
