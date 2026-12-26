@@ -1,8 +1,6 @@
 {
-  "generated_at": "2026-12-23T14:14:15.399481+00:00",
+  "generated_at": "2026-12-25T12:53:32.846948+00:00",
   "split": "dev",
-  "golden_dataset_sha256": "7796087eb9fe974a8b58f17d31aedb2e1dd3c790ebf412777307b75108793fd6",
-  "chunk_stride": 400,
   "metadata": {
     "dataset_id": "tcet_sem_syllabus_eval_seed_33q",
     "schema_version": "1.17",
@@ -28,10 +26,489 @@
     "chunk_size": 500,
     "chunk_overlap": 100
   },
+  "git": {
+    "commit": "4ae0a5b1a5a46061fe416891eaa595014d09ab43",
+    "dirty": true
+  },
+  "chunk_stride": 400,
   "retrieval_candidates": 100,
-  "context_merge_policy": "Merge overlapping/touching chunks from the same document using offsets. Remove duplicated overlap before counting unique context characters.",
-  "control_method": "Plain semantic top-k prefix selected per question to match the expanded context's unique character count as closely as possible.",
+  "neighbor_selection": "app.retrieval.fetch_neighbors (shared with serving)",
+  "control_method": "Plain semantic top-k prefix whose unique context characters are as close as possible to, without exceeding, the expanded context.",
   "configurations": {
+    "top1_forward_only": {
+      "seed_count": 1,
+      "neighbor_mode": "forward_only",
+      "reference_only": false,
+      "question_count": 21,
+      "seed_complete_hits": 4,
+      "expanded_complete_hits": 6,
+      "matched_budget_plain_complete_hits": 5,
+      "recovered_vs_seed": [
+        "Q06",
+        "Q17"
+      ],
+      "regressions_vs_seed": [],
+      "expanded_wins_vs_control": [
+        "Q06"
+      ],
+      "control_wins_vs_expansion": [],
+      "mean_seed_evidence_recall": 0.29285714285714287,
+      "mean_expanded_evidence_recall": 0.39682539682539686,
+      "mean_control_evidence_recall": 0.3333333333333333,
+      "mean_base_unique_characters": 500.0,
+      "mean_expanded_unique_characters": 898.7142857142857,
+      "mean_added_unique_characters": 398.7142857142857,
+      "mean_matched_control_unique_characters": 614.2857142857143,
+      "mean_matched_control_k": 1.2857142857142858,
+      "mean_control_budget_difference": -284.42857142857144,
+      "details": [
+        {
+          "question_id": "Q01",
+          "seed_complete": true,
+          "expanded_complete": true,
+          "matched_budget_plain_complete": true,
+          "seed_evidence_recall": 1.0,
+          "expanded_evidence_recall": 1.0,
+          "control_evidence_recall": 1.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q03",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.0,
+          "control_evidence_recall": 0.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q04",
+          "seed_complete": true,
+          "expanded_complete": true,
+          "matched_budget_plain_complete": true,
+          "seed_evidence_recall": 1.0,
+          "expanded_evidence_recall": 1.0,
+          "control_evidence_recall": 1.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q06",
+          "seed_complete": false,
+          "expanded_complete": true,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.0,
+          "expanded_evidence_recall": 1.0,
+          "control_evidence_recall": 0.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1,
+          "manual_inspection": {
+            "newly_matched_evidence": [
+              {
+                "evidence_id": "Q06-E1",
+                "evidence_text": "3.7 Evaluation Metric (False Positive, False Negative, Accuracy,"
+              },
+              {
+                "evidence_id": "Q06-E2",
+                "evidence_text": "Precision, Recall, F1 score, ROCAUC, Cumulative accuracy \nProfile Curve)"
+              }
+            ],
+            "added_neighbor_chunks": [
+              {
+                "chunk_id": 139,
+                "document_id": 6,
+                "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+                "page_numbers": [
+                  20,
+                  21
+                ],
+                "start_offset": 36800,
+                "end_offset": 37300,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 1,
+                    "direction": "next"
+                  }
+                ],
+                "text": "tion Gain, Gini Index) \n3.6 Issues in DT learning \n3.7 Evaluation Metric (False Positive, False Negative, Accuracy, \n L5 \nCOs PO1 PO2 PO3 PO4 PO5 PO6 PO7 PO8 PO9 PO10 PO11 PSO1 PSO2 \nCO1 3 2 1 1 2 - - - - - - 3 2 \nCO2 3 3 3 2 3 - - - - - 1 3 3 \nCO3 3 3 3 2 3 - - - - - 1 3 3 \nCO4 3 3 3 3 3 - - - - - 1 3 3 \nCO5 3 3 3 3 3 - - - - - 1 3 3 \nCO6 3 3 2 2 3 - - - - - 1 3 2\n21 \n \nPrecision, Recall, F1 score, ROCAUC, Cumulative accuracy \nProfile Curve) \n3.8 Use case \n4 Ensemble Learning 9 L1, L2, L3, L4, "
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "Q07",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.0,
+          "control_evidence_recall": 0.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q09",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.0,
+          "control_evidence_recall": 0.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 873,
+          "added_unique_characters": 373,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -373,
+          "control_budget_shortfall": 373,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q10",
+          "seed_complete": true,
+          "expanded_complete": true,
+          "matched_budget_plain_complete": true,
+          "seed_evidence_recall": 1.0,
+          "expanded_evidence_recall": 1.0,
+          "control_evidence_recall": 1.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 2,
+          "matched_control_unique_characters": 900,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q12",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.0,
+          "control_evidence_recall": 0.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 2,
+          "matched_control_unique_characters": 900,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q14",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.0,
+          "control_evidence_recall": 0.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q15",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.0,
+          "control_evidence_recall": 0.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q16",
+          "seed_complete": true,
+          "expanded_complete": true,
+          "matched_budget_plain_complete": true,
+          "seed_evidence_recall": 1.0,
+          "expanded_evidence_recall": 1.0,
+          "control_evidence_recall": 1.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q17",
+          "seed_complete": false,
+          "expanded_complete": true,
+          "matched_budget_plain_complete": true,
+          "seed_evidence_recall": 0.4,
+          "expanded_evidence_recall": 1.0,
+          "control_evidence_recall": 1.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 2,
+          "matched_control_unique_characters": 900,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1,
+          "manual_inspection": {
+            "newly_matched_evidence": [
+              {
+                "evidence_id": "Q17-E2",
+                "evidence_text": "15/12/2026  Tuesday 10.00 am to 12.00 pm Water Resource Engineering"
+              },
+              {
+                "evidence_id": "Q17-E3",
+                "evidence_text": "16/12/2026  Wednesday 10.00 am to 12.00 pm Professional Elective-II"
+              },
+              {
+                "evidence_id": "Q17-E4",
+                "evidence_text": "17/12/2026  Thursday 10.00 am to 12.00 pm Professional Elective-III"
+              }
+            ],
+            "added_neighbor_chunks": [
+              {
+                "chunk_id": 621,
+                "document_id": 13,
+                "source": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+                "page_numbers": [
+                  5
+                ],
+                "start_offset": 2800,
+                "end_offset": 3300,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 1,
+                    "direction": "next"
+                  }
+                ],
+                "text": "026  Monday 10.00 am to 12.00 pm Quantity Surveying, Estimation and Costing \n15/12/2026  Tuesday 10.00 am to 12.00 pm Water Resource Engineering \n16/12/2026  Wednesday 10.00 am to 12.00 pm Professional Elective-II \n17/12/2026  Thursday 10.00 am to 12.00 pm Professional Elective-III \n18/12/2026  Friday 10.00 am to 12.00 pm Open Elective-II \nSd/- \nController of Examinations \nBranch : Civil Engineering \nYear: B. E.(CBCGS-HME 2023) \nEXAMINATION TIME TABLE \nEND SEMESTER EXAMINATIONS (Supplementary) D"
+              }
+            ]
+          }
+        },
+        {
+          "question_id": "Q19",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.5,
+          "expanded_evidence_recall": 0.75,
+          "control_evidence_recall": 0.75,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 2,
+          "matched_control_unique_characters": 900,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q20",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.0,
+          "control_evidence_recall": 0.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q21",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.3333333333333333,
+          "expanded_evidence_recall": 0.6666666666666666,
+          "control_evidence_recall": 0.3333333333333333,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q24",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.0,
+          "control_evidence_recall": 0.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q25",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.0,
+          "control_evidence_recall": 0.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q26",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.6666666666666666,
+          "expanded_evidence_recall": 0.6666666666666666,
+          "control_evidence_recall": 0.6666666666666666,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q27",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.25,
+          "expanded_evidence_recall": 0.25,
+          "control_evidence_recall": 0.25,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 2,
+          "matched_control_unique_characters": 900,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q30",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.0,
+          "control_evidence_recall": 0.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 1,
+          "matched_control_unique_characters": 500,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q32",
+          "seed_complete": false,
+          "expanded_complete": false,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.0,
+          "control_evidence_recall": 0.0,
+          "base_unique_characters": 500,
+          "expanded_unique_characters": 900,
+          "added_unique_characters": 400,
+          "matched_control_k": 2,
+          "matched_control_unique_characters": 900,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
+        }
+      ]
+    },
     "top1_symmetric": {
       "seed_count": 1,
       "neighbor_mode": "symmetric",
@@ -57,6 +534,9 @@
         "Q26",
         "Q30"
       ],
+      "mean_seed_evidence_recall": 0.29285714285714287,
+      "mean_expanded_evidence_recall": 0.4880952380952381,
+      "mean_control_evidence_recall": 0.44444444444444436,
       "mean_base_unique_characters": 500.0,
       "mean_expanded_unique_characters": 1298.7142857142858,
       "mean_added_unique_characters": 798.7142857142857,
@@ -78,9 +558,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q03",
@@ -96,9 +576,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q04",
@@ -114,9 +594,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q06",
@@ -132,9 +612,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 300,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 2,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -199,9 +679,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q09",
@@ -217,9 +697,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -273,
-          "added_chunk_count": 2,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 273,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 2,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -279,9 +759,9 @@
           "matched_control_k": 3,
           "matched_control_unique_characters": 1300,
           "control_budget_difference": 0,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q12",
@@ -297,9 +777,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 900,
           "control_budget_difference": -400,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q14",
@@ -315,9 +795,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q15",
@@ -333,9 +813,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q16",
@@ -351,9 +831,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q17",
@@ -369,9 +849,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 900,
           "control_budget_difference": -400,
-          "added_chunk_count": 2,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 2,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -439,9 +919,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 900,
           "control_budget_difference": -400,
-          "added_chunk_count": 2,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 2,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -506,9 +986,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q21",
@@ -524,9 +1004,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q24",
@@ -542,9 +1022,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q25",
@@ -560,9 +1040,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q26",
@@ -578,9 +1058,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q27",
@@ -596,9 +1076,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 900,
           "control_budget_difference": -400,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q30",
@@ -614,9 +1094,9 @@
           "matched_control_k": 2,
           "matched_control_unique_characters": 1000,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q32",
@@ -632,35 +1112,42 @@
           "matched_control_k": 3,
           "matched_control_unique_characters": 1300,
           "control_budget_difference": 0,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 2
         }
       ]
     },
-    "top1_forward_only": {
-      "seed_count": 1,
+    "top2_forward_only": {
+      "seed_count": 2,
       "neighbor_mode": "forward_only",
       "reference_only": false,
       "question_count": 21,
-      "seed_complete_hits": 4,
-      "expanded_complete_hits": 6,
-      "matched_budget_plain_complete_hits": 5,
+      "seed_complete_hits": 8,
+      "expanded_complete_hits": 12,
+      "matched_budget_plain_complete_hits": 9,
       "recovered_vs_seed": [
         "Q06",
-        "Q17"
+        "Q09",
+        "Q12",
+        "Q19"
       ],
       "regressions_vs_seed": [],
       "expanded_wins_vs_control": [
-        "Q06"
+        "Q06",
+        "Q12",
+        "Q19"
       ],
       "control_wins_vs_expansion": [],
-      "mean_base_unique_characters": 500.0,
-      "mean_expanded_unique_characters": 898.7142857142857,
-      "mean_added_unique_characters": 398.7142857142857,
-      "mean_matched_control_unique_characters": 614.2857142857143,
-      "mean_matched_control_k": 1.2857142857142858,
-      "mean_control_budget_difference": -284.42857142857144,
+      "mean_seed_evidence_recall": 0.44444444444444436,
+      "mean_expanded_evidence_recall": 0.615079365079365,
+      "mean_control_evidence_recall": 0.5158730158730159,
+      "mean_base_unique_characters": 971.4285714285714,
+      "mean_expanded_unique_characters": 1649.8095238095239,
+      "mean_added_unique_characters": 678.3809523809524,
+      "mean_matched_control_unique_characters": 1374.6666666666667,
+      "mean_matched_control_k": 2.9047619047619047,
+      "mean_control_budget_difference": -275.14285714285717,
       "details": [
         {
           "question_id": "Q01",
@@ -670,15 +1157,15 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1800,
+          "added_unique_characters": 800,
+          "matched_control_k": 3,
+          "matched_control_unique_characters": 1500,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q03",
@@ -688,15 +1175,15 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1800,
+          "added_unique_characters": 800,
+          "matched_control_k": 3,
+          "matched_control_unique_characters": 1500,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q04",
@@ -706,15 +1193,15 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1800,
+          "added_unique_characters": 800,
+          "matched_control_k": 3,
+          "matched_control_unique_characters": 1500,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q06",
@@ -724,15 +1211,15 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1800,
+          "added_unique_characters": 800,
+          "matched_control_k": 3,
+          "matched_control_unique_characters": 1500,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400,
+          "added_chunk_count": 2,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -762,6 +1249,24 @@
                   }
                 ],
                 "text": "tion Gain, Gini Index) \n3.6 Issues in DT learning \n3.7 Evaluation Metric (False Positive, False Negative, Accuracy, \n L5 \nCOs PO1 PO2 PO3 PO4 PO5 PO6 PO7 PO8 PO9 PO10 PO11 PSO1 PSO2 \nCO1 3 2 1 1 2 - - - - - - 3 2 \nCO2 3 3 3 2 3 - - - - - 1 3 3 \nCO3 3 3 3 2 3 - - - - - 1 3 3 \nCO4 3 3 3 3 3 - - - - - 1 3 3 \nCO5 3 3 3 3 3 - - - - - 1 3 3 \nCO6 3 3 2 2 3 - - - - - 1 3 2\n21 \n \nPrecision, Recall, F1 score, ROCAUC, Cumulative accuracy \nProfile Curve) \n3.8 Use case \n4 Ensemble Learning 9 L1, L2, L3, L4, "
+              },
+              {
+                "chunk_id": 136,
+                "document_id": 6,
+                "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+                "page_numbers": [
+                  19,
+                  20
+                ],
+                "start_offset": 35600,
+                "end_offset": 36100,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 2,
+                    "direction": "next"
+                  }
+                ],
+                "text": "vised learning concepts and \ndimensionality reduction techniques to analyze \ndata and assess outcomes.      \nL1, L2, L3, L4, L5 1,2,4,5,11 1,2\n20 \n \n6 Optimize machine learning models using \nappropriate techniques and evaluate performance \nimprovements. \n \nL1, L2, L3 1,2,5,11 1 \n \n \n \n \nDetailed Syllabus: \nModul\ne No. \nTopics Hrs. Cognitive \nlevels of \nattainment as \nper Bloom’s \nTaxonomy \n1 Introduction to Machine Learning 7 L1, L2. L3 \n1.1 Machine Learning terminology \n1.2 Types of Machine Lea"
               }
             ]
           }
@@ -774,33 +1279,77 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1800,
+          "added_unique_characters": 800,
+          "matched_control_k": 3,
+          "matched_control_unique_characters": 1500,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q09",
           "seed_complete": false,
-          "expanded_complete": false,
-          "matched_budget_plain_complete": false,
+          "expanded_complete": true,
+          "matched_budget_plain_complete": true,
           "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 873,
-          "added_unique_characters": 373,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
-          "control_budget_difference": -373,
-          "added_chunk_count": 1,
+          "expanded_evidence_recall": 1.0,
+          "control_evidence_recall": 1.0,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1673,
+          "added_unique_characters": 673,
+          "matched_control_k": 4,
+          "matched_control_unique_characters": 1673,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 373
+          "added_chunk_count": 2,
+          "manual_inspection": {
+            "newly_matched_evidence": [
+              {
+                "evidence_id": "Q09-E1",
+                "evidence_text": "All concerned students are hereby instructed to verify their details carefully. Any further corrections,  \nif required, must be communicated to the Examination Section via email at \ntcet.exam@thakureducation.org on or before 10 November 2026, by 4:00 p.m."
+              }
+            ],
+            "added_neighbor_chunks": [
+              {
+                "chunk_id": 582,
+                "document_id": 10,
+                "source": "Verification and Final Correction of Convocation Data – May 2026..pdf",
+                "page_numbers": [
+                  1
+                ],
+                "start_offset": 1200,
+                "end_offset": 1673,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 1,
+                    "direction": "next"
+                  }
+                ],
+                "text": "rections will be entertained after 4:00 p.m. on 10 November 2026 under \nany circumstances. \nStudents are advised to complete the verification process within the prescribed timeline to avoid \nany discrepancies in their convocation records. \n \n \n                 Sd/- \nPrincipal       \n                                                  \n                  COPY TO: VICE PRINCIPAL /ALL DEANS / HODS / ALL SECTION INCHARGES/ OFFICE / ACCOUNTS / WEBSIT E        \nUPLOADING / ERP\n"
+              },
+              {
+                "chunk_id": 580,
+                "document_id": 10,
+                "source": "Verification and Final Correction of Convocation Data – May 2026..pdf",
+                "page_numbers": [
+                  1
+                ],
+                "start_offset": 400,
+                "end_offset": 900,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 2,
+                    "direction": "next"
+                  }
+                ],
+                "text": "ion of Convocation Data – May 2026. \n \nThis is to inform all concerned students that the Convocation Data (May 2026) has been updated \nby incorporating the corrections received from students. \nThe updated data is available at the following location: \nhttps://www.tcetmumbai.in » Examinations » Updated Convocation Data (May 2026) \nAll concerned students are hereby instructed to verify their details carefully. Any further corrections,  \nif required, must be communicated to the Examination Section v"
+              }
+            ]
+          }
         },
         {
           "question_id": "Q10",
@@ -810,51 +1359,78 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
+          "base_unique_characters": 900,
+          "expanded_unique_characters": 1273,
+          "added_unique_characters": 373,
           "matched_control_k": 2,
           "matched_control_unique_characters": 900,
-          "control_budget_difference": 0,
-          "added_chunk_count": 1,
+          "control_budget_difference": -373,
+          "control_budget_shortfall": 373,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 1
         },
         {
           "question_id": "Q12",
           "seed_complete": false,
-          "expanded_complete": false,
+          "expanded_complete": true,
           "matched_budget_plain_complete": false,
           "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
+          "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
+          "base_unique_characters": 900,
+          "expanded_unique_characters": 1300,
           "added_unique_characters": 400,
           "matched_control_k": 2,
           "matched_control_unique_characters": 900,
-          "control_budget_difference": 0,
-          "added_chunk_count": 1,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 1,
+          "manual_inspection": {
+            "newly_matched_evidence": [
+              {
+                "evidence_id": "Q12-E1",
+                "evidence_text": "No learner shall be allowed to appear for the Dissertation and viva voce\nexamination unless s/he has satisfactorily kept the terms for the semester I,\nII and III and passed fully in semester I, II and III examinations."
+              }
+            ],
+            "added_neighbor_chunks": [
+              {
+                "chunk_id": 589,
+                "document_id": 11,
+                "source": "TCET - Thakur College Of Engineering and Technology.pdf",
+                "page_numbers": [
+                  2
+                ],
+                "start_offset": 2000,
+                "end_offset": 2500,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 2,
+                    "direction": "next"
+                  }
+                ],
+                "text": "mination unless s/he has satisfactorily kept the terms for the semester I,\nII and III and passed fully in semester I, II and III examinations.\n BCA\nEligibility Criteria for Admission to Subsequent\nHigher Year\nA candidate shall be allowed to keep term for Semester II irrespective of\ngrades obtained in each course of Semester-I.\nA candidate shall be allowed to keep term for Semester III if s/he passes\neach of Semester I & Semester II.\nOR\nS/he fails in not more than seven heads of passing of which "
+              }
+            ]
+          }
         },
         {
           "question_id": "Q14",
-          "seed_complete": false,
-          "expanded_complete": false,
-          "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "seed_complete": true,
+          "expanded_complete": true,
+          "matched_budget_plain_complete": true,
+          "seed_evidence_recall": 1.0,
+          "expanded_evidence_recall": 1.0,
+          "control_evidence_recall": 1.0,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1800,
+          "added_unique_characters": 800,
+          "matched_control_k": 3,
+          "matched_control_unique_characters": 1500,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q15",
@@ -864,15 +1440,15 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1800,
+          "added_unique_characters": 800,
+          "matched_control_k": 3,
+          "matched_control_unique_characters": 1500,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q16",
@@ -882,86 +1458,79 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1800,
+          "added_unique_characters": 800,
+          "matched_control_k": 3,
+          "matched_control_unique_characters": 1495,
+          "control_budget_difference": -305,
+          "control_budget_shortfall": 305,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q17",
-          "seed_complete": false,
+          "seed_complete": true,
           "expanded_complete": true,
           "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 0.4,
+          "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
+          "base_unique_characters": 900,
+          "expanded_unique_characters": 1300,
           "added_unique_characters": 400,
           "matched_control_k": 2,
           "matched_control_unique_characters": 900,
-          "control_budget_difference": 0,
-          "added_chunk_count": 1,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0,
+          "added_chunk_count": 1
+        },
+        {
+          "question_id": "Q19",
+          "seed_complete": false,
+          "expanded_complete": true,
+          "matched_budget_plain_complete": false,
+          "seed_evidence_recall": 0.75,
+          "expanded_evidence_recall": 1.0,
+          "control_evidence_recall": 0.75,
+          "base_unique_characters": 900,
+          "expanded_unique_characters": 1300,
+          "added_unique_characters": 400,
+          "matched_control_k": 2,
+          "matched_control_unique_characters": 900,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
-                "evidence_id": "Q17-E2",
-                "evidence_text": "15/12/2026  Tuesday 10.00 am to 12.00 pm Water Resource Engineering"
-              },
-              {
-                "evidence_id": "Q17-E3",
-                "evidence_text": "16/12/2026  Wednesday 10.00 am to 12.00 pm Professional Elective-II"
-              },
-              {
-                "evidence_id": "Q17-E4",
-                "evidence_text": "17/12/2026  Thursday 10.00 am to 12.00 pm Professional Elective-III"
+                "evidence_id": "Q19-E4",
+                "evidence_text": "PSO 4: Ability to use Artificial Intelligence and Machine Learning models on\ndata for enabling better decision making."
               }
             ],
             "added_neighbor_chunks": [
               {
-                "chunk_id": 621,
-                "document_id": 13,
-                "source": "BE All Branches Ese Esamination (Supplementary) Timetable Dec 2026.pdf",
+                "chunk_id": 638,
+                "document_id": 14,
+                "source": "course book.pdf",
                 "page_numbers": [
+                  4,
                   5
                 ],
-                "start_offset": 2800,
-                "end_offset": 3300,
+                "start_offset": 2000,
+                "end_offset": 2500,
                 "neighbor_links": [
                   {
                     "seed_rank": 1,
                     "direction": "next"
                   }
                 ],
-                "text": "026  Monday 10.00 am to 12.00 pm Quantity Surveying, Estimation and Costing \n15/12/2026  Tuesday 10.00 am to 12.00 pm Water Resource Engineering \n16/12/2026  Wednesday 10.00 am to 12.00 pm Professional Elective-II \n17/12/2026  Thursday 10.00 am to 12.00 pm Professional Elective-III \n18/12/2026  Friday 10.00 am to 12.00 pm Open Elective-II \nSd/- \nController of Examinations \nBranch : Civil Engineering \nYear: B. E.(CBCGS-HME 2023) \nEXAMINATION TIME TABLE \nEND SEMESTER EXAMINATIONS (Supplementary) D"
+                "text": "Ability to use Artificial Intelligence and Machine Learning models on\ndata for enabling better decision making.\nPO 1   ENGINEERING KNOWLEDGE:\nApply Knowledge of Mathematics, Science, engineering fundamentals and an\nengineering specialization to the solution of complex engineering problems\nPO 2   PROBLEM ANALYSIS: \nIdentify, formulate, research literature, and analyze complex engineering\nproblems reaching substantiated conclusions using first principles of\nmathematics, natural sciences, and engin"
               }
             ]
           }
-        },
-        {
-          "question_id": "Q19",
-          "seed_complete": false,
-          "expanded_complete": false,
-          "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.5,
-          "expanded_evidence_recall": 0.75,
-          "control_evidence_recall": 0.75,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 2,
-          "matched_control_unique_characters": 900,
-          "control_budget_difference": 0,
-          "added_chunk_count": 1,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
         },
         {
           "question_id": "Q20",
@@ -971,15 +1540,15 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1800,
+          "added_unique_characters": 800,
+          "matched_control_k": 3,
+          "matched_control_unique_characters": 1500,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q21",
@@ -988,16 +1557,16 @@
           "matched_budget_plain_complete": false,
           "seed_evidence_recall": 0.3333333333333333,
           "expanded_evidence_recall": 0.6666666666666666,
-          "control_evidence_recall": 0.3333333333333333,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "control_evidence_recall": 0.5,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1800,
+          "added_unique_characters": 800,
+          "matched_control_k": 4,
+          "matched_control_unique_characters": 1800,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q24",
@@ -1007,15 +1576,15 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1800,
+          "added_unique_characters": 800,
+          "matched_control_k": 3,
+          "matched_control_unique_characters": 1500,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q25",
@@ -1024,34 +1593,34 @@
           "matched_budget_plain_complete": false,
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "control_evidence_recall": 0.3333333333333333,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1800,
+          "added_unique_characters": 800,
+          "matched_control_k": 4,
+          "matched_control_unique_characters": 1800,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q26",
-          "seed_complete": false,
-          "expanded_complete": false,
-          "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.6666666666666666,
-          "expanded_evidence_recall": 0.6666666666666666,
-          "control_evidence_recall": 0.6666666666666666,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
+          "seed_complete": true,
+          "expanded_complete": true,
+          "matched_budget_plain_complete": true,
+          "seed_evidence_recall": 1.0,
+          "expanded_evidence_recall": 1.0,
+          "control_evidence_recall": 1.0,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1800,
+          "added_unique_characters": 800,
+          "matched_control_k": 3,
+          "matched_control_unique_characters": 1400,
           "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q27",
@@ -1061,33 +1630,33 @@
           "seed_evidence_recall": 0.25,
           "expanded_evidence_recall": 0.25,
           "control_evidence_recall": 0.25,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
+          "base_unique_characters": 900,
+          "expanded_unique_characters": 1300,
           "added_unique_characters": 400,
           "matched_control_k": 2,
           "matched_control_unique_characters": 900,
-          "control_budget_difference": 0,
-          "added_chunk_count": 1,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 1
         },
         {
           "question_id": "Q30",
-          "seed_complete": false,
-          "expanded_complete": false,
-          "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
-          "added_unique_characters": 400,
-          "matched_control_k": 1,
-          "matched_control_unique_characters": 500,
+          "seed_complete": true,
+          "expanded_complete": true,
+          "matched_budget_plain_complete": true,
+          "seed_evidence_recall": 1.0,
+          "expanded_evidence_recall": 1.0,
+          "control_evidence_recall": 1.0,
+          "base_unique_characters": 1000,
+          "expanded_unique_characters": 1800,
+          "added_unique_characters": 800,
+          "matched_control_k": 3,
+          "matched_control_unique_characters": 1400,
           "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q32",
@@ -1097,15 +1666,15 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 500,
-          "expanded_unique_characters": 900,
+          "base_unique_characters": 900,
+          "expanded_unique_characters": 1300,
           "added_unique_characters": 400,
-          "matched_control_k": 2,
-          "matched_control_unique_characters": 900,
+          "matched_control_k": 3,
+          "matched_control_unique_characters": 1300,
           "control_budget_difference": 0,
-          "added_chunk_count": 1,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 1
         }
       ]
     },
@@ -1131,6 +1700,9 @@
       "control_wins_vs_expansion": [
         "Q32"
       ],
+      "mean_seed_evidence_recall": 0.44444444444444436,
+      "mean_expanded_evidence_recall": 0.6785714285714286,
+      "mean_control_evidence_recall": 0.6309523809523809,
       "mean_base_unique_characters": 971.4285714285714,
       "mean_expanded_unique_characters": 2287.904761904762,
       "mean_added_unique_characters": 1316.4761904761904,
@@ -1152,9 +1724,9 @@
           "matched_control_k": 5,
           "matched_control_unique_characters": 2400,
           "control_budget_difference": -100,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q03",
@@ -1170,9 +1742,9 @@
           "matched_control_k": 5,
           "matched_control_unique_characters": 2500,
           "control_budget_difference": -100,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q04",
@@ -1188,9 +1760,9 @@
           "matched_control_k": 5,
           "matched_control_unique_characters": 2500,
           "control_budget_difference": -100,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q06",
@@ -1206,9 +1778,9 @@
           "matched_control_k": 5,
           "matched_control_unique_characters": 2200,
           "control_budget_difference": -300,
-          "added_chunk_count": 4,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 300,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 4,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -1308,9 +1880,9 @@
           "matched_control_k": 5,
           "matched_control_unique_characters": 2500,
           "control_budget_difference": -100,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q09",
@@ -1326,9 +1898,9 @@
           "matched_control_k": 4,
           "matched_control_unique_characters": 1673,
           "control_budget_difference": 0,
-          "added_chunk_count": 2,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 0,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 2,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -1392,9 +1964,9 @@
           "matched_control_k": 4,
           "matched_control_unique_characters": 1673,
           "control_budget_difference": 0,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q12",
@@ -1410,9 +1982,9 @@
           "matched_control_k": 3,
           "matched_control_unique_characters": 1400,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 300,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 2,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -1472,9 +2044,9 @@
           "matched_control_k": 5,
           "matched_control_unique_characters": 2500,
           "control_budget_difference": -100,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q15",
@@ -1490,9 +2062,9 @@
           "matched_control_k": 5,
           "matched_control_unique_characters": 2400,
           "control_budget_difference": -200,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q16",
@@ -1508,9 +2080,9 @@
           "matched_control_k": 5,
           "matched_control_unique_characters": 2295,
           "control_budget_difference": -305,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 305,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 305
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q17",
@@ -1526,9 +2098,9 @@
           "matched_control_k": 3,
           "matched_control_unique_characters": 1400,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q19",
@@ -1544,9 +2116,9 @@
           "matched_control_k": 3,
           "matched_control_unique_characters": 1400,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 300,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 2,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -1607,9 +2179,9 @@
           "matched_control_k": 5,
           "matched_control_unique_characters": 2500,
           "control_budget_difference": -100,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q21",
@@ -1625,9 +2197,9 @@
           "matched_control_k": 5,
           "matched_control_unique_characters": 2200,
           "control_budget_difference": -400,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q24",
@@ -1643,9 +2215,9 @@
           "matched_control_k": 5,
           "matched_control_unique_characters": 2500,
           "control_budget_difference": -100,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q25",
@@ -1661,9 +2233,9 @@
           "matched_control_k": 5,
           "matched_control_unique_characters": 2300,
           "control_budget_difference": -300,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q26",
@@ -1679,9 +2251,9 @@
           "matched_control_k": 5,
           "matched_control_unique_characters": 2300,
           "control_budget_difference": -300,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q27",
@@ -1697,9 +2269,9 @@
           "matched_control_k": 4,
           "matched_control_unique_characters": 1700,
           "control_budget_difference": 0,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q30",
@@ -1715,9 +2287,9 @@
           "matched_control_k": 5,
           "matched_control_unique_characters": 2400,
           "control_budget_difference": -200,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q32",
@@ -1733,39 +2305,41 @@
           "matched_control_k": 4,
           "matched_control_unique_characters": 1700,
           "control_budget_difference": 0,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 2
         }
       ]
     },
-    "top2_forward_only": {
-      "seed_count": 2,
+    "top3_forward_only": {
+      "seed_count": 3,
       "neighbor_mode": "forward_only",
       "reference_only": false,
       "question_count": 21,
-      "seed_complete_hits": 8,
-      "expanded_complete_hits": 12,
-      "matched_budget_plain_complete_hits": 9,
+      "seed_complete_hits": 9,
+      "expanded_complete_hits": 13,
+      "matched_budget_plain_complete_hits": 11,
       "recovered_vs_seed": [
         "Q06",
-        "Q09",
         "Q12",
-        "Q19"
+        "Q19",
+        "Q32"
       ],
       "regressions_vs_seed": [],
       "expanded_wins_vs_control": [
-        "Q06",
         "Q12",
         "Q19"
       ],
       "control_wins_vs_expansion": [],
-      "mean_base_unique_characters": 971.4285714285714,
-      "mean_expanded_unique_characters": 1649.8095238095239,
-      "mean_added_unique_characters": 678.3809523809524,
-      "mean_matched_control_unique_characters": 1374.6666666666667,
-      "mean_matched_control_k": 2.9047619047619047,
-      "mean_control_budget_difference": -275.14285714285717,
+      "mean_seed_evidence_recall": 0.5,
+      "mean_expanded_evidence_recall": 0.6746031746031745,
+      "mean_control_evidence_recall": 0.6309523809523809,
+      "mean_base_unique_characters": 1433.095238095238,
+      "mean_expanded_unique_characters": 2335.285714285714,
+      "mean_added_unique_characters": 902.1904761904761,
+      "mean_matched_control_unique_characters": 2163.8571428571427,
+      "mean_matched_control_k": 4.619047619047619,
+      "mean_control_budget_difference": -171.42857142857142,
       "details": [
         {
           "question_id": "Q01",
@@ -1775,15 +2349,15 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1000,
-          "expanded_unique_characters": 1800,
-          "added_unique_characters": 800,
-          "matched_control_k": 3,
-          "matched_control_unique_characters": 1500,
-          "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "base_unique_characters": 1500,
+          "expanded_unique_characters": 2600,
+          "added_unique_characters": 1100,
+          "matched_control_k": 5,
+          "matched_control_unique_characters": 2400,
+          "control_budget_difference": -200,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q03",
@@ -1793,15 +2367,15 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 1000,
-          "expanded_unique_characters": 1800,
-          "added_unique_characters": 800,
-          "matched_control_k": 3,
-          "matched_control_unique_characters": 1500,
-          "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "base_unique_characters": 1500,
+          "expanded_unique_characters": 2700,
+          "added_unique_characters": 1200,
+          "matched_control_k": 5,
+          "matched_control_unique_characters": 2500,
+          "control_budget_difference": -200,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q04",
@@ -1811,33 +2385,33 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1000,
-          "expanded_unique_characters": 1800,
-          "added_unique_characters": 800,
-          "matched_control_k": 3,
-          "matched_control_unique_characters": 1500,
-          "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "base_unique_characters": 1500,
+          "expanded_unique_characters": 2700,
+          "added_unique_characters": 1200,
+          "matched_control_k": 5,
+          "matched_control_unique_characters": 2500,
+          "control_budget_difference": -200,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q06",
           "seed_complete": false,
           "expanded_complete": true,
-          "matched_budget_plain_complete": false,
+          "matched_budget_plain_complete": true,
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 0.0,
-          "base_unique_characters": 1000,
-          "expanded_unique_characters": 1800,
-          "added_unique_characters": 800,
-          "matched_control_k": 3,
-          "matched_control_unique_characters": 1500,
-          "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_evidence_recall": 1.0,
+          "base_unique_characters": 1500,
+          "expanded_unique_characters": 2700,
+          "added_unique_characters": 1200,
+          "matched_control_k": 6,
+          "matched_control_unique_characters": 2700,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300,
+          "added_chunk_count": 3,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -1885,6 +2459,23 @@
                   }
                 ],
                 "text": "vised learning concepts and \ndimensionality reduction techniques to analyze \ndata and assess outcomes.      \nL1, L2, L3, L4, L5 1,2,4,5,11 1,2\n20 \n \n6 Optimize machine learning models using \nappropriate techniques and evaluate performance \nimprovements. \n \nL1, L2, L3 1,2,5,11 1 \n \n \n \n \nDetailed Syllabus: \nModul\ne No. \nTopics Hrs. Cognitive \nlevels of \nattainment as \nper Bloom’s \nTaxonomy \n1 Introduction to Machine Learning 7 L1, L2. L3 \n1.1 Machine Learning terminology \n1.2 Types of Machine Lea"
+              },
+              {
+                "chunk_id": 142,
+                "document_id": 6,
+                "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+                "page_numbers": [
+                  21
+                ],
+                "start_offset": 38000,
+                "end_offset": 38500,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 3,
+                    "direction": "next"
+                  }
+                ],
+                "text": "rincipal                                             \nComponent Analysis, Linear Discriminated Analysis, Independent \nComponent Analysis. \n5.3   Reinforcement Learning Fundamentals: \nDefining reinforcement learning, its applic ations, and how it \ndiffers from other machine learning techniques.   \n6 Optimization Techniques 6 L1, L2, L3 \n 6.1 Cross Validation techniques and types \n6.2 Grid Searchand Random Search method \n6.3 Imbalanced data and appropriate Evaluation Metrics \n  6.4 Model selection"
               }
             ]
           }
@@ -1897,77 +2488,33 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 1000,
-          "expanded_unique_characters": 1800,
-          "added_unique_characters": 800,
-          "matched_control_k": 3,
-          "matched_control_unique_characters": 1500,
-          "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "base_unique_characters": 1500,
+          "expanded_unique_characters": 2700,
+          "added_unique_characters": 1200,
+          "matched_control_k": 5,
+          "matched_control_unique_characters": 2500,
+          "control_budget_difference": -200,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q09",
-          "seed_complete": false,
+          "seed_complete": true,
           "expanded_complete": true,
           "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 0.0,
+          "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1000,
+          "base_unique_characters": 1300,
           "expanded_unique_characters": 1673,
-          "added_unique_characters": 673,
+          "added_unique_characters": 373,
           "matched_control_k": 4,
           "matched_control_unique_characters": 1673,
           "control_budget_difference": 0,
-          "added_chunk_count": 2,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 0,
-          "manual_inspection": {
-            "newly_matched_evidence": [
-              {
-                "evidence_id": "Q09-E1",
-                "evidence_text": "All concerned students are hereby instructed to verify their details carefully. Any further corrections,  \nif required, must be communicated to the Examination Section via email at \ntcet.exam@thakureducation.org on or before 10 November 2026, by 4:00 p.m."
-              }
-            ],
-            "added_neighbor_chunks": [
-              {
-                "chunk_id": 582,
-                "document_id": 10,
-                "source": "Verification and Final Correction of Convocation Data – May 2026..pdf",
-                "page_numbers": [
-                  1
-                ],
-                "start_offset": 1200,
-                "end_offset": 1673,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 1,
-                    "direction": "next"
-                  }
-                ],
-                "text": "rections will be entertained after 4:00 p.m. on 10 November 2026 under \nany circumstances. \nStudents are advised to complete the verification process within the prescribed timeline to avoid \nany discrepancies in their convocation records. \n \n \n                 Sd/- \nPrincipal       \n                                                  \n                  COPY TO: VICE PRINCIPAL /ALL DEANS / HODS / ALL SECTION INCHARGES/ OFFICE / ACCOUNTS / WEBSIT E        \nUPLOADING / ERP\n"
-              },
-              {
-                "chunk_id": 580,
-                "document_id": 10,
-                "source": "Verification and Final Correction of Convocation Data – May 2026..pdf",
-                "page_numbers": [
-                  1
-                ],
-                "start_offset": 400,
-                "end_offset": 900,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 2,
-                    "direction": "next"
-                  }
-                ],
-                "text": "ion of Convocation Data – May 2026. \n \nThis is to inform all concerned students that the Convocation Data (May 2026) has been updated \nby incorporating the corrections received from students. \nThe updated data is available at the following location: \nhttps://www.tcetmumbai.in » Examinations » Updated Convocation Data (May 2026) \nAll concerned students are hereby instructed to verify their details carefully. Any further corrections,  \nif required, must be communicated to the Examination Section v"
-              }
-            ]
-          }
+          "control_budget_unreachable": false,
+          "added_chunk_count": 1
         },
         {
           "question_id": "Q10",
@@ -1977,15 +2524,15 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 900,
-          "expanded_unique_characters": 1273,
+          "base_unique_characters": 1300,
+          "expanded_unique_characters": 1673,
           "added_unique_characters": 373,
-          "matched_control_k": 2,
-          "matched_control_unique_characters": 900,
-          "control_budget_difference": -373,
-          "added_chunk_count": 1,
+          "matched_control_k": 4,
+          "matched_control_unique_characters": 1673,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 373
+          "added_chunk_count": 1
         },
         {
           "question_id": "Q12",
@@ -1995,15 +2542,15 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 900,
-          "expanded_unique_characters": 1300,
-          "added_unique_characters": 400,
-          "matched_control_k": 2,
-          "matched_control_unique_characters": 900,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "base_unique_characters": 1400,
+          "expanded_unique_characters": 2200,
+          "added_unique_characters": 800,
+          "matched_control_k": 4,
+          "matched_control_unique_characters": 1900,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400,
+          "added_chunk_count": 2,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -2028,6 +2575,23 @@
                   }
                 ],
                 "text": "mination unless s/he has satisfactorily kept the terms for the semester I,\nII and III and passed fully in semester I, II and III examinations.\n BCA\nEligibility Criteria for Admission to Subsequent\nHigher Year\nA candidate shall be allowed to keep term for Semester II irrespective of\ngrades obtained in each course of Semester-I.\nA candidate shall be allowed to keep term for Semester III if s/he passes\neach of Semester I & Semester II.\nOR\nS/he fails in not more than seven heads of passing of which "
+              },
+              {
+                "chunk_id": 592,
+                "document_id": 11,
+                "source": "TCET - Thakur College Of Engineering and Technology.pdf",
+                "page_numbers": [
+                  2
+                ],
+                "start_offset": 3200,
+                "end_offset": 3700,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 3,
+                    "direction": "next"
+                  }
+                ],
+                "text": "or Admission to Subsequent\nHigher Year\nA learner shall be allowed to keep term for Semester II irrespective of\ngrades obtained in each course of Semester I.\nA learner shall be allowed to keep term for Semester III if s/he passes each\nof Semester I and Semester II.\nOR\nS/he fails in not more than four heads of passing of Semester I and\nSemester II taken together.\nA learner shall be allowed to keep term for Semester IV irrespective of\ngrades obtained in each course of Semester III.\n BBA\nLast Update"
               }
             ]
           }
@@ -2040,15 +2604,15 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1000,
-          "expanded_unique_characters": 1800,
-          "added_unique_characters": 800,
-          "matched_control_k": 3,
-          "matched_control_unique_characters": 1500,
-          "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "base_unique_characters": 1500,
+          "expanded_unique_characters": 2700,
+          "added_unique_characters": 1200,
+          "matched_control_k": 5,
+          "matched_control_unique_characters": 2500,
+          "control_budget_difference": -200,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q15",
@@ -2058,15 +2622,15 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 1000,
-          "expanded_unique_characters": 1800,
-          "added_unique_characters": 800,
-          "matched_control_k": 3,
-          "matched_control_unique_characters": 1500,
+          "base_unique_characters": 1500,
+          "expanded_unique_characters": 2700,
+          "added_unique_characters": 1200,
+          "matched_control_k": 5,
+          "matched_control_unique_characters": 2400,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q16",
@@ -2076,15 +2640,15 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1000,
-          "expanded_unique_characters": 1800,
+          "base_unique_characters": 1495,
+          "expanded_unique_characters": 2295,
           "added_unique_characters": 800,
-          "matched_control_k": 3,
-          "matched_control_unique_characters": 1495,
-          "control_budget_difference": -305,
-          "added_chunk_count": 2,
+          "matched_control_k": 5,
+          "matched_control_unique_characters": 2295,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 305
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q17",
@@ -2094,15 +2658,15 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 900,
-          "expanded_unique_characters": 1300,
-          "added_unique_characters": 400,
-          "matched_control_k": 2,
-          "matched_control_unique_characters": 900,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "base_unique_characters": 1400,
+          "expanded_unique_characters": 2200,
+          "added_unique_characters": 800,
+          "matched_control_k": 4,
+          "matched_control_unique_characters": 1900,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q19",
@@ -2112,15 +2676,15 @@
           "seed_evidence_recall": 0.75,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 0.75,
-          "base_unique_characters": 900,
-          "expanded_unique_characters": 1300,
-          "added_unique_characters": 400,
-          "matched_control_k": 2,
-          "matched_control_unique_characters": 900,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "base_unique_characters": 1400,
+          "expanded_unique_characters": 2200,
+          "added_unique_characters": 800,
+          "matched_control_k": 4,
+          "matched_control_unique_characters": 1900,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400,
+          "added_chunk_count": 2,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -2146,6 +2710,24 @@
                   }
                 ],
                 "text": "Ability to use Artificial Intelligence and Machine Learning models on\ndata for enabling better decision making.\nPO 1   ENGINEERING KNOWLEDGE:\nApply Knowledge of Mathematics, Science, engineering fundamentals and an\nengineering specialization to the solution of complex engineering problems\nPO 2   PROBLEM ANALYSIS: \nIdentify, formulate, research literature, and analyze complex engineering\nproblems reaching substantiated conclusions using first principles of\nmathematics, natural sciences, and engin"
+              },
+              {
+                "chunk_id": 560,
+                "document_id": 8,
+                "source": "sem VI Syllabus updated (1).pdf",
+                "page_numbers": [
+                  70,
+                  71
+                ],
+                "start_offset": 131600,
+                "end_offset": 132100,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 3,
+                    "direction": "next"
+                  }
+                ],
+                "text": "L3 \n \n \nPO3, PO5 \n   \n  PSO3 \n    4 \nContainerize AI applications and deploy them using Docker \nand Kubernetes. L3, L4 \nPO2, PO5, \nPO6 \n   \n PSO3 \n5 \nMonitor AI applications using Prometheus and manage \ninfrastructure using Terraform. L3, L4 \nPO5, PO7    \n PSO2 \n6 \nPerform unit testing, data version control, and secrets \nmanagement effectively. L3, L4 \nPO2, PO5, \nPO12 \n   \n PSO3\nSr. \nNo. \nPractical/ Experiment Topic Hrs. Cognitive levels of \nattainment as per \nBloom’s \nTaxonomy \n1 Introduction t"
               }
             ]
           }
@@ -2158,33 +2740,33 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 1000,
-          "expanded_unique_characters": 1800,
-          "added_unique_characters": 800,
-          "matched_control_k": 3,
-          "matched_control_unique_characters": 1500,
-          "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "base_unique_characters": 1500,
+          "expanded_unique_characters": 2700,
+          "added_unique_characters": 1200,
+          "matched_control_k": 5,
+          "matched_control_unique_characters": 2500,
+          "control_budget_difference": -200,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q21",
           "seed_complete": false,
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.3333333333333333,
+          "seed_evidence_recall": 0.5,
           "expanded_evidence_recall": 0.6666666666666666,
-          "control_evidence_recall": 0.5,
-          "base_unique_characters": 1000,
-          "expanded_unique_characters": 1800,
+          "control_evidence_recall": 0.6666666666666666,
+          "base_unique_characters": 1400,
+          "expanded_unique_characters": 2200,
           "added_unique_characters": 800,
-          "matched_control_k": 4,
-          "matched_control_unique_characters": 1800,
+          "matched_control_k": 5,
+          "matched_control_unique_characters": 2200,
           "control_budget_difference": 0,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q24",
@@ -2194,15 +2776,15 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 1000,
-          "expanded_unique_characters": 1800,
-          "added_unique_characters": 800,
-          "matched_control_k": 3,
-          "matched_control_unique_characters": 1500,
-          "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "base_unique_characters": 1500,
+          "expanded_unique_characters": 2700,
+          "added_unique_characters": 1200,
+          "matched_control_k": 5,
+          "matched_control_unique_characters": 2500,
+          "control_budget_difference": -200,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q25",
@@ -2212,15 +2794,15 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
           "control_evidence_recall": 0.3333333333333333,
-          "base_unique_characters": 1000,
-          "expanded_unique_characters": 1800,
+          "base_unique_characters": 1400,
+          "expanded_unique_characters": 2200,
           "added_unique_characters": 800,
           "matched_control_k": 4,
           "matched_control_unique_characters": 1800,
-          "control_budget_difference": 0,
-          "added_chunk_count": 2,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q26",
@@ -2230,15 +2812,15 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1000,
-          "expanded_unique_characters": 1800,
+          "base_unique_characters": 1400,
+          "expanded_unique_characters": 2200,
           "added_unique_characters": 800,
-          "matched_control_k": 3,
-          "matched_control_unique_characters": 1400,
-          "control_budget_difference": -400,
-          "added_chunk_count": 2,
+          "matched_control_k": 4,
+          "matched_control_unique_characters": 1900,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q27",
@@ -2246,17 +2828,17 @@
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
           "seed_evidence_recall": 0.25,
-          "expanded_evidence_recall": 0.25,
-          "control_evidence_recall": 0.25,
-          "base_unique_characters": 900,
-          "expanded_unique_characters": 1300,
-          "added_unique_characters": 400,
-          "matched_control_k": 2,
-          "matched_control_unique_characters": 900,
-          "control_budget_difference": -400,
-          "added_chunk_count": 1,
+          "expanded_evidence_recall": 0.5,
+          "control_evidence_recall": 0.5,
+          "base_unique_characters": 1400,
+          "expanded_unique_characters": 2100,
+          "added_unique_characters": 700,
+          "matched_control_k": 5,
+          "matched_control_unique_characters": 2100,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q30",
@@ -2266,33 +2848,66 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1000,
-          "expanded_unique_characters": 1800,
+          "base_unique_characters": 1400,
+          "expanded_unique_characters": 2200,
           "added_unique_characters": 800,
-          "matched_control_k": 3,
-          "matched_control_unique_characters": 1400,
-          "control_budget_difference": -400,
-          "added_chunk_count": 2,
+          "matched_control_k": 4,
+          "matched_control_unique_characters": 1900,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q32",
           "seed_complete": false,
-          "expanded_complete": false,
-          "matched_budget_plain_complete": false,
+          "expanded_complete": true,
+          "matched_budget_plain_complete": true,
           "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.0,
-          "base_unique_characters": 900,
-          "expanded_unique_characters": 1300,
+          "expanded_evidence_recall": 1.0,
+          "control_evidence_recall": 1.0,
+          "base_unique_characters": 1300,
+          "expanded_unique_characters": 1700,
           "added_unique_characters": 400,
-          "matched_control_k": 3,
-          "matched_control_unique_characters": 1300,
+          "matched_control_k": 4,
+          "matched_control_unique_characters": 1700,
           "control_budget_difference": 0,
-          "added_chunk_count": 1,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 1,
+          "manual_inspection": {
+            "newly_matched_evidence": [
+              {
+                "evidence_id": "Q32-E1",
+                "evidence_text": "Advantages of Tree topology\nSupport for broadband transmission: Tree topology is mainly used to provide broadband \ntransmission, i.e., signals are sent over long distances without being attenuated.\nEasily expandable: We can add the new device to the existing network. Therefore, we can say \nthat tree topology is easily expandable.\nEasily manageable: In tree topology, the whole network is divided into segments known as star \nnetworks which can be easily managed and maintained.\nError detection: Error detection and error correction are very easy in a tree topology.\nLimited failure: The breakdown in one station does not affect the entire network.\nPoint-to-point wiring: It has point-to-point wiring for individual segments."
+              },
+              {
+                "evidence_id": "Q32-E2",
+                "evidence_text": "Disadvantages of Tree topology\nHigh cost: \nDevices required for broadband transmission are very costly.\nFailure: \nA tree topology mainly relies on main bus cable and failure in main bus cable will damage the \noverall network."
+              }
+            ],
+            "added_neighbor_chunks": [
+              {
+                "chunk_id": 1231,
+                "document_id": 28,
+                "source": "NWT_01.pdf",
+                "page_numbers": [
+                  59,
+                  60,
+                  61
+                ],
+                "start_offset": 18000,
+                "end_offset": 18500,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 3,
+                    "direction": "next"
+                  }
+                ],
+                "text": "rror detection: Error detection and error correction are very easy in a tree topology.\nLimited failure: The breakdown in one station does not affect the entire network.\nPoint-to-point wiring: It has point-to-point wiring for individual segments.\nDisadvantages of Tree topology\nHigh cost: \nDevices required for broadband transmission are very costly.\nFailure: \nA tree topology mainly relies on main bus cable and failure in main bus cable will damage the \noverall network.\nRing Topology\nRing topology "
+              }
+            ]
+          }
         }
       ]
     },
@@ -2318,6 +2933,9 @@
         "Q19"
       ],
       "control_wins_vs_expansion": [],
+      "mean_seed_evidence_recall": 0.5,
+      "mean_expanded_evidence_recall": 0.8015873015873015,
+      "mean_control_evidence_recall": 0.6785714285714285,
       "mean_base_unique_characters": 1433.095238095238,
       "mean_expanded_unique_characters": 3144.809523809524,
       "mean_added_unique_characters": 1711.7142857142858,
@@ -2339,9 +2957,9 @@
           "matched_control_k": 7,
           "matched_control_unique_characters": 3200,
           "control_budget_difference": -100,
-          "added_chunk_count": 5,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
+          "added_chunk_count": 5
         },
         {
           "question_id": "Q03",
@@ -2357,9 +2975,9 @@
           "matched_control_k": 7,
           "matched_control_unique_characters": 3500,
           "control_budget_difference": -400,
-          "added_chunk_count": 6,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 6
         },
         {
           "question_id": "Q04",
@@ -2375,9 +2993,9 @@
           "matched_control_k": 8,
           "matched_control_unique_characters": 3900,
           "control_budget_difference": 0,
-          "added_chunk_count": 6,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 6
         },
         {
           "question_id": "Q06",
@@ -2393,9 +3011,9 @@
           "matched_control_k": 8,
           "matched_control_unique_characters": 3500,
           "control_budget_difference": -200,
-          "added_chunk_count": 6,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 200,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 6,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -2529,9 +3147,9 @@
           "matched_control_k": 7,
           "matched_control_unique_characters": 3500,
           "control_budget_difference": -400,
-          "added_chunk_count": 6,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 6
         },
         {
           "question_id": "Q09",
@@ -2547,9 +3165,9 @@
           "matched_control_k": 4,
           "matched_control_unique_characters": 1673,
           "control_budget_difference": 0,
-          "added_chunk_count": 1,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 1
         },
         {
           "question_id": "Q10",
@@ -2565,9 +3183,9 @@
           "matched_control_k": 4,
           "matched_control_unique_characters": 1673,
           "control_budget_difference": 0,
-          "added_chunk_count": 1,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 1
         },
         {
           "question_id": "Q12",
@@ -2583,9 +3201,9 @@
           "matched_control_k": 6,
           "matched_control_unique_characters": 2900,
           "control_budget_difference": 0,
-          "added_chunk_count": 4,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 0,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 4,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -2679,9 +3297,9 @@
           "matched_control_k": 8,
           "matched_control_unique_characters": 3900,
           "control_budget_difference": 0,
-          "added_chunk_count": 6,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 6
         },
         {
           "question_id": "Q15",
@@ -2697,9 +3315,9 @@
           "matched_control_k": 8,
           "matched_control_unique_characters": 3900,
           "control_budget_difference": 0,
-          "added_chunk_count": 6,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 0,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 6,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -2829,9 +3447,9 @@
           "matched_control_k": 7,
           "matched_control_unique_characters": 3195,
           "control_budget_difference": -200,
-          "added_chunk_count": 6,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 6
         },
         {
           "question_id": "Q17",
@@ -2847,9 +3465,9 @@
           "matched_control_k": 6,
           "matched_control_unique_characters": 2800,
           "control_budget_difference": -200,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q19",
@@ -2865,9 +3483,9 @@
           "matched_control_k": 6,
           "matched_control_unique_characters": 2800,
           "control_budget_difference": -200,
-          "added_chunk_count": 4,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 200,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 4,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -2963,9 +3581,9 @@
           "matched_control_k": 7,
           "matched_control_unique_characters": 3500,
           "control_budget_difference": 0,
-          "added_chunk_count": 5,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 5
         },
         {
           "question_id": "Q21",
@@ -2981,9 +3599,9 @@
           "matched_control_k": 6,
           "matched_control_unique_characters": 2700,
           "control_budget_difference": -300,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q24",
@@ -2999,9 +3617,9 @@
           "matched_control_k": 8,
           "matched_control_unique_characters": 3700,
           "control_budget_difference": -200,
-          "added_chunk_count": 6,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 6
         },
         {
           "question_id": "Q25",
@@ -3017,9 +3635,9 @@
           "matched_control_k": 7,
           "matched_control_unique_characters": 3000,
           "control_budget_difference": 0,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q26",
@@ -3035,9 +3653,9 @@
           "matched_control_k": 6,
           "matched_control_unique_characters": 2700,
           "control_budget_difference": -200,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q27",
@@ -3053,9 +3671,9 @@
           "matched_control_k": 6,
           "matched_control_unique_characters": 2500,
           "control_budget_difference": 0,
-          "added_chunk_count": 3,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q30",
@@ -3071,9 +3689,9 @@
           "matched_control_k": 6,
           "matched_control_unique_characters": 2900,
           "control_budget_difference": -100,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q32",
@@ -3089,9 +3707,9 @@
           "matched_control_k": 4,
           "matched_control_unique_characters": 1700,
           "control_budget_difference": -400,
-          "added_chunk_count": 2,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 2,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -3147,32 +3765,36 @@
         }
       ]
     },
-    "top3_forward_only": {
-      "seed_count": 3,
+    "top5_forward_only": {
+      "seed_count": 5,
       "neighbor_mode": "forward_only",
       "reference_only": false,
       "question_count": 21,
-      "seed_complete_hits": 9,
+      "seed_complete_hits": 11,
       "expanded_complete_hits": 13,
-      "matched_budget_plain_complete_hits": 11,
+      "matched_budget_plain_complete_hits": 13,
       "recovered_vs_seed": [
-        "Q06",
         "Q12",
-        "Q19",
-        "Q32"
+        "Q19"
       ],
       "regressions_vs_seed": [],
       "expanded_wins_vs_control": [
         "Q12",
         "Q19"
       ],
-      "control_wins_vs_expansion": [],
-      "mean_base_unique_characters": 1433.095238095238,
-      "mean_expanded_unique_characters": 2335.285714285714,
-      "mean_added_unique_characters": 902.1904761904761,
-      "mean_matched_control_unique_characters": 2163.8571428571427,
-      "mean_matched_control_k": 4.619047619047619,
-      "mean_control_budget_difference": -171.42857142857142,
+      "control_wins_vs_expansion": [
+        "Q20",
+        "Q25"
+      ],
+      "mean_seed_evidence_recall": 0.6309523809523809,
+      "mean_expanded_evidence_recall": 0.7063492063492064,
+      "mean_control_evidence_recall": 0.742063492063492,
+      "mean_base_unique_characters": 2344.809523809524,
+      "mean_expanded_unique_characters": 3644.809523809524,
+      "mean_added_unique_characters": 1300.0,
+      "mean_matched_control_unique_characters": 3435.285714285714,
+      "mean_matched_control_k": 7.380952380952381,
+      "mean_control_budget_difference": -209.52380952380952,
       "details": [
         {
           "question_id": "Q01",
@@ -3182,15 +3804,15 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1500,
-          "expanded_unique_characters": 2600,
-          "added_unique_characters": 1100,
-          "matched_control_k": 5,
-          "matched_control_unique_characters": 2400,
+          "base_unique_characters": 2400,
+          "expanded_unique_characters": 3800,
+          "added_unique_characters": 1400,
+          "matched_control_k": 8,
+          "matched_control_unique_characters": 3600,
           "control_budget_difference": -200,
-          "added_chunk_count": 3,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q03",
@@ -3200,15 +3822,15 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 1500,
-          "expanded_unique_characters": 2700,
-          "added_unique_characters": 1200,
-          "matched_control_k": 5,
-          "matched_control_unique_characters": 2500,
-          "control_budget_difference": -200,
-          "added_chunk_count": 3,
+          "base_unique_characters": 2500,
+          "expanded_unique_characters": 4400,
+          "added_unique_characters": 1900,
+          "matched_control_k": 8,
+          "matched_control_unique_characters": 4000,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 5
         },
         {
           "question_id": "Q04",
@@ -3218,100 +3840,33 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1500,
-          "expanded_unique_characters": 2700,
-          "added_unique_characters": 1200,
-          "matched_control_k": 5,
-          "matched_control_unique_characters": 2500,
-          "control_budget_difference": -200,
-          "added_chunk_count": 3,
+          "base_unique_characters": 2500,
+          "expanded_unique_characters": 4500,
+          "added_unique_characters": 2000,
+          "matched_control_k": 9,
+          "matched_control_unique_characters": 4400,
+          "control_budget_difference": -100,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 5
         },
         {
           "question_id": "Q06",
-          "seed_complete": false,
+          "seed_complete": true,
           "expanded_complete": true,
           "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 0.0,
+          "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1500,
-          "expanded_unique_characters": 2700,
-          "added_unique_characters": 1200,
+          "base_unique_characters": 2200,
+          "expanded_unique_characters": 3000,
+          "added_unique_characters": 800,
           "matched_control_k": 6,
           "matched_control_unique_characters": 2700,
-          "control_budget_difference": 0,
-          "added_chunk_count": 3,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0,
-          "manual_inspection": {
-            "newly_matched_evidence": [
-              {
-                "evidence_id": "Q06-E1",
-                "evidence_text": "3.7 Evaluation Metric (False Positive, False Negative, Accuracy,"
-              },
-              {
-                "evidence_id": "Q06-E2",
-                "evidence_text": "Precision, Recall, F1 score, ROCAUC, Cumulative accuracy \nProfile Curve)"
-              }
-            ],
-            "added_neighbor_chunks": [
-              {
-                "chunk_id": 139,
-                "document_id": 6,
-                "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
-                "page_numbers": [
-                  20,
-                  21
-                ],
-                "start_offset": 36800,
-                "end_offset": 37300,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 1,
-                    "direction": "next"
-                  }
-                ],
-                "text": "tion Gain, Gini Index) \n3.6 Issues in DT learning \n3.7 Evaluation Metric (False Positive, False Negative, Accuracy, \n L5 \nCOs PO1 PO2 PO3 PO4 PO5 PO6 PO7 PO8 PO9 PO10 PO11 PSO1 PSO2 \nCO1 3 2 1 1 2 - - - - - - 3 2 \nCO2 3 3 3 2 3 - - - - - 1 3 3 \nCO3 3 3 3 2 3 - - - - - 1 3 3 \nCO4 3 3 3 3 3 - - - - - 1 3 3 \nCO5 3 3 3 3 3 - - - - - 1 3 3 \nCO6 3 3 2 2 3 - - - - - 1 3 2\n21 \n \nPrecision, Recall, F1 score, ROCAUC, Cumulative accuracy \nProfile Curve) \n3.8 Use case \n4 Ensemble Learning 9 L1, L2, L3, L4, "
-              },
-              {
-                "chunk_id": 136,
-                "document_id": 6,
-                "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
-                "page_numbers": [
-                  19,
-                  20
-                ],
-                "start_offset": 35600,
-                "end_offset": 36100,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 2,
-                    "direction": "next"
-                  }
-                ],
-                "text": "vised learning concepts and \ndimensionality reduction techniques to analyze \ndata and assess outcomes.      \nL1, L2, L3, L4, L5 1,2,4,5,11 1,2\n20 \n \n6 Optimize machine learning models using \nappropriate techniques and evaluate performance \nimprovements. \n \nL1, L2, L3 1,2,5,11 1 \n \n \n \n \nDetailed Syllabus: \nModul\ne No. \nTopics Hrs. Cognitive \nlevels of \nattainment as \nper Bloom’s \nTaxonomy \n1 Introduction to Machine Learning 7 L1, L2. L3 \n1.1 Machine Learning terminology \n1.2 Types of Machine Lea"
-              },
-              {
-                "chunk_id": 142,
-                "document_id": 6,
-                "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
-                "page_numbers": [
-                  21
-                ],
-                "start_offset": 38000,
-                "end_offset": 38500,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 3,
-                    "direction": "next"
-                  }
-                ],
-                "text": "rincipal                                             \nComponent Analysis, Linear Discriminated Analysis, Independent \nComponent Analysis. \n5.3   Reinforcement Learning Fundamentals: \nDefining reinforcement learning, its applic ations, and how it \ndiffers from other machine learning techniques.   \n6 Optimization Techniques 6 L1, L2, L3 \n 6.1 Cross Validation techniques and types \n6.2 Grid Searchand Random Search method \n6.3 Imbalanced data and appropriate Evaluation Metrics \n  6.4 Model selection"
-              }
-            ]
-          }
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q07",
@@ -3319,17 +3874,17 @@
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
           "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
+          "expanded_evidence_recall": 0.3333333333333333,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 1500,
-          "expanded_unique_characters": 2700,
-          "added_unique_characters": 1200,
-          "matched_control_k": 5,
-          "matched_control_unique_characters": 2500,
-          "control_budget_difference": -200,
-          "added_chunk_count": 3,
+          "base_unique_characters": 2500,
+          "expanded_unique_characters": 4500,
+          "added_unique_characters": 2000,
+          "matched_control_k": 9,
+          "matched_control_unique_characters": 4500,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 5
         },
         {
           "question_id": "Q09",
@@ -3339,15 +3894,15 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1300,
-          "expanded_unique_characters": 1673,
-          "added_unique_characters": 373,
-          "matched_control_k": 4,
-          "matched_control_unique_characters": 1673,
-          "control_budget_difference": 0,
-          "added_chunk_count": 1,
+          "base_unique_characters": 2173,
+          "expanded_unique_characters": 2573,
+          "added_unique_characters": 400,
+          "matched_control_k": 5,
+          "matched_control_unique_characters": 2173,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q10",
@@ -3357,15 +3912,15 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1300,
-          "expanded_unique_characters": 1673,
-          "added_unique_characters": 373,
-          "matched_control_k": 4,
-          "matched_control_unique_characters": 1673,
-          "control_budget_difference": 0,
-          "added_chunk_count": 1,
+          "base_unique_characters": 2173,
+          "expanded_unique_characters": 2573,
+          "added_unique_characters": 400,
+          "matched_control_k": 5,
+          "matched_control_unique_characters": 2173,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q12",
@@ -3375,15 +3930,15 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 1400,
-          "expanded_unique_characters": 2200,
-          "added_unique_characters": 800,
-          "matched_control_k": 4,
-          "matched_control_unique_characters": 1900,
-          "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "base_unique_characters": 2400,
+          "expanded_unique_characters": 4000,
+          "added_unique_characters": 1600,
+          "matched_control_k": 8,
+          "matched_control_unique_characters": 3900,
+          "control_budget_difference": -100,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300,
+          "added_chunk_count": 4,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -3425,6 +3980,40 @@
                   }
                 ],
                 "text": "or Admission to Subsequent\nHigher Year\nA learner shall be allowed to keep term for Semester II irrespective of\ngrades obtained in each course of Semester I.\nA learner shall be allowed to keep term for Semester III if s/he passes each\nof Semester I and Semester II.\nOR\nS/he fails in not more than four heads of passing of Semester I and\nSemester II taken together.\nA learner shall be allowed to keep term for Semester IV irrespective of\ngrades obtained in each course of Semester III.\n BBA\nLast Update"
+              },
+              {
+                "chunk_id": 585,
+                "document_id": 11,
+                "source": "TCET - Thakur College Of Engineering and Technology.pdf",
+                "page_numbers": [
+                  1
+                ],
+                "start_offset": 400,
+                "end_offset": 900,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 4,
+                    "direction": "next"
+                  }
+                ],
+                "text": "than\nfive shall be in End Semester Examinations of Semesters I & II taken\ntogether.\nA candidate shall be allowed to keep term for Semester IV irrespective of\ngrades obtained in each course of Semester-III.\nA candidate shall be allowed to keep term for Semester V if s/he passes\neach of Semester I, Semester II, Semester III & Semester IV.\nOR\nS/he has passed in all heads of Semester I & II and fails in not more than\neight heads of passing of which not more than five shall be in End Semester\nExamina"
+              },
+              {
+                "chunk_id": 605,
+                "document_id": 12,
+                "source": "Sem 6 Scheme.pdf",
+                "page_numbers": [
+                  2
+                ],
+                "start_offset": 2400,
+                "end_offset": 2900,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 5,
+                    "direction": "next"
+                  }
+                ],
+                "text": "31st December) and Even Semester (1st January-30th June) as per Academic Calendar.  \n2. The credit calculation is  a) Theory/Tutorial:1 credit=1 hr b) Practical/ITP: 1 credit =2 hrs c) Experiential Learning/Internship: 1 credit= 40-45 hrs, Professional skills/Industry Practices/Industry Certification: \n1 credit =2 hrs, Activity Based Learning/Project Based Learning/Research Based Learning/B.E project : 1 credit=2 hrs \n3. Contact Hrs for students per semester(15 weeks) is: Direct Contact hrs 35 x"
               }
             ]
           }
@@ -3437,15 +4026,15 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1500,
-          "expanded_unique_characters": 2700,
-          "added_unique_characters": 1200,
-          "matched_control_k": 5,
-          "matched_control_unique_characters": 2500,
-          "control_budget_difference": -200,
-          "added_chunk_count": 3,
+          "base_unique_characters": 2500,
+          "expanded_unique_characters": 4500,
+          "added_unique_characters": 2000,
+          "matched_control_k": 9,
+          "matched_control_unique_characters": 4400,
+          "control_budget_difference": -100,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 5
         },
         {
           "question_id": "Q15",
@@ -3455,15 +4044,15 @@
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
           "control_evidence_recall": 0.0,
-          "base_unique_characters": 1500,
-          "expanded_unique_characters": 2700,
-          "added_unique_characters": 1200,
-          "matched_control_k": 5,
-          "matched_control_unique_characters": 2400,
-          "control_budget_difference": -300,
-          "added_chunk_count": 3,
+          "base_unique_characters": 2400,
+          "expanded_unique_characters": 4000,
+          "added_unique_characters": 1600,
+          "matched_control_k": 8,
+          "matched_control_unique_characters": 3900,
+          "control_budget_difference": -100,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q16",
@@ -3473,15 +4062,15 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1495,
-          "expanded_unique_characters": 2295,
-          "added_unique_characters": 800,
-          "matched_control_k": 5,
-          "matched_control_unique_characters": 2295,
-          "control_budget_difference": 0,
-          "added_chunk_count": 3,
+          "base_unique_characters": 2295,
+          "expanded_unique_characters": 2995,
+          "added_unique_characters": 700,
+          "matched_control_k": 6,
+          "matched_control_unique_characters": 2695,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q17",
@@ -3491,15 +4080,15 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1400,
-          "expanded_unique_characters": 2200,
-          "added_unique_characters": 800,
-          "matched_control_k": 4,
-          "matched_control_unique_characters": 1900,
+          "base_unique_characters": 2300,
+          "expanded_unique_characters": 3500,
+          "added_unique_characters": 1200,
+          "matched_control_k": 7,
+          "matched_control_unique_characters": 3200,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q19",
@@ -3509,15 +4098,15 @@
           "seed_evidence_recall": 0.75,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 0.75,
-          "base_unique_characters": 1400,
-          "expanded_unique_characters": 2200,
-          "added_unique_characters": 800,
-          "matched_control_k": 4,
-          "matched_control_unique_characters": 1900,
-          "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "base_unique_characters": 2400,
+          "expanded_unique_characters": 4000,
+          "added_unique_characters": 1600,
+          "matched_control_k": 8,
+          "matched_control_unique_characters": 3800,
+          "control_budget_difference": -200,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300,
+          "added_chunk_count": 4,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -3561,6 +4150,41 @@
                   }
                 ],
                 "text": "L3 \n \n \nPO3, PO5 \n   \n  PSO3 \n    4 \nContainerize AI applications and deploy them using Docker \nand Kubernetes. L3, L4 \nPO2, PO5, \nPO6 \n   \n PSO3 \n5 \nMonitor AI applications using Prometheus and manage \ninfrastructure using Terraform. L3, L4 \nPO5, PO7    \n PSO2 \n6 \nPerform unit testing, data version control, and secrets \nmanagement effectively. L3, L4 \nPO2, PO5, \nPO12 \n   \n PSO3\nSr. \nNo. \nPractical/ Experiment Topic Hrs. Cognitive levels of \nattainment as per \nBloom’s \nTaxonomy \n1 Introduction t"
+              },
+              {
+                "chunk_id": 118,
+                "document_id": 6,
+                "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
+                "page_numbers": [
+                  16
+                ],
+                "start_offset": 28400,
+                "end_offset": 28900,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 4,
+                    "direction": "next"
+                  }
+                ],
+                "text": "3 1   2   2  3 2 3 \n \nDetailed Syllabus: \n \n \nModul\ne No. \nTopics Hrs. Cognitive \nlevels of \nattainment as \nper Bloom’s \nTaxonom\ny \n1 Introduction to Soft Computing  \n \n5 \n \n \nL1, L2 \nConcept of computing systems, \"Soft\" compiting versus \"Hard\" \ncomputing, Characteristics of Soft Computing. Neural Networks: \nDefinition, Advantages, Applications, Scope. Fuzzy logic:  Definition, \nApplications. Hybrid System: computing Definition, Types of Hybrid \nSystems, Applications. Genetic Algorithms: Definit"
+              },
+              {
+                "chunk_id": 313,
+                "document_id": 8,
+                "source": "sem VI Syllabus updated (1).pdf",
+                "page_numbers": [
+                  16,
+                  17
+                ],
+                "start_offset": 32800,
+                "end_offset": 33300,
+                "neighbor_links": [
+                  {
+                    "seed_rank": 5,
+                    "direction": "next"
+                  }
+                ],
+                "text": "aluate the performance of conversational \nsystems using metrics. \nL1, L2, L3, L4 9,12 2 \n6 Discuss ethical considerations in the \ndevelopment and deployment of AI \nsystems. \nL1, L2, L3, L4 8,10 3\n17 \n \n \n         Detailed Syllabus: \n \nModule \nNo. \nTopics Hrs. Cognitive levels as \nper \n  \nTaxonomy \n1 Introduction 7 L1, L2, L3 \nOverview of Conversational AI, historical context, applications, and components \nof dialogue systems, Conversational Strategies: Types of conversational \nstrategies: task-o"
               }
             ]
           }
@@ -3569,37 +4193,37 @@
           "question_id": "Q20",
           "seed_complete": false,
           "expanded_complete": false,
-          "matched_budget_plain_complete": false,
+          "matched_budget_plain_complete": true,
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.0,
-          "base_unique_characters": 1500,
-          "expanded_unique_characters": 2700,
-          "added_unique_characters": 1200,
-          "matched_control_k": 5,
-          "matched_control_unique_characters": 2500,
-          "control_budget_difference": -200,
-          "added_chunk_count": 3,
+          "control_evidence_recall": 1.0,
+          "base_unique_characters": 2500,
+          "expanded_unique_characters": 4500,
+          "added_unique_characters": 2000,
+          "matched_control_k": 9,
+          "matched_control_unique_characters": 4500,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 5
         },
         {
           "question_id": "Q21",
           "seed_complete": false,
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.5,
+          "seed_evidence_recall": 0.6666666666666666,
           "expanded_evidence_recall": 0.6666666666666666,
           "control_evidence_recall": 0.6666666666666666,
-          "base_unique_characters": 1400,
-          "expanded_unique_characters": 2200,
+          "base_unique_characters": 2200,
+          "expanded_unique_characters": 3000,
           "added_unique_characters": 800,
-          "matched_control_k": 5,
-          "matched_control_unique_characters": 2200,
-          "control_budget_difference": 0,
-          "added_chunk_count": 2,
+          "matched_control_k": 6,
+          "matched_control_unique_characters": 2700,
+          "control_budget_difference": -300,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q24",
@@ -3608,34 +4232,34 @@
           "matched_budget_plain_complete": false,
           "seed_evidence_recall": 0.0,
           "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.0,
-          "base_unique_characters": 1500,
-          "expanded_unique_characters": 2700,
-          "added_unique_characters": 1200,
-          "matched_control_k": 5,
-          "matched_control_unique_characters": 2500,
-          "control_budget_difference": -200,
-          "added_chunk_count": 3,
+          "control_evidence_recall": 0.6666666666666666,
+          "base_unique_characters": 2500,
+          "expanded_unique_characters": 4500,
+          "added_unique_characters": 2000,
+          "matched_control_k": 9,
+          "matched_control_unique_characters": 4100,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 5
         },
         {
           "question_id": "Q25",
           "seed_complete": false,
           "expanded_complete": false,
-          "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.3333333333333333,
-          "base_unique_characters": 1400,
-          "expanded_unique_characters": 2200,
-          "added_unique_characters": 800,
-          "matched_control_k": 4,
-          "matched_control_unique_characters": 1800,
-          "control_budget_difference": -400,
-          "added_chunk_count": 2,
+          "matched_budget_plain_complete": true,
+          "seed_evidence_recall": 0.3333333333333333,
+          "expanded_evidence_recall": 0.3333333333333333,
+          "control_evidence_recall": 1.0,
+          "base_unique_characters": 2300,
+          "expanded_unique_characters": 3400,
+          "added_unique_characters": 1100,
+          "matched_control_k": 8,
+          "matched_control_unique_characters": 3400,
+          "control_budget_difference": 0,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q26",
@@ -3645,33 +4269,33 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1400,
-          "expanded_unique_characters": 2200,
-          "added_unique_characters": 800,
-          "matched_control_k": 4,
-          "matched_control_unique_characters": 1900,
+          "base_unique_characters": 2300,
+          "expanded_unique_characters": 3400,
+          "added_unique_characters": 1100,
+          "matched_control_k": 7,
+          "matched_control_unique_characters": 3100,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q27",
           "seed_complete": false,
           "expanded_complete": false,
           "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.25,
+          "seed_evidence_recall": 0.5,
           "expanded_evidence_recall": 0.5,
           "control_evidence_recall": 0.5,
-          "base_unique_characters": 1400,
-          "expanded_unique_characters": 2100,
-          "added_unique_characters": 700,
-          "matched_control_k": 5,
-          "matched_control_unique_characters": 2100,
+          "base_unique_characters": 2100,
+          "expanded_unique_characters": 2500,
+          "added_unique_characters": 400,
+          "matched_control_k": 6,
+          "matched_control_unique_characters": 2500,
           "control_budget_difference": 0,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 1
         },
         {
           "question_id": "Q30",
@@ -3681,66 +4305,33 @@
           "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1400,
-          "expanded_unique_characters": 2200,
-          "added_unique_characters": 800,
-          "matched_control_k": 4,
-          "matched_control_unique_characters": 1900,
-          "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "base_unique_characters": 2400,
+          "expanded_unique_characters": 3900,
+          "added_unique_characters": 1500,
+          "matched_control_k": 8,
+          "matched_control_unique_characters": 3800,
+          "control_budget_difference": -100,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q32",
-          "seed_complete": false,
+          "seed_complete": true,
           "expanded_complete": true,
           "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 0.0,
+          "seed_evidence_recall": 1.0,
           "expanded_evidence_recall": 1.0,
           "control_evidence_recall": 1.0,
-          "base_unique_characters": 1300,
-          "expanded_unique_characters": 1700,
-          "added_unique_characters": 400,
-          "matched_control_k": 4,
-          "matched_control_unique_characters": 1700,
-          "control_budget_difference": 0,
-          "added_chunk_count": 1,
+          "base_unique_characters": 2200,
+          "expanded_unique_characters": 3000,
+          "added_unique_characters": 800,
+          "matched_control_k": 6,
+          "matched_control_unique_characters": 2600,
+          "control_budget_difference": -400,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0,
-          "manual_inspection": {
-            "newly_matched_evidence": [
-              {
-                "evidence_id": "Q32-E1",
-                "evidence_text": "Advantages of Tree topology\nSupport for broadband transmission: Tree topology is mainly used to provide broadband \ntransmission, i.e., signals are sent over long distances without being attenuated.\nEasily expandable: We can add the new device to the existing network. Therefore, we can say \nthat tree topology is easily expandable.\nEasily manageable: In tree topology, the whole network is divided into segments known as star \nnetworks which can be easily managed and maintained.\nError detection: Error detection and error correction are very easy in a tree topology.\nLimited failure: The breakdown in one station does not affect the entire network.\nPoint-to-point wiring: It has point-to-point wiring for individual segments."
-              },
-              {
-                "evidence_id": "Q32-E2",
-                "evidence_text": "Disadvantages of Tree topology\nHigh cost: \nDevices required for broadband transmission are very costly.\nFailure: \nA tree topology mainly relies on main bus cable and failure in main bus cable will damage the \noverall network."
-              }
-            ],
-            "added_neighbor_chunks": [
-              {
-                "chunk_id": 1231,
-                "document_id": 28,
-                "source": "NWT_01.pdf",
-                "page_numbers": [
-                  59,
-                  60,
-                  61
-                ],
-                "start_offset": 18000,
-                "end_offset": 18500,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 3,
-                    "direction": "next"
-                  }
-                ],
-                "text": "rror detection: Error detection and error correction are very easy in a tree topology.\nLimited failure: The breakdown in one station does not affect the entire network.\nPoint-to-point wiring: It has point-to-point wiring for individual segments.\nDisadvantages of Tree topology\nHigh cost: \nDevices required for broadband transmission are very costly.\nFailure: \nA tree topology mainly relies on main bus cable and failure in main bus cable will damage the \noverall network.\nRing Topology\nRing topology "
-              }
-            ]
-          }
+          "added_chunk_count": 2
         }
       ]
     },
@@ -3767,6 +4358,9 @@
         "Q20",
         "Q24"
       ],
+      "mean_seed_evidence_recall": 0.6309523809523809,
+      "mean_expanded_evidence_recall": 0.8333333333333334,
+      "mean_control_evidence_recall": 0.8055555555555555,
       "mean_base_unique_characters": 2344.809523809524,
       "mean_expanded_unique_characters": 4754.333333333333,
       "mean_added_unique_characters": 2409.5238095238096,
@@ -3788,9 +4382,9 @@
           "matched_control_k": 10,
           "matched_control_unique_characters": 4400,
           "control_budget_difference": -200,
-          "added_chunk_count": 6,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 6
         },
         {
           "question_id": "Q03",
@@ -3806,9 +4400,9 @@
           "matched_control_k": 12,
           "matched_control_unique_characters": 5900,
           "control_budget_difference": -100,
-          "added_chunk_count": 9,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
+          "added_chunk_count": 9
         },
         {
           "question_id": "Q04",
@@ -3824,9 +4418,9 @@
           "matched_control_k": 13,
           "matched_control_unique_characters": 6300,
           "control_budget_difference": -200,
-          "added_chunk_count": 10,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 10
         },
         {
           "question_id": "Q06",
@@ -3842,9 +4436,9 @@
           "matched_control_k": 8,
           "matched_control_unique_characters": 3500,
           "control_budget_difference": -200,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q07",
@@ -3860,9 +4454,9 @@
           "matched_control_k": 13,
           "matched_control_unique_characters": 6400,
           "control_budget_difference": -100,
-          "added_chunk_count": 10,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
+          "added_chunk_count": 10
         },
         {
           "question_id": "Q09",
@@ -3878,9 +4472,9 @@
           "matched_control_k": 6,
           "matched_control_unique_characters": 2673,
           "control_budget_difference": -300,
-          "added_chunk_count": 3,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q10",
@@ -3896,9 +4490,9 @@
           "matched_control_k": 6,
           "matched_control_unique_characters": 2673,
           "control_budget_difference": -300,
-          "added_chunk_count": 3,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 3
         },
         {
           "question_id": "Q12",
@@ -3914,9 +4508,9 @@
           "matched_control_k": 10,
           "matched_control_unique_characters": 4900,
           "control_budget_difference": -100,
-          "added_chunk_count": 7,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 100,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 7,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -4061,9 +4655,9 @@
           "matched_control_k": 13,
           "matched_control_unique_characters": 6300,
           "control_budget_difference": -200,
-          "added_chunk_count": 10,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 10
         },
         {
           "question_id": "Q15",
@@ -4079,9 +4673,9 @@
           "matched_control_k": 11,
           "matched_control_unique_characters": 5300,
           "control_budget_difference": -300,
-          "added_chunk_count": 8,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 300,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 8,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -4245,9 +4839,9 @@
           "matched_control_k": 8,
           "matched_control_unique_characters": 3695,
           "control_budget_difference": -100,
-          "added_chunk_count": 5,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
+          "added_chunk_count": 5
         },
         {
           "question_id": "Q17",
@@ -4263,9 +4857,9 @@
           "matched_control_k": 10,
           "matched_control_unique_characters": 4600,
           "control_budget_difference": 0,
-          "added_chunk_count": 6,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 6
         },
         {
           "question_id": "Q19",
@@ -4281,9 +4875,9 @@
           "matched_control_k": 12,
           "matched_control_unique_characters": 5600,
           "control_budget_difference": 0,
-          "added_chunk_count": 8,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 0,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 8,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -4448,9 +5042,9 @@
           "matched_control_k": 10,
           "matched_control_unique_characters": 5000,
           "control_budget_difference": -300,
-          "added_chunk_count": 7,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 7
         },
         {
           "question_id": "Q21",
@@ -4466,9 +5060,9 @@
           "matched_control_k": 8,
           "matched_control_unique_characters": 3700,
           "control_budget_difference": -100,
-          "added_chunk_count": 4,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
+          "added_chunk_count": 4
         },
         {
           "question_id": "Q24",
@@ -4484,9 +5078,9 @@
           "matched_control_k": 14,
           "matched_control_unique_characters": 6400,
           "control_budget_difference": 0,
-          "added_chunk_count": 10,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 10
         },
         {
           "question_id": "Q25",
@@ -4502,9 +5096,9 @@
           "matched_control_k": 10,
           "matched_control_unique_characters": 4100,
           "control_budget_difference": 0,
-          "added_chunk_count": 5,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 0,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 5,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -4629,9 +5223,9 @@
           "matched_control_k": 9,
           "matched_control_unique_characters": 4100,
           "control_budget_difference": 0,
-          "added_chunk_count": 5,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 5
         },
         {
           "question_id": "Q27",
@@ -4647,9 +5241,9 @@
           "matched_control_k": 6,
           "matched_control_unique_characters": 2500,
           "control_budget_difference": -400,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q30",
@@ -4665,9 +5259,9 @@
           "matched_control_k": 10,
           "matched_control_unique_characters": 4800,
           "control_budget_difference": -300,
-          "added_chunk_count": 7,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 7
         },
         {
           "question_id": "Q32",
@@ -4683,576 +5277,9 @@
           "matched_control_k": 8,
           "matched_control_unique_characters": 3600,
           "control_budget_difference": -200,
-          "added_chunk_count": 4,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
-        }
-      ]
-    },
-    "top5_forward_only": {
-      "seed_count": 5,
-      "neighbor_mode": "forward_only",
-      "reference_only": false,
-      "question_count": 21,
-      "seed_complete_hits": 11,
-      "expanded_complete_hits": 13,
-      "matched_budget_plain_complete_hits": 13,
-      "recovered_vs_seed": [
-        "Q12",
-        "Q19"
-      ],
-      "regressions_vs_seed": [],
-      "expanded_wins_vs_control": [
-        "Q12",
-        "Q19"
-      ],
-      "control_wins_vs_expansion": [
-        "Q20",
-        "Q25"
-      ],
-      "mean_base_unique_characters": 2344.809523809524,
-      "mean_expanded_unique_characters": 3644.809523809524,
-      "mean_added_unique_characters": 1300.0,
-      "mean_matched_control_unique_characters": 3435.285714285714,
-      "mean_matched_control_k": 7.380952380952381,
-      "mean_control_budget_difference": -209.52380952380952,
-      "details": [
-        {
-          "question_id": "Q01",
-          "seed_complete": true,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 1.0,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
-          "base_unique_characters": 2400,
-          "expanded_unique_characters": 3800,
-          "added_unique_characters": 1400,
-          "matched_control_k": 8,
-          "matched_control_unique_characters": 3600,
-          "control_budget_difference": -200,
-          "added_chunk_count": 4,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
-        },
-        {
-          "question_id": "Q03",
-          "seed_complete": false,
-          "expanded_complete": false,
-          "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.0,
-          "base_unique_characters": 2500,
-          "expanded_unique_characters": 4400,
-          "added_unique_characters": 1900,
-          "matched_control_k": 8,
-          "matched_control_unique_characters": 4000,
-          "control_budget_difference": -400,
-          "added_chunk_count": 5,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
-        },
-        {
-          "question_id": "Q04",
-          "seed_complete": true,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 1.0,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
-          "base_unique_characters": 2500,
-          "expanded_unique_characters": 4500,
-          "added_unique_characters": 2000,
-          "matched_control_k": 9,
-          "matched_control_unique_characters": 4400,
-          "control_budget_difference": -100,
-          "added_chunk_count": 5,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
-        },
-        {
-          "question_id": "Q06",
-          "seed_complete": true,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 1.0,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
-          "base_unique_characters": 2200,
-          "expanded_unique_characters": 3000,
-          "added_unique_characters": 800,
-          "matched_control_k": 6,
-          "matched_control_unique_characters": 2700,
-          "control_budget_difference": -300,
-          "added_chunk_count": 2,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
-        },
-        {
-          "question_id": "Q07",
-          "seed_complete": false,
-          "expanded_complete": false,
-          "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.3333333333333333,
-          "control_evidence_recall": 0.0,
-          "base_unique_characters": 2500,
-          "expanded_unique_characters": 4500,
-          "added_unique_characters": 2000,
-          "matched_control_k": 9,
-          "matched_control_unique_characters": 4500,
-          "control_budget_difference": 0,
-          "added_chunk_count": 5,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
-        },
-        {
-          "question_id": "Q09",
-          "seed_complete": true,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 1.0,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
-          "base_unique_characters": 2173,
-          "expanded_unique_characters": 2573,
-          "added_unique_characters": 400,
-          "matched_control_k": 5,
-          "matched_control_unique_characters": 2173,
-          "control_budget_difference": -400,
-          "added_chunk_count": 2,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
-        },
-        {
-          "question_id": "Q10",
-          "seed_complete": true,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 1.0,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
-          "base_unique_characters": 2173,
-          "expanded_unique_characters": 2573,
-          "added_unique_characters": 400,
-          "matched_control_k": 5,
-          "matched_control_unique_characters": 2173,
-          "control_budget_difference": -400,
-          "added_chunk_count": 2,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
-        },
-        {
-          "question_id": "Q12",
-          "seed_complete": false,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 0.0,
-          "base_unique_characters": 2400,
-          "expanded_unique_characters": 4000,
-          "added_unique_characters": 1600,
-          "matched_control_k": 8,
-          "matched_control_unique_characters": 3900,
-          "control_budget_difference": -100,
-          "added_chunk_count": 4,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 100,
-          "manual_inspection": {
-            "newly_matched_evidence": [
-              {
-                "evidence_id": "Q12-E1",
-                "evidence_text": "No learner shall be allowed to appear for the Dissertation and viva voce\nexamination unless s/he has satisfactorily kept the terms for the semester I,\nII and III and passed fully in semester I, II and III examinations."
-              }
-            ],
-            "added_neighbor_chunks": [
-              {
-                "chunk_id": 589,
-                "document_id": 11,
-                "source": "TCET - Thakur College Of Engineering and Technology.pdf",
-                "page_numbers": [
-                  2
-                ],
-                "start_offset": 2000,
-                "end_offset": 2500,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 2,
-                    "direction": "next"
-                  }
-                ],
-                "text": "mination unless s/he has satisfactorily kept the terms for the semester I,\nII and III and passed fully in semester I, II and III examinations.\n BCA\nEligibility Criteria for Admission to Subsequent\nHigher Year\nA candidate shall be allowed to keep term for Semester II irrespective of\ngrades obtained in each course of Semester-I.\nA candidate shall be allowed to keep term for Semester III if s/he passes\neach of Semester I & Semester II.\nOR\nS/he fails in not more than seven heads of passing of which "
-              },
-              {
-                "chunk_id": 592,
-                "document_id": 11,
-                "source": "TCET - Thakur College Of Engineering and Technology.pdf",
-                "page_numbers": [
-                  2
-                ],
-                "start_offset": 3200,
-                "end_offset": 3700,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 3,
-                    "direction": "next"
-                  }
-                ],
-                "text": "or Admission to Subsequent\nHigher Year\nA learner shall be allowed to keep term for Semester II irrespective of\ngrades obtained in each course of Semester I.\nA learner shall be allowed to keep term for Semester III if s/he passes each\nof Semester I and Semester II.\nOR\nS/he fails in not more than four heads of passing of Semester I and\nSemester II taken together.\nA learner shall be allowed to keep term for Semester IV irrespective of\ngrades obtained in each course of Semester III.\n BBA\nLast Update"
-              },
-              {
-                "chunk_id": 585,
-                "document_id": 11,
-                "source": "TCET - Thakur College Of Engineering and Technology.pdf",
-                "page_numbers": [
-                  1
-                ],
-                "start_offset": 400,
-                "end_offset": 900,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 4,
-                    "direction": "next"
-                  }
-                ],
-                "text": "than\nfive shall be in End Semester Examinations of Semesters I & II taken\ntogether.\nA candidate shall be allowed to keep term for Semester IV irrespective of\ngrades obtained in each course of Semester-III.\nA candidate shall be allowed to keep term for Semester V if s/he passes\neach of Semester I, Semester II, Semester III & Semester IV.\nOR\nS/he has passed in all heads of Semester I & II and fails in not more than\neight heads of passing of which not more than five shall be in End Semester\nExamina"
-              },
-              {
-                "chunk_id": 605,
-                "document_id": 12,
-                "source": "Sem 6 Scheme.pdf",
-                "page_numbers": [
-                  2
-                ],
-                "start_offset": 2400,
-                "end_offset": 2900,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 5,
-                    "direction": "next"
-                  }
-                ],
-                "text": "31st December) and Even Semester (1st January-30th June) as per Academic Calendar.  \n2. The credit calculation is  a) Theory/Tutorial:1 credit=1 hr b) Practical/ITP: 1 credit =2 hrs c) Experiential Learning/Internship: 1 credit= 40-45 hrs, Professional skills/Industry Practices/Industry Certification: \n1 credit =2 hrs, Activity Based Learning/Project Based Learning/Research Based Learning/B.E project : 1 credit=2 hrs \n3. Contact Hrs for students per semester(15 weeks) is: Direct Contact hrs 35 x"
-              }
-            ]
-          }
-        },
-        {
-          "question_id": "Q14",
-          "seed_complete": true,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 1.0,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
-          "base_unique_characters": 2500,
-          "expanded_unique_characters": 4500,
-          "added_unique_characters": 2000,
-          "matched_control_k": 9,
-          "matched_control_unique_characters": 4400,
-          "control_budget_difference": -100,
-          "added_chunk_count": 5,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
-        },
-        {
-          "question_id": "Q15",
-          "seed_complete": false,
-          "expanded_complete": false,
-          "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.0,
-          "base_unique_characters": 2400,
-          "expanded_unique_characters": 4000,
-          "added_unique_characters": 1600,
-          "matched_control_k": 8,
-          "matched_control_unique_characters": 3900,
-          "control_budget_difference": -100,
-          "added_chunk_count": 4,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
-        },
-        {
-          "question_id": "Q16",
-          "seed_complete": true,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 1.0,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
-          "base_unique_characters": 2295,
-          "expanded_unique_characters": 2995,
-          "added_unique_characters": 700,
-          "matched_control_k": 6,
-          "matched_control_unique_characters": 2695,
-          "control_budget_difference": -300,
-          "added_chunk_count": 3,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
-        },
-        {
-          "question_id": "Q17",
-          "seed_complete": true,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 1.0,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
-          "base_unique_characters": 2300,
-          "expanded_unique_characters": 3500,
-          "added_unique_characters": 1200,
-          "matched_control_k": 7,
-          "matched_control_unique_characters": 3200,
-          "control_budget_difference": -300,
-          "added_chunk_count": 3,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
-        },
-        {
-          "question_id": "Q19",
-          "seed_complete": false,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.75,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 0.75,
-          "base_unique_characters": 2400,
-          "expanded_unique_characters": 4000,
-          "added_unique_characters": 1600,
-          "matched_control_k": 8,
-          "matched_control_unique_characters": 3800,
-          "control_budget_difference": -200,
-          "added_chunk_count": 4,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 200,
-          "manual_inspection": {
-            "newly_matched_evidence": [
-              {
-                "evidence_id": "Q19-E4",
-                "evidence_text": "PSO 4: Ability to use Artificial Intelligence and Machine Learning models on\ndata for enabling better decision making."
-              }
-            ],
-            "added_neighbor_chunks": [
-              {
-                "chunk_id": 638,
-                "document_id": 14,
-                "source": "course book.pdf",
-                "page_numbers": [
-                  4,
-                  5
-                ],
-                "start_offset": 2000,
-                "end_offset": 2500,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 1,
-                    "direction": "next"
-                  }
-                ],
-                "text": "Ability to use Artificial Intelligence and Machine Learning models on\ndata for enabling better decision making.\nPO 1   ENGINEERING KNOWLEDGE:\nApply Knowledge of Mathematics, Science, engineering fundamentals and an\nengineering specialization to the solution of complex engineering problems\nPO 2   PROBLEM ANALYSIS: \nIdentify, formulate, research literature, and analyze complex engineering\nproblems reaching substantiated conclusions using first principles of\nmathematics, natural sciences, and engin"
-              },
-              {
-                "chunk_id": 560,
-                "document_id": 8,
-                "source": "sem VI Syllabus updated (1).pdf",
-                "page_numbers": [
-                  70,
-                  71
-                ],
-                "start_offset": 131600,
-                "end_offset": 132100,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 3,
-                    "direction": "next"
-                  }
-                ],
-                "text": "L3 \n \n \nPO3, PO5 \n   \n  PSO3 \n    4 \nContainerize AI applications and deploy them using Docker \nand Kubernetes. L3, L4 \nPO2, PO5, \nPO6 \n   \n PSO3 \n5 \nMonitor AI applications using Prometheus and manage \ninfrastructure using Terraform. L3, L4 \nPO5, PO7    \n PSO2 \n6 \nPerform unit testing, data version control, and secrets \nmanagement effectively. L3, L4 \nPO2, PO5, \nPO12 \n   \n PSO3\nSr. \nNo. \nPractical/ Experiment Topic Hrs. Cognitive levels of \nattainment as per \nBloom’s \nTaxonomy \n1 Introduction t"
-              },
-              {
-                "chunk_id": 118,
-                "document_id": 6,
-                "source": "Syllabus Sem 5 A.Y. 26-27.pdf",
-                "page_numbers": [
-                  16
-                ],
-                "start_offset": 28400,
-                "end_offset": 28900,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 4,
-                    "direction": "next"
-                  }
-                ],
-                "text": "3 1   2   2  3 2 3 \n \nDetailed Syllabus: \n \n \nModul\ne No. \nTopics Hrs. Cognitive \nlevels of \nattainment as \nper Bloom’s \nTaxonom\ny \n1 Introduction to Soft Computing  \n \n5 \n \n \nL1, L2 \nConcept of computing systems, \"Soft\" compiting versus \"Hard\" \ncomputing, Characteristics of Soft Computing. Neural Networks: \nDefinition, Advantages, Applications, Scope. Fuzzy logic:  Definition, \nApplications. Hybrid System: computing Definition, Types of Hybrid \nSystems, Applications. Genetic Algorithms: Definit"
-              },
-              {
-                "chunk_id": 313,
-                "document_id": 8,
-                "source": "sem VI Syllabus updated (1).pdf",
-                "page_numbers": [
-                  16,
-                  17
-                ],
-                "start_offset": 32800,
-                "end_offset": 33300,
-                "neighbor_links": [
-                  {
-                    "seed_rank": 5,
-                    "direction": "next"
-                  }
-                ],
-                "text": "aluate the performance of conversational \nsystems using metrics. \nL1, L2, L3, L4 9,12 2 \n6 Discuss ethical considerations in the \ndevelopment and deployment of AI \nsystems. \nL1, L2, L3, L4 8,10 3\n17 \n \n \n         Detailed Syllabus: \n \nModule \nNo. \nTopics Hrs. Cognitive levels as \nper \n  \nTaxonomy \n1 Introduction 7 L1, L2, L3 \nOverview of Conversational AI, historical context, applications, and components \nof dialogue systems, Conversational Strategies: Types of conversational \nstrategies: task-o"
-              }
-            ]
-          }
-        },
-        {
-          "question_id": "Q20",
-          "seed_complete": false,
-          "expanded_complete": false,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 1.0,
-          "base_unique_characters": 2500,
-          "expanded_unique_characters": 4500,
-          "added_unique_characters": 2000,
-          "matched_control_k": 9,
-          "matched_control_unique_characters": 4500,
-          "control_budget_difference": 0,
-          "added_chunk_count": 5,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
-        },
-        {
-          "question_id": "Q21",
-          "seed_complete": false,
-          "expanded_complete": false,
-          "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.6666666666666666,
-          "expanded_evidence_recall": 0.6666666666666666,
-          "control_evidence_recall": 0.6666666666666666,
-          "base_unique_characters": 2200,
-          "expanded_unique_characters": 3000,
-          "added_unique_characters": 800,
-          "matched_control_k": 6,
-          "matched_control_unique_characters": 2700,
-          "control_budget_difference": -300,
-          "added_chunk_count": 2,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
-        },
-        {
-          "question_id": "Q24",
-          "seed_complete": false,
-          "expanded_complete": false,
-          "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.0,
-          "expanded_evidence_recall": 0.0,
-          "control_evidence_recall": 0.6666666666666666,
-          "base_unique_characters": 2500,
-          "expanded_unique_characters": 4500,
-          "added_unique_characters": 2000,
-          "matched_control_k": 9,
-          "matched_control_unique_characters": 4100,
-          "control_budget_difference": -400,
-          "added_chunk_count": 5,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
-        },
-        {
-          "question_id": "Q25",
-          "seed_complete": false,
-          "expanded_complete": false,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 0.3333333333333333,
-          "expanded_evidence_recall": 0.3333333333333333,
-          "control_evidence_recall": 1.0,
-          "base_unique_characters": 2300,
-          "expanded_unique_characters": 3400,
-          "added_unique_characters": 1100,
-          "matched_control_k": 8,
-          "matched_control_unique_characters": 3400,
-          "control_budget_difference": 0,
-          "added_chunk_count": 3,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
-        },
-        {
-          "question_id": "Q26",
-          "seed_complete": true,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 1.0,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
-          "base_unique_characters": 2300,
-          "expanded_unique_characters": 3400,
-          "added_unique_characters": 1100,
-          "matched_control_k": 7,
-          "matched_control_unique_characters": 3100,
-          "control_budget_difference": -300,
-          "added_chunk_count": 3,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
-        },
-        {
-          "question_id": "Q27",
-          "seed_complete": false,
-          "expanded_complete": false,
-          "matched_budget_plain_complete": false,
-          "seed_evidence_recall": 0.5,
-          "expanded_evidence_recall": 0.5,
-          "control_evidence_recall": 0.5,
-          "base_unique_characters": 2100,
-          "expanded_unique_characters": 2500,
-          "added_unique_characters": 400,
-          "matched_control_k": 6,
-          "matched_control_unique_characters": 2500,
-          "control_budget_difference": 0,
-          "added_chunk_count": 1,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
-        },
-        {
-          "question_id": "Q30",
-          "seed_complete": true,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 1.0,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
-          "base_unique_characters": 2400,
-          "expanded_unique_characters": 3900,
-          "added_unique_characters": 1500,
-          "matched_control_k": 8,
-          "matched_control_unique_characters": 3800,
-          "control_budget_difference": -100,
-          "added_chunk_count": 4,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
-        },
-        {
-          "question_id": "Q32",
-          "seed_complete": true,
-          "expanded_complete": true,
-          "matched_budget_plain_complete": true,
-          "seed_evidence_recall": 1.0,
-          "expanded_evidence_recall": 1.0,
-          "control_evidence_recall": 1.0,
-          "base_unique_characters": 2200,
-          "expanded_unique_characters": 3000,
-          "added_unique_characters": 800,
-          "matched_control_k": 6,
-          "matched_control_unique_characters": 2600,
-          "control_budget_difference": -400,
-          "added_chunk_count": 2,
-          "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 4
         }
       ]
     },
@@ -5275,6 +5302,9 @@
         "Q21"
       ],
       "control_wins_vs_expansion": [],
+      "mean_seed_evidence_recall": 0.8134920634920635,
+      "mean_expanded_evidence_recall": 0.9206349206349207,
+      "mean_control_evidence_recall": 0.9285714285714286,
       "mean_base_unique_characters": 4626.190476190476,
       "mean_expanded_unique_characters": 9027.952380952382,
       "mean_added_unique_characters": 4401.761904761905,
@@ -5296,9 +5326,9 @@
           "matched_control_k": 15,
           "matched_control_unique_characters": 6500,
           "control_budget_difference": 0,
-          "added_chunk_count": 6,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 6
         },
         {
           "question_id": "Q03",
@@ -5314,9 +5344,9 @@
           "matched_control_k": 26,
           "matched_control_unique_characters": 12500,
           "control_budget_difference": 0,
-          "added_chunk_count": 19,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 19
         },
         {
           "question_id": "Q04",
@@ -5332,9 +5362,9 @@
           "matched_control_k": 23,
           "matched_control_unique_characters": 10800,
           "control_budget_difference": -400,
-          "added_chunk_count": 16,
+          "control_budget_shortfall": 400,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 400
+          "added_chunk_count": 16
         },
         {
           "question_id": "Q06",
@@ -5350,9 +5380,9 @@
           "matched_control_k": 15,
           "matched_control_unique_characters": 6500,
           "control_budget_difference": -100,
-          "added_chunk_count": 6,
+          "control_budget_shortfall": 100,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 100
+          "added_chunk_count": 6
         },
         {
           "question_id": "Q07",
@@ -5368,9 +5398,9 @@
           "matched_control_k": 26,
           "matched_control_unique_characters": 12800,
           "control_budget_difference": -200,
-          "added_chunk_count": 20,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 20
         },
         {
           "question_id": "Q09",
@@ -5386,9 +5416,9 @@
           "matched_control_k": 16,
           "matched_control_unique_characters": 6782,
           "control_budget_difference": -362,
-          "added_chunk_count": 8,
+          "control_budget_shortfall": 362,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 362
+          "added_chunk_count": 8
         },
         {
           "question_id": "Q10",
@@ -5404,9 +5434,9 @@
           "matched_control_k": 16,
           "matched_control_unique_characters": 6531,
           "control_budget_difference": -222,
-          "added_chunk_count": 8,
+          "control_budget_shortfall": 222,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 222
+          "added_chunk_count": 8
         },
         {
           "question_id": "Q12",
@@ -5422,9 +5452,9 @@
           "matched_control_k": 23,
           "matched_control_unique_characters": 11200,
           "control_budget_difference": -300,
-          "added_chunk_count": 17,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 300,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 17,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -5742,9 +5772,9 @@
           "matched_control_k": 26,
           "matched_control_unique_characters": 12100,
           "control_budget_difference": 0,
-          "added_chunk_count": 18,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 18
         },
         {
           "question_id": "Q15",
@@ -5760,9 +5790,9 @@
           "matched_control_k": 23,
           "matched_control_unique_characters": 10900,
           "control_budget_difference": -300,
-          "added_chunk_count": 16,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 16
         },
         {
           "question_id": "Q16",
@@ -5778,9 +5808,9 @@
           "matched_control_k": 18,
           "matched_control_unique_characters": 6995,
           "control_budget_difference": 0,
-          "added_chunk_count": 8,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 8
         },
         {
           "question_id": "Q17",
@@ -5796,9 +5826,9 @@
           "matched_control_k": 19,
           "matched_control_unique_characters": 7295,
           "control_budget_difference": 0,
-          "added_chunk_count": 8,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 8
         },
         {
           "question_id": "Q19",
@@ -5814,9 +5844,9 @@
           "matched_control_k": 19,
           "matched_control_unique_characters": 9000,
           "control_budget_difference": -400,
-          "added_chunk_count": 12,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 400,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 12,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -6053,9 +6083,9 @@
           "matched_control_k": 23,
           "matched_control_unique_characters": 11400,
           "control_budget_difference": 0,
-          "added_chunk_count": 16,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 16
         },
         {
           "question_id": "Q21",
@@ -6071,9 +6101,9 @@
           "matched_control_k": 18,
           "matched_control_unique_characters": 8200,
           "control_budget_difference": -200,
-          "added_chunk_count": 10,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 200,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 10,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -6285,9 +6315,9 @@
           "matched_control_k": 20,
           "matched_control_unique_characters": 9100,
           "control_budget_difference": -100,
-          "added_chunk_count": 12,
-          "control_budget_unreachable": false,
           "control_budget_shortfall": 100,
+          "control_budget_unreachable": false,
+          "added_chunk_count": 12,
           "manual_inspection": {
             "newly_matched_evidence": [
               {
@@ -6532,9 +6562,9 @@
           "matched_control_k": 11,
           "matched_control_unique_characters": 4600,
           "control_budget_difference": -300,
-          "added_chunk_count": 2,
+          "control_budget_shortfall": 300,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 300
+          "added_chunk_count": 2
         },
         {
           "question_id": "Q26",
@@ -6550,9 +6580,9 @@
           "matched_control_k": 19,
           "matched_control_unique_characters": 8200,
           "control_budget_difference": -200,
-          "added_chunk_count": 10,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 10
         },
         {
           "question_id": "Q27",
@@ -6568,9 +6598,9 @@
           "matched_control_k": 15,
           "matched_control_unique_characters": 6400,
           "control_budget_difference": -200,
-          "added_chunk_count": 6,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 6
         },
         {
           "question_id": "Q30",
@@ -6586,9 +6616,9 @@
           "matched_control_k": 22,
           "matched_control_unique_characters": 10400,
           "control_budget_difference": -200,
-          "added_chunk_count": 15,
+          "control_budget_shortfall": 200,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 200
+          "added_chunk_count": 15
         },
         {
           "question_id": "Q32",
@@ -6604,9 +6634,9 @@
           "matched_control_k": 19,
           "matched_control_unique_characters": 7900,
           "control_budget_difference": 0,
-          "added_chunk_count": 9,
+          "control_budget_shortfall": 0,
           "control_budget_unreachable": false,
-          "control_budget_shortfall": 0
+          "added_chunk_count": 9
         }
       ]
     }

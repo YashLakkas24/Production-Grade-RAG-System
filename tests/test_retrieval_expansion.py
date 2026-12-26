@@ -2,7 +2,9 @@ from unittest.mock import MagicMock, patch
 
 from app.retrieval import (
     fetch_adjacent_neighbors,
+    fetch_forward_neighbors,
     expand_symmetric_neighbors,
+    expand_forward_neighbors,
 )
 
 
@@ -123,3 +125,42 @@ def test_symmetric_expansion_merges_seed_and_neighbors(mock_fetch):
     assert expanded[0]["start_offset"] == 800
     assert expanded[0]["end_offset"] == 2100
     assert set(expanded[0]["chunk_ids"]) == {9, 10, 11}
+
+
+@patch("app.retrieval.get_connection")
+def test_fetches_only_next_neighbor(mock_connection):
+    seed = make_chunk(10, 1, 1200, 1700, "seed text")
+
+    next_chunk = (11, 1, "test.pdf", "next text", [1], 1600, 2100)
+
+    connection = MagicMock()
+    cursor = MagicMock()
+
+    mock_connection.return_value.__enter__.return_value = connection
+    connection.cursor.return_value.__enter__.return_value = cursor
+
+    cursor.fetchall.return_value = [next_chunk]
+
+    neighbors = fetch_forward_neighbors([seed])
+
+    assert len(neighbors) == 1
+    assert neighbors[0]["start_offset"] == 1600
+    assert neighbors[0]["is_neighbor"] is True
+
+
+@patch("app.retrieval.fetch_forward_neighbors")
+def test_forward_expansion_merges_seed_and_next_neighbor(mock_fetch):
+    seed = make_chunk(10, 1, 1200, 1700, "seed text")
+
+    next_chunk = make_chunk(11, 1, 1600, 2100, "next text")
+    next_chunk["is_neighbor"] = True
+
+    mock_fetch.return_value = [next_chunk]
+
+    expanded = expand_forward_neighbors([seed])
+
+    assert len(expanded) == 1
+    assert expanded[0]["start_offset"] == 1200
+    assert expanded[0]["end_offset"] == 2100
+    assert set(expanded[0]["chunk_ids"]) == {10, 11}
+    assert expanded[0]["neighbor_chunk_ids"] == [11]

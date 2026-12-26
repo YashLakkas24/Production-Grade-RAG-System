@@ -1,12 +1,13 @@
 {
-  "report_generated_at": "2026-12-21T12:07:37.601711+00:00",
+  "report_generated_at": "2026-12-25T12:51:39.419528+00:00",
   "evaluation_type": "retrieval_only",
   "split": "dev",
+  "golden_dataset_sha256": "7796087eb9fe974a8b58f17d31aedb2e1dd3c790ebf412777307b75108793fd6",
   "metadata": {
     "dataset_id": "tcet_sem_syllabus_eval_seed_33q",
     "schema_version": "1.17",
     "corpus_version": "corpus_v1",
-    "golden_dataset_sha256": "e141f22844d89a2723eeccedaa28f96f7777f877e3b80fedcee16df433fd60fa",
+    "golden_dataset_sha256": "7796087eb9fe974a8b58f17d31aedb2e1dd3c790ebf412777307b75108793fd6",
     "split_config": {
       "strategy": "fixed_stratified_question_split",
       "version": "v1",
@@ -50,28 +51,28 @@
         "complete_hits": 4,
         "question_count": 21,
         "mrr_complete": 0.19047619047619047,
-        "mean_evidence_recall_at_k": 0.2888888888888889
+        "mean_evidence_recall_at_k": 0.29285714285714287
       },
       "3": {
         "complete_hit_at_k": 0.42857142857142855,
         "complete_hits": 9,
         "question_count": 21,
         "mrr_complete": 0.3015873015873016,
-        "mean_evidence_recall_at_k": 0.5119047619047619
+        "mean_evidence_recall_at_k": 0.5
       },
       "5": {
-        "complete_hit_at_k": 0.5714285714285714,
-        "complete_hits": 12,
+        "complete_hit_at_k": 0.5238095238095238,
+        "complete_hits": 11,
         "question_count": 21,
-        "mrr_complete": 0.3373015873015873,
-        "mean_evidence_recall_at_k": 0.6468253968253969
+        "mrr_complete": 0.3253968253968254,
+        "mean_evidence_recall_at_k": 0.6309523809523809
       },
       "10": {
         "complete_hit_at_k": 0.7142857142857143,
         "complete_hits": 15,
         "question_count": 21,
-        "mrr_complete": 0.35383597883597884,
-        "mean_evidence_recall_at_k": 0.7738095238095238
+        "mrr_complete": 0.34788359788359785,
+        "mean_evidence_recall_at_k": 0.8134920634920635
       }
     },
     "ambiguity_diagnostics": [
@@ -304,16 +305,7 @@
             "Q01-E1"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 6,
-        "added_context_characters": 3000
-      }
+      ]
     },
     {
       "question_id": "Q03",
@@ -491,66 +483,7 @@
           "cosine_distance": 0.4922138876342995,
           "matched_evidence_ids_at_this_rank": []
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": {
-        "chunk_stride": 400,
-        "matched_evidence_ids": [],
-        "missing_evidence_count": 2,
-        "has_adjacent_missing_chunk": true,
-        "evidence_diagnostics": [
-          {
-            "evidence_id": "Q03-E1",
-            "document_id": 6,
-            "pdf_page": 17,
-            "evidence_span_offsets": [
-              30717,
-              30905
-            ],
-            "required_chunk_start_offsets": [
-              30400,
-              30800
-            ],
-            "missing_chunk_start_offsets": [
-              30400,
-              30800
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 30800,
-                "retrieved_neighbor_start": 31200,
-                "retrieved_neighbor_rank": 4,
-                "retrieved_neighbor_chunk_id": 125
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          },
-          {
-            "evidence_id": "Q03-E2",
-            "document_id": 8,
-            "pdf_page": 47,
-            "evidence_span_offsets": [
-              90926,
-              91019
-            ],
-            "required_chunk_start_offsets": [
-              90800
-            ],
-            "missing_chunk_start_offsets": [
-              90800
-            ],
-            "adjacent_retrieved_chunks": [],
-            "classification": "missing_chunk_not_adjacent"
-          }
-        ]
-      },
-      "neighbor_expansion_at_10": {
-        "base_complete": false,
-        "expanded_complete": false,
-        "base_evidence_recall": 0.0,
-        "expanded_evidence_recall": 0.0,
-        "added_chunk_count": 19,
-        "added_context_characters": 9500
-      }
+      ]
     },
     {
       "question_id": "Q04",
@@ -872,16 +805,7 @@
             "Q04-G9-ISE"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 16,
-        "added_context_characters": 8000
-      }
+      ]
     },
     {
       "question_id": "Q05",
@@ -1054,9 +978,7 @@
           "cosine_distance": 0.5231774384843528,
           "matched_evidence_ids_at_this_rank": []
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": null
+      ]
     },
     {
       "question_id": "Q06",
@@ -1258,16 +1180,7 @@
             "Q06-E2"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 6,
-        "added_context_characters": 3000
-      }
+      ]
     },
     {
       "question_id": "Q07",
@@ -1442,94 +1355,7 @@
           "cosine_distance": 0.38170857619916254,
           "matched_evidence_ids_at_this_rank": []
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": {
-        "chunk_stride": 400,
-        "matched_evidence_ids": [],
-        "missing_evidence_count": 3,
-        "has_adjacent_missing_chunk": true,
-        "evidence_diagnostics": [
-          {
-            "evidence_id": "Q07-E1",
-            "document_id": 8,
-            "pdf_page": 1,
-            "evidence_span_offsets": [
-              584,
-              911
-            ],
-            "required_chunk_start_offsets": [
-              400,
-              800
-            ],
-            "missing_chunk_start_offsets": [
-              400,
-              800
-            ],
-            "adjacent_retrieved_chunks": [],
-            "classification": "missing_chunk_not_adjacent"
-          },
-          {
-            "evidence_id": "Q07-E2",
-            "document_id": 8,
-            "pdf_page": 2,
-            "evidence_span_offsets": [
-              2168,
-              3030
-            ],
-            "required_chunk_start_offsets": [
-              2000,
-              2400,
-              2800
-            ],
-            "missing_chunk_start_offsets": [
-              2000,
-              2400
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 2400,
-                "retrieved_neighbor_start": 2800,
-                "retrieved_neighbor_rank": 5,
-                "retrieved_neighbor_chunk_id": 238
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          },
-          {
-            "evidence_id": "Q07-E3",
-            "document_id": 8,
-            "pdf_page": 2,
-            "evidence_span_offsets": [
-              3048,
-              3310
-            ],
-            "required_chunk_start_offsets": [
-              2800,
-              3200
-            ],
-            "missing_chunk_start_offsets": [
-              3200
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 3200,
-                "retrieved_neighbor_start": 2800,
-                "retrieved_neighbor_rank": 5,
-                "retrieved_neighbor_chunk_id": 238
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          }
-        ]
-      },
-      "neighbor_expansion_at_10": {
-        "base_complete": false,
-        "expanded_complete": false,
-        "base_evidence_recall": 0.0,
-        "expanded_evidence_recall": 0.3333333333333333,
-        "added_chunk_count": 20,
-        "added_context_characters": 10000
-      }
+      ]
     },
     {
       "question_id": "Q09",
@@ -1723,16 +1549,7 @@
             "Q09-E1"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 8,
-        "added_context_characters": 3444
-      }
+      ]
     },
     {
       "question_id": "Q10",
@@ -1933,16 +1750,7 @@
             "Q10-E1"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 8,
-        "added_context_characters": 3444
-      }
+      ]
     },
     {
       "question_id": "Q11",
@@ -2134,9 +1942,7 @@
             "Q11-E1"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": null
+      ]
     },
     {
       "question_id": "Q12",
@@ -2310,48 +2116,7 @@
           "cosine_distance": 0.6058943111608392,
           "matched_evidence_ids_at_this_rank": []
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": {
-        "chunk_stride": 400,
-        "matched_evidence_ids": [],
-        "missing_evidence_count": 1,
-        "has_adjacent_missing_chunk": true,
-        "evidence_diagnostics": [
-          {
-            "evidence_id": "Q12-E1",
-            "document_id": 11,
-            "pdf_page": 2,
-            "evidence_span_offsets": [
-              1924,
-              2142
-            ],
-            "required_chunk_start_offsets": [
-              1600,
-              2000
-            ],
-            "missing_chunk_start_offsets": [
-              2000
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 2000,
-                "retrieved_neighbor_start": 1600,
-                "retrieved_neighbor_rank": 2,
-                "retrieved_neighbor_chunk_id": 588
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          }
-        ]
-      },
-      "neighbor_expansion_at_10": {
-        "base_complete": false,
-        "expanded_complete": true,
-        "base_evidence_recall": 0.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 17,
-        "added_context_characters": 8500
-      }
+      ]
     },
     {
       "question_id": "Q14",
@@ -2587,16 +2352,7 @@
             "Q14-G6-E1"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 18,
-        "added_context_characters": 9000
-      }
+      ]
     },
     {
       "question_id": "Q15",
@@ -2775,16 +2531,7 @@
             "Q15-E1"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 16,
-        "added_context_characters": 8000
-      }
+      ]
     },
     {
       "question_id": "Q16",
@@ -2991,16 +2738,7 @@
             "Q16-E1"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 8,
-        "added_context_characters": 3595
-      }
+      ]
     },
     {
       "question_id": "Q17",
@@ -3258,16 +2996,7 @@
             "Q17-E5"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 8,
-        "added_context_characters": 3995
-      }
+      ]
     },
     {
       "question_id": "Q19",
@@ -3497,52 +3226,7 @@
             "Q19-E3"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": {
-        "chunk_stride": 400,
-        "matched_evidence_ids": [
-          "Q19-E1",
-          "Q19-E2",
-          "Q19-E3"
-        ],
-        "missing_evidence_count": 1,
-        "has_adjacent_missing_chunk": true,
-        "evidence_diagnostics": [
-          {
-            "evidence_id": "Q19-E4",
-            "document_id": 14,
-            "pdf_page": 4,
-            "evidence_span_offsets": [
-              1993,
-              2111
-            ],
-            "required_chunk_start_offsets": [
-              1600,
-              2000
-            ],
-            "missing_chunk_start_offsets": [
-              2000
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 2000,
-                "retrieved_neighbor_start": 1600,
-                "retrieved_neighbor_rank": 1,
-                "retrieved_neighbor_chunk_id": 637
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          }
-        ]
-      },
-      "neighbor_expansion_at_10": {
-        "base_complete": false,
-        "expanded_complete": true,
-        "base_evidence_recall": 0.75,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 12,
-        "added_context_characters": 6000
-      }
+      ]
     },
     {
       "question_id": "Q20",
@@ -3724,62 +3408,60 @@
             "Q20-E1"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 16,
-        "added_context_characters": 8000
-      }
+      ]
     },
     {
       "question_id": "Q21",
       "split": "dev",
-      "category": "multiple_passages_same_pdf",
-      "evidence_mode": "all",
+      "category": "passages_across_multiple_pdfs",
+      "evidence_mode": "complete_any_one_evidence_group",
       "answerable": true,
       "retrieved_count": 10,
       "first_complete_evidence_rank": null,
       "metrics_at_k": {
         "1": {
           "complete": false,
-          "evidence_recall": 0.0,
-          "matched_evidence_ids": [],
-          "complete_evidence_groups": null,
-          "required_evidence_groups": null
+          "evidence_recall": 0.3333333333333333,
+          "matched_evidence_ids": [
+            "Q21-E6"
+          ],
+          "complete_evidence_groups": [],
+          "required_evidence_groups": 1
         },
         "3": {
           "complete": false,
           "evidence_recall": 0.5,
           "matched_evidence_ids": [
             "Q21-E3",
-            "Q21-E4"
+            "Q21-E4",
+            "Q21-E6"
           ],
-          "complete_evidence_groups": null,
-          "required_evidence_groups": null
+          "complete_evidence_groups": [],
+          "required_evidence_groups": 1
         },
         "5": {
           "complete": false,
-          "evidence_recall": 0.5,
+          "evidence_recall": 0.6666666666666666,
           "matched_evidence_ids": [
             "Q21-E3",
-            "Q21-E4"
+            "Q21-E4",
+            "Q21-E6",
+            "Q21-E7"
           ],
-          "complete_evidence_groups": null,
-          "required_evidence_groups": null
+          "complete_evidence_groups": [],
+          "required_evidence_groups": 1
         },
         "10": {
           "complete": false,
-          "evidence_recall": 0.5,
+          "evidence_recall": 0.6666666666666666,
           "matched_evidence_ids": [
             "Q21-E3",
-            "Q21-E4"
+            "Q21-E4",
+            "Q21-E6",
+            "Q21-E7"
           ],
-          "complete_evidence_groups": null,
-          "required_evidence_groups": null
+          "complete_evidence_groups": [],
+          "required_evidence_groups": 1
         }
       },
       "retrieved_chunks": [
@@ -3794,7 +3476,9 @@
           "start_offset": 2800,
           "end_offset": 3300,
           "cosine_distance": 0.2330429026145815,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q21-E6"
+          ]
         },
         {
           "rank": 2,
@@ -3810,7 +3494,8 @@
           "end_offset": 2500,
           "cosine_distance": 0.24374689633697577,
           "matched_evidence_ids_at_this_rank": [
-            "Q21-E3"
+            "Q21-E3",
+            "Q21-E6"
           ]
         },
         {
@@ -3827,7 +3512,8 @@
           "cosine_distance": 0.2764774723294179,
           "matched_evidence_ids_at_this_rank": [
             "Q21-E3",
-            "Q21-E4"
+            "Q21-E4",
+            "Q21-E6"
           ]
         },
         {
@@ -3843,7 +3529,8 @@
           "cosine_distance": 0.3004763014657681,
           "matched_evidence_ids_at_this_rank": [
             "Q21-E3",
-            "Q21-E4"
+            "Q21-E4",
+            "Q21-E6"
           ]
         },
         {
@@ -3859,7 +3546,9 @@
           "cosine_distance": 0.31517259953981436,
           "matched_evidence_ids_at_this_rank": [
             "Q21-E3",
-            "Q21-E4"
+            "Q21-E4",
+            "Q21-E6",
+            "Q21-E7"
           ]
         },
         {
@@ -3876,7 +3565,9 @@
           "cosine_distance": 0.3685019139376976,
           "matched_evidence_ids_at_this_rank": [
             "Q21-E3",
-            "Q21-E4"
+            "Q21-E4",
+            "Q21-E6",
+            "Q21-E7"
           ]
         },
         {
@@ -3893,7 +3584,9 @@
           "cosine_distance": 0.41089373995590517,
           "matched_evidence_ids_at_this_rank": [
             "Q21-E3",
-            "Q21-E4"
+            "Q21-E4",
+            "Q21-E6",
+            "Q21-E7"
           ]
         },
         {
@@ -3911,7 +3604,9 @@
           "cosine_distance": 0.4159427161535314,
           "matched_evidence_ids_at_this_rank": [
             "Q21-E3",
-            "Q21-E4"
+            "Q21-E4",
+            "Q21-E6",
+            "Q21-E7"
           ]
         },
         {
@@ -3927,7 +3622,9 @@
           "cosine_distance": 0.42554893905087776,
           "matched_evidence_ids_at_this_rank": [
             "Q21-E3",
-            "Q21-E4"
+            "Q21-E4",
+            "Q21-E6",
+            "Q21-E7"
           ]
         },
         {
@@ -3946,80 +3643,12 @@
           "cosine_distance": 0.436883990892021,
           "matched_evidence_ids_at_this_rank": [
             "Q21-E3",
-            "Q21-E4"
+            "Q21-E4",
+            "Q21-E6",
+            "Q21-E7"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": {
-        "chunk_stride": 400,
-        "matched_evidence_ids": [
-          "Q21-E3",
-          "Q21-E4"
-        ],
-        "missing_evidence_count": 2,
-        "has_adjacent_missing_chunk": true,
-        "evidence_diagnostics": [
-          {
-            "evidence_id": "Q21-E1",
-            "document_id": 16,
-            "pdf_page": 28,
-            "evidence_span_offsets": [
-              1534,
-              1724
-            ],
-            "required_chunk_start_offsets": [
-              1200,
-              1600
-            ],
-            "missing_chunk_start_offsets": [
-              1200,
-              1600
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 1600,
-                "retrieved_neighbor_start": 2000,
-                "retrieved_neighbor_rank": 2,
-                "retrieved_neighbor_chunk_id": 710
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          },
-          {
-            "evidence_id": "Q21-E2",
-            "document_id": 16,
-            "pdf_page": 29,
-            "evidence_span_offsets": [
-              1725,
-              2151
-            ],
-            "required_chunk_start_offsets": [
-              1600,
-              2000
-            ],
-            "missing_chunk_start_offsets": [
-              1600
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 1600,
-                "retrieved_neighbor_start": 2000,
-                "retrieved_neighbor_rank": 2,
-                "retrieved_neighbor_chunk_id": 710
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          }
-        ]
-      },
-      "neighbor_expansion_at_10": {
-        "base_complete": false,
-        "expanded_complete": false,
-        "base_evidence_recall": 0.5,
-        "expanded_evidence_recall": 0.75,
-        "added_chunk_count": 10,
-        "added_context_characters": 5000
-      }
+      ]
     },
     {
       "question_id": "Q23",
@@ -4193,14 +3822,12 @@
           "cosine_distance": 0.671092774837633,
           "matched_evidence_ids_at_this_rank": []
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": null
+      ]
     },
     {
       "question_id": "Q24",
       "split": "dev",
-      "category": "single_passage_single_pdf",
+      "category": "multi_passage_multi_pdf",
       "evidence_mode": "all",
       "answerable": true,
       "retrieved_count": 10,
@@ -4229,8 +3856,11 @@
         },
         "10": {
           "complete": false,
-          "evidence_recall": 0.0,
-          "matched_evidence_ids": [],
+          "evidence_recall": 0.6666666666666666,
+          "matched_evidence_ids": [
+            "Q24-E2",
+            "Q24-E3"
+          ],
           "complete_evidence_groups": null,
           "required_evidence_groups": null
         }
@@ -4318,7 +3948,9 @@
           "start_offset": 4400,
           "end_offset": 4900,
           "cosine_distance": 0.3792756720993312,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q24-E3"
+          ]
         },
         {
           "rank": 7,
@@ -4333,7 +3965,9 @@
           "start_offset": 5200,
           "end_offset": 5700,
           "cosine_distance": 0.38812382521233135,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q24-E3"
+          ]
         },
         {
           "rank": 8,
@@ -4347,7 +3981,10 @@
           "start_offset": 400,
           "end_offset": 900,
           "cosine_distance": 0.3945791640581344,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q24-E2",
+            "Q24-E3"
+          ]
         },
         {
           "rank": 9,
@@ -4361,7 +3998,10 @@
           "start_offset": 30800,
           "end_offset": 31300,
           "cosine_distance": 0.4148974176469866,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q24-E2",
+            "Q24-E3"
+          ]
         },
         {
           "rank": 10,
@@ -4375,50 +4015,12 @@
           "start_offset": 6000,
           "end_offset": 6500,
           "cosine_distance": 0.4244324610329764,
-          "matched_evidence_ids_at_this_rank": []
+          "matched_evidence_ids_at_this_rank": [
+            "Q24-E2",
+            "Q24-E3"
+          ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": {
-        "chunk_stride": 400,
-        "matched_evidence_ids": [],
-        "missing_evidence_count": 1,
-        "has_adjacent_missing_chunk": true,
-        "evidence_diagnostics": [
-          {
-            "evidence_id": "Q24-E1",
-            "document_id": 19,
-            "pdf_page": 19,
-            "evidence_span_offsets": [
-              6245,
-              6696
-            ],
-            "required_chunk_start_offsets": [
-              6000,
-              6400
-            ],
-            "missing_chunk_start_offsets": [
-              6400
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 6400,
-                "retrieved_neighbor_start": 6000,
-                "retrieved_neighbor_rank": 10,
-                "retrieved_neighbor_chunk_id": 812
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          }
-        ]
-      },
-      "neighbor_expansion_at_10": {
-        "base_complete": false,
-        "expanded_complete": true,
-        "base_evidence_recall": 0.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 12,
-        "added_context_characters": 6000
-      }
+      ]
     },
     {
       "question_id": "Q25",
@@ -4625,16 +4227,7 @@
             "Q25-E3"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 2,
-        "added_context_characters": 1000
-      }
+      ]
     },
     {
       "question_id": "Q26",
@@ -4861,50 +4454,41 @@
             "Q26-E2"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 10,
-        "added_context_characters": 5000
-      }
+      ]
     },
     {
       "question_id": "Q27",
       "split": "dev",
-      "category": "multiple_passages_same_pdf",
+      "category": "passages_across_multiple_pdfs",
       "evidence_mode": "all",
       "answerable": true,
       "retrieved_count": 10,
-      "first_complete_evidence_rank": 4,
+      "first_complete_evidence_rank": 8,
       "metrics_at_k": {
         "1": {
           "complete": false,
-          "evidence_recall": 0.5,
+          "evidence_recall": 0.25,
           "matched_evidence_ids": [
-            "Q27-E2"
+            "Q27-E3"
           ],
           "complete_evidence_groups": null,
           "required_evidence_groups": null
         },
         "3": {
           "complete": false,
-          "evidence_recall": 0.5,
+          "evidence_recall": 0.25,
           "matched_evidence_ids": [
-            "Q27-E2"
+            "Q27-E3"
           ],
           "complete_evidence_groups": null,
           "required_evidence_groups": null
         },
         "5": {
-          "complete": true,
-          "evidence_recall": 1.0,
+          "complete": false,
+          "evidence_recall": 0.5,
           "matched_evidence_ids": [
-            "Q27-E1",
-            "Q27-E2"
+            "Q27-E2",
+            "Q27-E3"
           ],
           "complete_evidence_groups": null,
           "required_evidence_groups": null
@@ -4914,7 +4498,9 @@
           "evidence_recall": 1.0,
           "matched_evidence_ids": [
             "Q27-E1",
-            "Q27-E2"
+            "Q27-E2",
+            "Q27-E3",
+            "Q27-E4"
           ],
           "complete_evidence_groups": null,
           "required_evidence_groups": null
@@ -4934,7 +4520,7 @@
           "end_offset": 45300,
           "cosine_distance": 0.2662279728363116,
           "matched_evidence_ids_at_this_rank": [
-            "Q27-E2"
+            "Q27-E3"
           ]
         },
         {
@@ -4950,7 +4536,7 @@
           "end_offset": 44900,
           "cosine_distance": 0.30321193315803563,
           "matched_evidence_ids_at_this_rank": [
-            "Q27-E2"
+            "Q27-E3"
           ]
         },
         {
@@ -4965,7 +4551,7 @@
           "end_offset": 44100,
           "cosine_distance": 0.3438979920398708,
           "matched_evidence_ids_at_this_rank": [
-            "Q27-E2"
+            "Q27-E3"
           ]
         },
         {
@@ -4980,8 +4566,8 @@
           "end_offset": 44500,
           "cosine_distance": 0.358341778550916,
           "matched_evidence_ids_at_this_rank": [
-            "Q27-E1",
-            "Q27-E2"
+            "Q27-E2",
+            "Q27-E3"
           ]
         },
         {
@@ -4996,8 +4582,8 @@
           "end_offset": 45700,
           "cosine_distance": 0.4097690047511173,
           "matched_evidence_ids_at_this_rank": [
-            "Q27-E1",
-            "Q27-E2"
+            "Q27-E2",
+            "Q27-E3"
           ]
         },
         {
@@ -5012,8 +4598,8 @@
           "end_offset": 46100,
           "cosine_distance": 0.43511410248848914,
           "matched_evidence_ids_at_this_rank": [
-            "Q27-E1",
-            "Q27-E2"
+            "Q27-E2",
+            "Q27-E3"
           ]
         },
         {
@@ -5028,8 +4614,9 @@
           "end_offset": 45700,
           "cosine_distance": 0.4714374621116252,
           "matched_evidence_ids_at_this_rank": [
-            "Q27-E1",
-            "Q27-E2"
+            "Q27-E2",
+            "Q27-E3",
+            "Q27-E4"
           ]
         },
         {
@@ -5045,7 +4632,9 @@
           "cosine_distance": 0.5070721178432247,
           "matched_evidence_ids_at_this_rank": [
             "Q27-E1",
-            "Q27-E2"
+            "Q27-E2",
+            "Q27-E3",
+            "Q27-E4"
           ]
         },
         {
@@ -5061,7 +4650,9 @@
           "cosine_distance": 0.5422047940272707,
           "matched_evidence_ids_at_this_rank": [
             "Q27-E1",
-            "Q27-E2"
+            "Q27-E2",
+            "Q27-E3",
+            "Q27-E4"
           ]
         },
         {
@@ -5077,19 +4668,12 @@
           "cosine_distance": 0.5516542073089534,
           "matched_evidence_ids_at_this_rank": [
             "Q27-E1",
-            "Q27-E2"
+            "Q27-E2",
+            "Q27-E3",
+            "Q27-E4"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 6,
-        "added_context_characters": 3000
-      }
+      ]
     },
     {
       "question_id": "Q30",
@@ -5297,16 +4881,7 @@
             "Q30-E1"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 15,
-        "added_context_characters": 7500
-      }
+      ]
     },
     {
       "question_id": "Q31",
@@ -5506,9 +5081,7 @@
           "cosine_distance": 0.6677852961799078,
           "matched_evidence_ids_at_this_rank": []
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": null
+      ]
     },
     {
       "question_id": "Q32",
@@ -5715,539 +5288,7 @@
             "Q32-E2"
           ]
         }
-      ],
-      "adjacent_chunk_diagnostic_at_10": null,
-      "neighbor_expansion_at_10": {
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 9,
-        "added_context_characters": 4500
-      }
+      ]
     }
-  ],
-  "adjacent_chunk_diagnostics": {
-    "cutoff": 10,
-    "failed_primary_question_count": 6,
-    "questions_with_adjacent_missing_chunks": [
-      "Q03",
-      "Q07",
-      "Q12",
-      "Q19",
-      "Q21",
-      "Q24"
-    ],
-    "details": [
-      {
-        "question_id": "Q03",
-        "chunk_stride": 400,
-        "matched_evidence_ids": [],
-        "missing_evidence_count": 2,
-        "has_adjacent_missing_chunk": true,
-        "evidence_diagnostics": [
-          {
-            "evidence_id": "Q03-E1",
-            "document_id": 6,
-            "pdf_page": 17,
-            "evidence_span_offsets": [
-              30717,
-              30905
-            ],
-            "required_chunk_start_offsets": [
-              30400,
-              30800
-            ],
-            "missing_chunk_start_offsets": [
-              30400,
-              30800
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 30800,
-                "retrieved_neighbor_start": 31200,
-                "retrieved_neighbor_rank": 4,
-                "retrieved_neighbor_chunk_id": 125
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          },
-          {
-            "evidence_id": "Q03-E2",
-            "document_id": 8,
-            "pdf_page": 47,
-            "evidence_span_offsets": [
-              90926,
-              91019
-            ],
-            "required_chunk_start_offsets": [
-              90800
-            ],
-            "missing_chunk_start_offsets": [
-              90800
-            ],
-            "adjacent_retrieved_chunks": [],
-            "classification": "missing_chunk_not_adjacent"
-          }
-        ]
-      },
-      {
-        "question_id": "Q07",
-        "chunk_stride": 400,
-        "matched_evidence_ids": [],
-        "missing_evidence_count": 3,
-        "has_adjacent_missing_chunk": true,
-        "evidence_diagnostics": [
-          {
-            "evidence_id": "Q07-E1",
-            "document_id": 8,
-            "pdf_page": 1,
-            "evidence_span_offsets": [
-              584,
-              911
-            ],
-            "required_chunk_start_offsets": [
-              400,
-              800
-            ],
-            "missing_chunk_start_offsets": [
-              400,
-              800
-            ],
-            "adjacent_retrieved_chunks": [],
-            "classification": "missing_chunk_not_adjacent"
-          },
-          {
-            "evidence_id": "Q07-E2",
-            "document_id": 8,
-            "pdf_page": 2,
-            "evidence_span_offsets": [
-              2168,
-              3030
-            ],
-            "required_chunk_start_offsets": [
-              2000,
-              2400,
-              2800
-            ],
-            "missing_chunk_start_offsets": [
-              2000,
-              2400
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 2400,
-                "retrieved_neighbor_start": 2800,
-                "retrieved_neighbor_rank": 5,
-                "retrieved_neighbor_chunk_id": 238
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          },
-          {
-            "evidence_id": "Q07-E3",
-            "document_id": 8,
-            "pdf_page": 2,
-            "evidence_span_offsets": [
-              3048,
-              3310
-            ],
-            "required_chunk_start_offsets": [
-              2800,
-              3200
-            ],
-            "missing_chunk_start_offsets": [
-              3200
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 3200,
-                "retrieved_neighbor_start": 2800,
-                "retrieved_neighbor_rank": 5,
-                "retrieved_neighbor_chunk_id": 238
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          }
-        ]
-      },
-      {
-        "question_id": "Q12",
-        "chunk_stride": 400,
-        "matched_evidence_ids": [],
-        "missing_evidence_count": 1,
-        "has_adjacent_missing_chunk": true,
-        "evidence_diagnostics": [
-          {
-            "evidence_id": "Q12-E1",
-            "document_id": 11,
-            "pdf_page": 2,
-            "evidence_span_offsets": [
-              1924,
-              2142
-            ],
-            "required_chunk_start_offsets": [
-              1600,
-              2000
-            ],
-            "missing_chunk_start_offsets": [
-              2000
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 2000,
-                "retrieved_neighbor_start": 1600,
-                "retrieved_neighbor_rank": 2,
-                "retrieved_neighbor_chunk_id": 588
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          }
-        ]
-      },
-      {
-        "question_id": "Q19",
-        "chunk_stride": 400,
-        "matched_evidence_ids": [
-          "Q19-E1",
-          "Q19-E2",
-          "Q19-E3"
-        ],
-        "missing_evidence_count": 1,
-        "has_adjacent_missing_chunk": true,
-        "evidence_diagnostics": [
-          {
-            "evidence_id": "Q19-E4",
-            "document_id": 14,
-            "pdf_page": 4,
-            "evidence_span_offsets": [
-              1993,
-              2111
-            ],
-            "required_chunk_start_offsets": [
-              1600,
-              2000
-            ],
-            "missing_chunk_start_offsets": [
-              2000
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 2000,
-                "retrieved_neighbor_start": 1600,
-                "retrieved_neighbor_rank": 1,
-                "retrieved_neighbor_chunk_id": 637
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          }
-        ]
-      },
-      {
-        "question_id": "Q21",
-        "chunk_stride": 400,
-        "matched_evidence_ids": [
-          "Q21-E3",
-          "Q21-E4"
-        ],
-        "missing_evidence_count": 2,
-        "has_adjacent_missing_chunk": true,
-        "evidence_diagnostics": [
-          {
-            "evidence_id": "Q21-E1",
-            "document_id": 16,
-            "pdf_page": 28,
-            "evidence_span_offsets": [
-              1534,
-              1724
-            ],
-            "required_chunk_start_offsets": [
-              1200,
-              1600
-            ],
-            "missing_chunk_start_offsets": [
-              1200,
-              1600
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 1600,
-                "retrieved_neighbor_start": 2000,
-                "retrieved_neighbor_rank": 2,
-                "retrieved_neighbor_chunk_id": 710
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          },
-          {
-            "evidence_id": "Q21-E2",
-            "document_id": 16,
-            "pdf_page": 29,
-            "evidence_span_offsets": [
-              1725,
-              2151
-            ],
-            "required_chunk_start_offsets": [
-              1600,
-              2000
-            ],
-            "missing_chunk_start_offsets": [
-              1600
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 1600,
-                "retrieved_neighbor_start": 2000,
-                "retrieved_neighbor_rank": 2,
-                "retrieved_neighbor_chunk_id": 710
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          }
-        ]
-      },
-      {
-        "question_id": "Q24",
-        "chunk_stride": 400,
-        "matched_evidence_ids": [],
-        "missing_evidence_count": 1,
-        "has_adjacent_missing_chunk": true,
-        "evidence_diagnostics": [
-          {
-            "evidence_id": "Q24-E1",
-            "document_id": 19,
-            "pdf_page": 19,
-            "evidence_span_offsets": [
-              6245,
-              6696
-            ],
-            "required_chunk_start_offsets": [
-              6000,
-              6400
-            ],
-            "missing_chunk_start_offsets": [
-              6400
-            ],
-            "adjacent_retrieved_chunks": [
-              {
-                "missing_chunk_start": 6400,
-                "retrieved_neighbor_start": 6000,
-                "retrieved_neighbor_rank": 10,
-                "retrieved_neighbor_chunk_id": 812
-              }
-            ],
-            "classification": "adjacent_missing_chunk"
-          }
-        ]
-      }
-    ]
-  },
-  "neighbor_expansion_experiment": {
-    "base_cutoff": 10,
-    "question_count": 21,
-    "baseline_complete_hits": 15,
-    "expanded_complete_hits": 18,
-    "baseline_hit_rate": 0.7142857142857143,
-    "expanded_hit_rate": 0.8571428571428571,
-    "baseline_mean_evidence_recall": 0.7738095238095238,
-    "expanded_mean_evidence_recall": 0.9087301587301588,
-    "newly_complete_questions": [
-      "Q12",
-      "Q19",
-      "Q24"
-    ],
-    "mean_added_chunks_per_question": 11.523809523809524,
-    "mean_added_context_characters_per_question": 5689.428571428572,
-    "details": [
-      {
-        "question_id": "Q01",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 6,
-        "added_context_characters": 3000
-      },
-      {
-        "question_id": "Q03",
-        "base_complete": false,
-        "expanded_complete": false,
-        "base_evidence_recall": 0.0,
-        "expanded_evidence_recall": 0.0,
-        "added_chunk_count": 19,
-        "added_context_characters": 9500
-      },
-      {
-        "question_id": "Q04",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 16,
-        "added_context_characters": 8000
-      },
-      {
-        "question_id": "Q06",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 6,
-        "added_context_characters": 3000
-      },
-      {
-        "question_id": "Q07",
-        "base_complete": false,
-        "expanded_complete": false,
-        "base_evidence_recall": 0.0,
-        "expanded_evidence_recall": 0.3333333333333333,
-        "added_chunk_count": 20,
-        "added_context_characters": 10000
-      },
-      {
-        "question_id": "Q09",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 8,
-        "added_context_characters": 3444
-      },
-      {
-        "question_id": "Q10",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 8,
-        "added_context_characters": 3444
-      },
-      {
-        "question_id": "Q12",
-        "base_complete": false,
-        "expanded_complete": true,
-        "base_evidence_recall": 0.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 17,
-        "added_context_characters": 8500
-      },
-      {
-        "question_id": "Q14",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 18,
-        "added_context_characters": 9000
-      },
-      {
-        "question_id": "Q15",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 16,
-        "added_context_characters": 8000
-      },
-      {
-        "question_id": "Q16",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 8,
-        "added_context_characters": 3595
-      },
-      {
-        "question_id": "Q17",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 8,
-        "added_context_characters": 3995
-      },
-      {
-        "question_id": "Q19",
-        "base_complete": false,
-        "expanded_complete": true,
-        "base_evidence_recall": 0.75,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 12,
-        "added_context_characters": 6000
-      },
-      {
-        "question_id": "Q20",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 16,
-        "added_context_characters": 8000
-      },
-      {
-        "question_id": "Q21",
-        "base_complete": false,
-        "expanded_complete": false,
-        "base_evidence_recall": 0.5,
-        "expanded_evidence_recall": 0.75,
-        "added_chunk_count": 10,
-        "added_context_characters": 5000
-      },
-      {
-        "question_id": "Q24",
-        "base_complete": false,
-        "expanded_complete": true,
-        "base_evidence_recall": 0.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 12,
-        "added_context_characters": 6000
-      },
-      {
-        "question_id": "Q25",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 2,
-        "added_context_characters": 1000
-      },
-      {
-        "question_id": "Q26",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 10,
-        "added_context_characters": 5000
-      },
-      {
-        "question_id": "Q27",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 6,
-        "added_context_characters": 3000
-      },
-      {
-        "question_id": "Q30",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 15,
-        "added_context_characters": 7500
-      },
-      {
-        "question_id": "Q32",
-        "base_complete": true,
-        "expanded_complete": true,
-        "base_evidence_recall": 1.0,
-        "expanded_evidence_recall": 1.0,
-        "added_chunk_count": 9,
-        "added_context_characters": 4500
-      }
-    ]
-  }
+  ]
 }

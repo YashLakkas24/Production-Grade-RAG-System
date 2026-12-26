@@ -203,6 +203,17 @@ def fetch_forward_neighbors(seed_chunks: list[dict]) -> list[dict]:
     )
 
 
+def fetch_adjacent_neighbors(seed_chunks: list[dict]) -> list[dict]:
+    """Fetch only the immediate previous and next chunk for each semantic seed."""
+    return _fetch_neighbors(
+        seed_chunks,
+        (
+            ("previous", -CHUNK_STRIDE),
+            ("next", CHUNK_STRIDE),
+        ),
+    )
+
+
 def merge_chunks_by_offsets(chunks: list[dict]) -> list[dict]:
     """Merge overlapping/touching chunks and remove duplicated overlap."""
     by_document = defaultdict(list)
